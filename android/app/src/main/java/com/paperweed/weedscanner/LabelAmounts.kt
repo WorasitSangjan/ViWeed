@@ -9,7 +9,8 @@ private const val SquareMetersPerAcre = 4046.8564224
 private const val GramsPerPound = 453.59237
 private const val GramsPerOunce = 28.349523125
 
-internal enum class TreatedArea { WholeStrip, WeedPatches }
+/** WholeStrip = all ground monitored; WeedyStretches = the parts of the row that had weeds; WeedPatches = weed area only. */
+internal enum class TreatedArea { WholeStrip, WeedyStretches, WeedPatches }
 
 // Where an amount cannot be shown, the reason is a plain sentence for the card.
 internal sealed interface IngredientAmount {
@@ -23,14 +24,18 @@ internal fun LabelRates.ingredientAmount(
     area: TreatedArea,
     surveyedGroundAreaM2: Double?,
     weedAreaM2: Double?,
+    /** Share of the row's stretches that had weeds (0..1), for [TreatedArea.WeedyStretches]. */
+    weedyShare: Double? = null,
 ): IngredientAmount {
-    if (area == TreatedArea.WeedPatches && !patchAllowed) {
+    if (area != TreatedArea.WholeStrip && !patchAllowed) {
         return IngredientAmount.Unavailable(patchNote ?: "The label does not allow treating weed patches only.")
     }
     val ground = surveyedGroundAreaM2?.takeIf { it.isFinite() && it > 0.0 }
         ?: return IngredientAmount.Unavailable("Ground area was not calculated for this run, so no amount is shown.")
     val treated = when (area) {
         TreatedArea.WholeStrip -> ground
+        TreatedArea.WeedyStretches -> weedyShare?.takeIf { it.isFinite() && it in 0.0..1.0 }?.let { ground * it }
+            ?: return IngredientAmount.Unavailable("Where the weeds were along the row was not saved for this run, so no amount is shown.")
         TreatedArea.WeedPatches -> weedAreaM2?.takeIf { it.isFinite() && it >= 0.0 }
             ?: return IngredientAmount.Unavailable("Weed area was not calculated for this run, so no patch amount is shown.")
     }

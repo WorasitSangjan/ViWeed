@@ -3,7 +3,6 @@ package com.paperweed.weedscanner.ui
 import com.paperweed.weedscanner.ui.theme.WeedSelectedContainer
 import com.paperweed.weedscanner.ui.theme.WeedOutline
 import com.paperweed.weedscanner.ui.theme.WeedOutlineVariant
-import androidx.camera.core.Camera
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -33,6 +32,10 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.runtime.LaunchedEffect
+import kotlinx.coroutines.delay
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -124,7 +127,13 @@ internal fun MountingSetupScreen(
     editingCameraStatus: CameraStatus? = null,
     onCheckEditingCamera: () -> Unit = {},
     videoPath: String? = null,
+    /** Open scrolled to the phone model (field of view), e.g. from the paper reference result. */
+    scrollToPhoneModel: Boolean = false,
 ) {
+    val phoneModel = remember { BringIntoViewRequester() }
+    LaunchedEffect(scrollToPhoneModel) {
+        if (scrollToPhoneModel) { delay(150); phoneModel.bringIntoView() }
+    }
     AppScreen {
         AppBackButton(onBackToSetup)
         AppScreenTitle(if (videoName == null) "Mounting setup" else "Edit video setup",
@@ -138,9 +147,11 @@ internal fun MountingSetupScreen(
             onRowMetadataChange = onRowMetadataChange,
         )
         if (videoName != null) {
-            if (editingCameraStatus == null) FieldOfViewSetupFields(rowMetadata, onRowMetadataChange)
+            if (editingCameraStatus == null) Column(Modifier.bringIntoViewRequester(phoneModel)) {
+                FieldOfViewSetupFields(rowMetadata, onRowMetadataChange)
+            }
             else CameraSpecCheckBlock(editingCameraStatus, rowMetadata, onCheckEditingCamera,
-                onRowMetadataChange, editingVideo = true)
+                onRowMetadataChange, editingVideo = true, phoneModelModifier = Modifier.bringIntoViewRequester(phoneModel))
         }
         AppPrimaryButton(continueLabel, onOpenCameraSettings)
     }
@@ -262,7 +273,7 @@ internal fun MountingSetupBlock(
                 )
             })
             LivePhoneTiltLine()
-            ExplainerText("Mount the phone, then enter the Phone tilt now number. Recorded videos also save the measured tilt automatically.")
+            ExplainerText("Mount the phone, then enter the Phone tilt now number.")
             }
             AppFieldGroup {
             LengthSetupField(
@@ -326,6 +337,7 @@ internal fun CameraSpecCheckBlock(
     onCheckPhoneCamera: () -> Unit,
     onRowMetadataChange: (RowMetadata) -> Unit,
     editingVideo: Boolean = false,
+    phoneModelModifier: Modifier = Modifier,
 ) {
     val selectedMode = RecordingVideoMode.fromLabel(rowMetadata.recordingMode)
     var manualPhoneModel by remember { mutableStateOf(false) }
@@ -440,7 +452,7 @@ internal fun CameraSpecCheckBlock(
             }
         }
 
-        AppCard(title = "Phone model") {
+        AppCard(phoneModelModifier, title = "Phone model") {
             Text(
                 text = "Phone and camera details help estimate the field of view (how much the camera sees) for weed-area calculations.",
                 color = WeedMutedText,

@@ -160,8 +160,8 @@ internal fun AnalysisResult.measurementSentences(units: MeasurementUnits): Measu
     val groupVolumes = if (motionVolume || volume == null || area == null) emptyList() else {
         val grassArea = rawGroups?.grassM2 ?: if (groupValues.isNotEmpty() && monocotCount > 0) area else 0.0
         val broadleafArea = rawGroups?.broadleafM2 ?: if (groupValues.isNotEmpty() && dicotCount > 0) area else 0.0
-        val grassWeight = volumeCm3ForArea(grassArea, 0).toDouble()
-        val weightSum = grassWeight + volumeCm3ForArea(broadleafArea, 1)
+        val grassWeight = volumeCm3ForArea(grassArea, 1).toDouble() // class 1 = grass (monocot), 0 = broadleaf
+        val weightSum = grassWeight + volumeCm3ForArea(broadleafArea, 0)
         if (groupValues.isEmpty() || weightSum <= 0.0) emptyList() else {
             val grassVolume = (volume * grassWeight / weightSum).roundToLong()
             listOf(ResultMeasurement(text(ResultText.GrassVolumeLabel), units.volume(grassVolume)),

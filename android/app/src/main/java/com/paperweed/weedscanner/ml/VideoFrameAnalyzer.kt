@@ -36,6 +36,7 @@ private const val CountingMethod = "feature_motion_tracks_v19"
 private const val AreaMethod = "Estimated green ground-projected area v3: exact pixel-row projection, median of up to five highest-confidence edge-safe views per track; may include non-weed greenery"
 private const val FrameTiltAreaNote = "tilt per frame from the phone sensor"
 private const val PaperHeightAreaNote = "camera height from paper reference"
+private const val AreaFillNote = "weeds seen only at the picture edge given the typical area of measured weeds of their type"
 private const val SegmentationAreaNote = "weed outline from the segmentation model"
 // Missing weeds, not a wrong camera setup: the measured weeds still give an honest lower limit.
 private val LowerBoundCauses = setOf(
@@ -52,6 +53,11 @@ class VideoFrameAnalyzer(
     private val useSharedDecoder: Boolean = true,
     private val useGpu: Boolean = true,
     private val usePooledInput: Boolean = true,
+    /**
+     * Weeds rooted within this share of the picture height outside an under-vine line are still followed, so a weed
+     * on a line counts by where it sits in most of its views (2026-11-14). 0 = count any weed ever seen inside.
+     */
+    private val zoneMarginShare: Float = 0.08f,
 ) {
     fun analyzeVideo(
         videoPath: String,
@@ -87,6 +93,10 @@ class VideoFrameAnalyzer(
             val cameraHeightM = metadata?.cameraHeightMeters?.toDoubleOrNull()?.takeIf { it.isFinite() && it > 0.0 }
             // Under-vine zone (2026-11-13): only weeds rooted between the two setup lines are counted; null = whole picture.
             val zone = metadata?.underVineZoneOrNull
+            // Lines follow the zone only when this video matches the reference frame well (15 sample frames).
+            val zoneCheck = zone?.referenceProfile?.takeIf { it.isNotEmpty() }?.let(ZoneFollower::decode)
+                ?.let { reference -> checkZoneFollowing(retriever, durationMillis, reference) }
+            val zoneTracker = zoneCheck?.takeIf { it.follow }?.let { ZoneFollower.Tracker(it.reference, zone.top, zone.bottom, it.medianScore) }
             var heightReader: TrackingFrameReader? = if (sizeEstimator.canEstimateArea && cameraHeightM != null) try {
                 TrackingFrameReader(videoPath,
                     retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION)?.toIntOrNull() ?: 0)
@@ -284,11 +294,16 @@ class VideoFrameAnalyzer(
                             .map { it.fromModelInputToSource(input) }
                             .filter { it.area > 0f }
                         // Root point = bottom-centre of the box (where the plant meets the ground).
-                        val detections = if (zone == null) allDetections
-                            else allDetections.filter { zone.containsRoot(it.bottom, frame.height) }
+                        val placement = zoneTracker?.update(frame, timeUs / 1000L) ?: ZoneFollower.Placement.Drawn
+                        val zoneNow = zone?.let { z -> z.copy(top = placement.move(z.top), bottom = placement.move(z.bottom)) }
+                        val detections = if (zoneNow == null) allDetections else allDetections.filter {
+                            it.bottom / frame.height in (zoneNow.top - zoneMarginShare)..(zoneNow.bottom + zoneMarginShare) ||
+                                zoneNow.containsRoot(it.bottom, frame.height)
+                        }
+                        val inZone = detections.map { zoneNow?.containsRoot(it.bottom, frame.height) ?: true }
                         val inferredNs = System.nanoTime()
 
-                        totalDetections += detections.size
+                        totalDetections += inZone.count { it }
                         framesScanned += 1
                         val motionStates = tracker.motionStates
                         val tiltAtFrame = frameTilt?.invoke(timeUs / 1000L)
@@ -315,6 +330,7 @@ class VideoFrameAnalyzer(
                                     frameTiltDegrees = tiltAtFrame,
                                 )
                             },
+                            inZone = inZone,
                         )
                         val countedNs = System.nanoTime()
                         val edge = maxOf(1f, 0.01f * minOf(frame.width, frame.height))
@@ -329,11 +345,12 @@ class VideoFrameAnalyzer(
 
                         writer?.writeFrame(
                             bitmap = frame,
-                            detections = tracker.lastFrameDetections,
+                            detections = tracker.lastFrameDetections.filter { it.counted },
                             runningCounts = runningCounts,
                             frameNumber = framesScanned,
                             totalFrames = frameTimes.size,
                             timeSeconds = timeUs / 1_000_000f,
+                            zoneNow = zoneNow,
                         )
                         val exportedNs = System.nanoTime()
                         diagnostics?.apply {
@@ -344,7 +361,10 @@ class VideoFrameAnalyzer(
                                 .put("decoder", if (decoded == null || !sharedDecoderEnabled) "frame_extraction" else "shared_sequential")
                                 .put("decodedTimeUs", decoded?.presentationTimeUs ?: JSONObject.NULL)
                                 .put("count", runningCounts.weedCount)
-                                .put("outsideZone", allDetections.size - detections.size)
+                                .put("outsideZone", allDetections.size - inZone.count { it })
+                                .put("zoneTop", zoneNow?.top ?: JSONObject.NULL)
+                                .put("zoneBottom", zoneNow?.bottom ?: JSONObject.NULL)
+                                .put("zoneMatch", if (zoneTracker != null) placement.score else JSONObject.NULL)
                                 .put("tiltDeg", tiltAtFrame ?: JSONObject.NULL)
                                 .put("heights", JSONArray(heightLog))
                                 .put("timingMs", JSONObject()
@@ -364,7 +384,7 @@ class VideoFrameAnalyzer(
                                         .put("provisionalSteps", it.provisionalSteps)
                                 }))
                                 .put("detections", JSONArray(tracker.lastFrameDetections.map {
-                                    JSONObject().put("id", it.trackId).put("new", it.isNew)
+                                    JSONObject().put("id", it.trackId).put("new", it.isNew).put("counted", it.counted)
                                         .put("class", it.detection.classIndex).put("confidence", it.detection.confidence)
                                         .put("x", it.detection.centerX).put("y", it.detection.centerY)
                                         .put("width", it.detection.width).put("height", it.detection.height)
@@ -404,28 +424,36 @@ class VideoFrameAnalyzer(
                 topShare = zone?.top?.toDouble() ?: 0.0,
                 bottomShare = zone?.bottom?.toDouble() ?: 1.0,
             )
+            // Weeds seen only at the picture edge get the typical area of measured weeds of their type (when few).
+            val areaFill = fillArea(tracker.countedWeedSizes()).takeIf {
+                framesScanned > 0 && sizeEstimator.calibrationIssues.isEmpty() &&
+                    runningCounts.areaUnavailableCauses.all { cause -> cause in LowerBoundCauses }
+            }
             val recommendation = HerbicideRecommendationStore(context).recommend(
                 monocotCount = runningCounts.monocotCount,
                 dicotCount = runningCounts.dicotCount,
                 totalCount = runningCounts.weedCount,
                 surveyedGroundAreaM2 = surveyedGroundAreaM2,
-                weedCanopyAreaM2 = runningCounts.areaM2,
-                monocotAreaM2 = runningCounts.monocotAreaM2,
-                dicotAreaM2 = runningCounts.dicotAreaM2,
+                weedCanopyAreaM2 = areaFill?.areaM2 ?: runningCounts.areaM2,
+                monocotAreaM2 = areaFill?.monocotAreaM2 ?: runningCounts.monocotAreaM2,
+                dicotAreaM2 = areaFill?.dicotAreaM2 ?: runningCounts.dicotAreaM2,
             )
 
             segmenter?.close()
             // Weeds without a measured height get the typical height of similar measured weeds (>= 10 measured).
-            val filled = fillVolume(tracker.countedWeedSizes())?.takeIf { it.estimatedWeeds > 0 && framesScanned > 0 }
-            val allAreas = runningCounts.areaM2 != null
+            val filled = fillVolume(areaFill?.weeds ?: tracker.countedWeedSizes())?.takeIf { it.estimatedWeeds > 0 && framesScanned > 0 }
+            val allAreas = runningCounts.areaM2 != null || areaFill != null
             return AnalysisResult(
                 weedCount = runningCounts.weedCount,
                 monocotCount = runningCounts.monocotCount,
                 dicotCount = runningCounts.dicotCount,
-                areaM2 = if (framesScanned == 0) null else runningCounts.areaM2,
+                areaM2 = if (framesScanned == 0) null else areaFill?.areaM2 ?: runningCounts.areaM2,
+                areaFilledWeeds = areaFill?.filledWeeds ?: 0,
+                areaErrorPercent = areaFill?.errorPercent,
                 areaUnavailableCauses = when {
                     framesScanned == 0 -> setOf(AreaUnavailableCause.InvalidFrame)
                     runningCounts.areaM2 == null && sizeEstimator.calibrationIssues.isNotEmpty() -> sizeEstimator.calibrationIssues
+                    areaFill != null -> emptySet()
                     else -> runningCounts.areaUnavailableCauses
                 },
                 areaMethod = listOfNotNull(
@@ -433,9 +461,10 @@ class VideoFrameAnalyzer(
                     FrameTiltAreaNote.takeIf { frameTilt != null },
                     PaperHeightAreaNote.takeIf { metadata?.usesPaperReference() == true },
                     SegmentationAreaNote.takeIf { segmenter != null },
+                    AreaFillNote.takeIf { (areaFill?.filledWeeds ?: 0) > 0 },
                 ).joinToString("; "),
                 areaLowerBoundM2 = runningCounts.measuredAreaM2.takeIf {
-                    framesScanned > 0 && runningCounts.areaM2 == null && sizeEstimator.calibrationIssues.isEmpty() &&
+                    framesScanned > 0 && runningCounts.areaM2 == null && areaFill == null && sizeEstimator.calibrationIssues.isEmpty() &&
                         runningCounts.unmeasuredWeeds > 0 && runningCounts.unmeasuredWeeds < runningCounts.weedCount &&
                         runningCounts.areaUnavailableCauses.isNotEmpty() &&
                         runningCounts.areaUnavailableCauses.all { it in LowerBoundCauses }
@@ -465,8 +494,11 @@ class VideoFrameAnalyzer(
                 modelOutput = model.outputShape.joinToString(prefix = "[", postfix = "]"),
                 treatment = recommendation,
                 underVineZone = zone?.encode().orEmpty(),
-                weeds = tracker.countedWeedSizes().sortedBy { it.trackId }.map { weed ->
+                underVineZoneFollowed = zoneTracker != null,
+                underVineZoneMatch = zoneCheck?.medianScore,
+                weeds = (areaFill?.weeds ?: tracker.countedWeedSizes()).sortedBy { it.trackId }.map { weed ->
                     val filledCm = filled?.filledHeightsCm?.get(weed.trackId)
+                    val measuredArea = tracker.countedWeedSizes().firstOrNull { it.trackId == weed.trackId }?.areaM2 != null
                     WeedRecord(
                         trackId = weed.trackId,
                         classIndex = weed.classIndex,
@@ -480,6 +512,11 @@ class VideoFrameAnalyzer(
                             else -> null
                         },
                         topCm = weed.measuredTopCm,
+                        areaSource = when {
+                            measuredArea -> com.paperweed.weedscanner.AreaSource.Measured
+                            weed.areaM2 != null -> com.paperweed.weedscanner.AreaSource.Filled
+                            else -> null
+                        },
                     )
                 },
             )
@@ -503,6 +540,22 @@ class VideoFrameAnalyzer(
         return (0 until sampleCount).map { index ->
             ((lastSampleMillis * index.toDouble()) / (sampleCount - 1)).roundToLong() * 1000L
         }
+    }
+
+    private class ZoneCheck(val reference: Array<DoubleArray>, val medianScore: Double) {
+        val follow: Boolean get() = medianScore >= ZoneFollower.FollowVideoScore
+    }
+
+    /** Median match of 15 frames spread over 5-95% of the video against the frame the lines were drawn on. */
+    private fun checkZoneFollowing(retriever: MediaMetadataRetriever, durationMillis: Long, reference: Array<DoubleArray>): ZoneCheck {
+        val scores = (0 until 15).mapNotNull { i ->
+            val timeUs = (durationMillis * (0.05 + 0.9 * i / 14.0)).toLong() * 1000L
+            val picture = (if (Build.VERSION.SDK_INT >= 27) retriever.getScaledFrameAtTime(timeUs,
+                MediaMetadataRetriever.OPTION_CLOSEST_SYNC, ZoneFollower.ProfileWidth * 2, ZoneFollower.ProfileHeight * 2)
+                else retriever.getFrameAtTime(timeUs, MediaMetadataRetriever.OPTION_CLOSEST_SYNC)) ?: return@mapNotNull null
+            try { ZoneFollower.align(reference, ZoneFollower.profile(picture)).score } finally { picture.recycle() }
+        }.sorted()
+        return ZoneCheck(reference, if (scores.isEmpty()) 0.0 else scores[scores.size / 2])
     }
 
     private fun extractFrame(retriever: MediaMetadataRetriever, timeUs: Long): Bitmap? =
@@ -605,13 +658,14 @@ private class DetectionVideoWriter(
         frameNumber: Int,
         totalFrames: Int,
         timeSeconds: Float,
+        zoneNow: com.paperweed.weedscanner.UnderVineZone? = zone,
     ) {
         drainEncoder(false)
         val canvas = inputSurface.lockCanvas(null)
         try {
             canvas.drawColor(Color.BLACK)
             val imageRect = canvas.drawFittedBitmap(bitmap)
-            zone?.let { z ->
+            zoneNow?.let { z ->
                 // Shade what was ignored: beyond the row (above) and the driving lane (below).
                 val topY = imageRect.top + z.top * imageRect.height()
                 val bottomY = imageRect.top + z.bottom * imageRect.height()

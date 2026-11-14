@@ -54,7 +54,7 @@ test('marketed-label gaps require review and retain the federal reference for tr
   const glyphosate = catalog.products.find(product => product.activeIngredientKey === 'glyphosate');
   assert.ok(glyphosate.uses[0].scenarioRules.some(rule => rule.effect === 'Review' && rule.values.join() === 'CA'));
   const rules = catalog.products.flatMap(product => product.uses.flatMap(use => use.scenarioRules));
-  assert.equal(rules.length, 96);
+  assert.equal(rules.length, 102);
   assert.ok(rules.find(rule => rule.id === 'application-history').message.includes('14 days'));
   assert.ok(rules.find(rule => rule.id === 'prowl-preemergence').message.includes('30 days'));
   assert.ok(rules.find(rule => rule.id === 'flazasulfuron-soil').message.includes('90 days'));

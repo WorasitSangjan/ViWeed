@@ -29,13 +29,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.camera.camera2.interop.Camera2CameraInfo
-import androidx.camera.core.Camera
-import androidx.camera.video.FileOutputOptions
-import androidx.camera.video.Recorder
-import androidx.camera.video.Recording
-import androidx.camera.video.VideoCapture
-import androidx.camera.video.VideoRecordEvent
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.core.app.NotificationCompat
@@ -60,12 +53,6 @@ import kotlinx.coroutines.withContext
 import kotlin.math.atan
 
 class MainActivity : ComponentActivity() {
-    private var videoCapture: VideoCapture<Recorder>? = null
-    private var activeRecording: Recording? = null
-    private var activeRecordingMetadata: RowMetadata? = null
-    private var activeRecordingStartedAt: Long? = null
-    private var activeRecordingPausedAt: Long? = null
-    private var activeTiltRecorder: PhoneTiltRecorder? = null
     private var pendingPhoneCameraStartedAt: Long? = null
     private var pendingPhoneCameraMetadata: RowMetadata? = null
     private var phoneCameraVideoObserver: ContentObserver? = null
@@ -88,7 +75,6 @@ class MainActivity : ComponentActivity() {
     private var gpsRefreshTimeout: Job? = null
     private var gpsRefreshCompletion: ((GpsRefreshResult) -> Unit)? = null
 
-    @androidx.camera.camera2.interop.ExperimentalCamera2Interop
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(
@@ -123,16 +109,11 @@ class MainActivity : ComponentActivity() {
             WeedScannerTheme {
                 WeedScannerApp(
                     cameraStatus = cameraStatus.value,
-                    recordingState = recordingState.value,
                     rowMetadata = rowMetadata.value,
                     savedVideos = savedVideos.value,
                     savedAnalyses = savedAnalyses.value,
                     analysisState = analysisState.value,
                     historyNavigationRequest = historyNavigationRequest.value,
-                    onCameraReady = { boundCamera, boundVideoCapture ->
-                        videoCapture = boundVideoCapture
-                        checkCameraCapabilities(boundCamera)
-                    },
                     onRowMetadataChange = { rowMetadata.value = it },
                     onUnderVineZoneChange = { zone ->
                         underVineZoneStore.save(zone)
@@ -140,8 +121,6 @@ class MainActivity : ComponentActivity() {
                     },
                     onCheckPhoneCamera = { metadata, onChecked -> checkPhoneCameraSpecs(metadata, onChecked) },
                     onRefreshGps = { completion -> refreshGpsLocation(completion) },
-                    onRecordToggle = { toggleRecording() },
-                    onPauseToggle = { toggleRecordingPause() },
                     onOpenPhoneCamera = { openPhoneCamera() },
                     onOpenVideo = { openVideo(it) },
                     onShareVideo = { shareVideo(it) },
@@ -174,8 +153,6 @@ class MainActivity : ComponentActivity() {
 
     override fun onDestroy() {
         stopWatchingForSavedPhoneCameraVideo()
-        activeTiltRecorder?.stop()
-        activeTiltRecorder = null
         super.onDestroy()
     }
 
@@ -371,32 +348,6 @@ class MainActivity : ComponentActivity() {
         }.getOrNull()
     }
 
-    @androidx.camera.camera2.interop.ExperimentalCamera2Interop
-    private fun checkCameraCapabilities(boundCamera: Camera) {
-        val zoomState = boundCamera.cameraInfo.zoomState.value
-        val supportsOneX = zoomState != null &&
-            zoomState.minZoomRatio <= 1.0f &&
-            zoomState.maxZoomRatio >= 1.0f
-        val stabilizationLabel = detectStabilizationSupport(boundCamera)
-
-        if (supportsOneX) {
-            boundCamera.cameraControl.setZoomRatio(1.0f)
-            cameraStatus.value = cameraStatus.value.copy(
-                rearCamera = CheckState.Confirmed,
-                zoom = "1x set",
-                stabilization = stabilizationLabel,
-                metadata = "Camera metadata available",
-            )
-        } else {
-            cameraStatus.value = cameraStatus.value.copy(
-                rearCamera = CheckState.Confirmed,
-                zoom = "1x not exposed",
-                stabilization = stabilizationLabel,
-                metadata = "Limited camera metadata",
-            )
-        }
-    }
-
     private fun checkPhoneCameraSpecs(metadata: RowMetadata, onChecked: (RowMetadata) -> Unit) {
         val phoneModel = listOf(Build.MANUFACTURER, Build.MODEL)
             .filter { it.isNotBlank() }
@@ -449,137 +400,6 @@ class MainActivity : ComponentActivity() {
         )
 
         onChecked(metadata.withAutoCheckedCamera(cameraStatus.value))
-    }
-
-    @androidx.camera.camera2.interop.ExperimentalCamera2Interop
-    private fun detectStabilizationSupport(boundCamera: Camera): String {
-        return runCatching {
-            val camera2Info = Camera2CameraInfo.from(boundCamera.cameraInfo)
-            val videoModes = camera2Info.getCameraCharacteristic(
-                CameraCharacteristics.CONTROL_AVAILABLE_VIDEO_STABILIZATION_MODES
-            ) ?: intArrayOf()
-            val opticalModes = camera2Info.getCameraCharacteristic(
-                CameraCharacteristics.LENS_INFO_AVAILABLE_OPTICAL_STABILIZATION
-            ) ?: intArrayOf()
-            val hasVideoStabilization = videoModes.any { it != 0 }
-            val hasOpticalStabilization = opticalModes.any { it != 0 }
-
-            when {
-                hasVideoStabilization -> "Steady: supported"
-                hasOpticalStabilization -> "OIS: supported"
-                else -> "Steady: unavailable"
-            }
-        }.getOrElse {
-            "Steady: not confirmed"
-        }
-    }
-
-    @SuppressLint("MissingPermission")
-    private fun toggleRecording() {
-        val capture = videoCapture ?: run {
-            recordingState.value = recordingState.value.copy(message = "Camera is still starting")
-            return
-        }
-        val currentRecording = activeRecording
-
-        if (currentRecording != null) {
-            val pausedAt = activeRecordingPausedAt
-            if (recordingState.value.isPaused && pausedAt != null) {
-                val pausedDuration = System.currentTimeMillis() - pausedAt
-                activeRecordingStartedAt = (activeRecordingStartedAt ?: System.currentTimeMillis()) + pausedDuration
-            }
-            currentRecording.stop()
-            activeRecording = null
-            activeRecordingPausedAt = null
-            recordingState.value = recordingState.value.copy(
-                isRecording = false,
-                isPaused = false,
-                message = "Saving row video",
-            )
-            return
-        }
-
-        if (!rowMetadata.value.hasFreshGps(maxAgeMillis = FreshGpsMaxAgeMillis, maxAccuracyMeters = MaxGpsAccuracyMeters)) {
-            recordingState.value = recordingState.value.copy(
-                message = "GPS required. Refresh GPS in Setup before recording.",
-            )
-            return
-        }
-
-        val outputFile = createVideoFile()
-        val outputOptions = FileOutputOptions.Builder(outputFile).build()
-        activeRecordingMetadata = rowMetadata.value
-        activeRecordingStartedAt = System.currentTimeMillis()
-        activeTiltRecorder?.stop()
-        activeTiltRecorder = PhoneTiltRecorder(this).also { it.start() }
-        activeRecording = capture.output
-            .prepareRecording(this, outputOptions)
-            .start(mainExecutor) { event ->
-                when (event) {
-                    is VideoRecordEvent.Start -> {
-                        val startedAt = activeRecordingStartedAt ?: System.currentTimeMillis()
-                        recordingState.value = RecordingState(
-                            isRecording = true,
-                            isPaused = false,
-                            startedAtMillis = startedAt,
-                            message = "Recording row video",
-                        )
-                    }
-
-                    is VideoRecordEvent.Finalize -> {
-                        val error = event.error
-                        val startedAt = activeRecordingStartedAt ?: System.currentTimeMillis()
-                        val durationSeconds = ((System.currentTimeMillis() - startedAt) / 1000).coerceAtLeast(0)
-                        val (tiltSummary, tiltSamples) = activeTiltRecorder?.stop() ?: (null to emptyList())
-                        activeTiltRecorder = null
-                        val savedVideo = if (error == VideoRecordEvent.Finalize.ERROR_NONE) {
-                            writeTiltSamples(outputFile.absolutePath, tiltSamples, tiltSummary)
-                            val metadata = (activeRecordingMetadata ?: rowMetadata.value).withSensorTilt(tiltSummary)
-                            addSavedVideo(outputFile, metadata, durationSeconds)
-                        } else null
-                        activeRecordingMetadata = null
-                        activeRecordingStartedAt = null
-                        activeRecordingPausedAt = null
-                        recordingState.value = RecordingState(
-                            isRecording = false,
-                            isPaused = false,
-                            lastSavedPath = outputFile.absolutePath,
-                            message = if (error == VideoRecordEvent.Finalize.ERROR_NONE) {
-                                "Saved ${savedVideo?.title}"
-                            } else {
-                                "Recording finished with camera error $error"
-                            },
-                        )
-                    }
-                }
-            }
-    }
-
-    private fun toggleRecordingPause() {
-        val currentRecording = activeRecording ?: return
-        if (recordingState.value.isPaused) {
-            val pausedAt = activeRecordingPausedAt
-            if (pausedAt != null) {
-                val pausedDuration = System.currentTimeMillis() - pausedAt
-                activeRecordingStartedAt = (activeRecordingStartedAt ?: System.currentTimeMillis()) + pausedDuration
-            }
-            activeRecordingPausedAt = null
-            currentRecording.resume()
-            activeTiltRecorder?.resume()
-            recordingState.value = recordingState.value.copy(
-                isPaused = false,
-                startedAtMillis = activeRecordingStartedAt,
-                message = "Recording row video",
-            )
-        } else {
-            activeRecordingPausedAt = System.currentTimeMillis()
-            currentRecording.pause()
-            activeTiltRecorder?.pause()
-            recordingState.value = recordingState.value.copy(
-                isPaused = true,
-                message = "Recording paused",
-            )
-        }
     }
 
     @SuppressLint("MissingPermission")
@@ -662,14 +482,6 @@ class MainActivity : ComponentActivity() {
 
     private fun Location.accuracyMetersOrNull(): Float? {
         return if (hasAccuracy()) accuracy else null
-    }
-
-    private fun createVideoFile(): File {
-        val directory = File(getExternalFilesDir(null), "row_videos").apply {
-            mkdirs()
-        }
-        val timestamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(System.currentTimeMillis())
-        return File(directory, "row_$timestamp.mp4")
     }
 
     private fun createImportedVideoFile(): File {
@@ -931,7 +743,6 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-const val CameraPermission = Manifest.permission.CAMERA
 const val FineLocationPermission = Manifest.permission.ACCESS_FINE_LOCATION
 const val CoarseLocationPermission = Manifest.permission.ACCESS_COARSE_LOCATION
 const val PostNotificationsPermission = Manifest.permission.POST_NOTIFICATIONS

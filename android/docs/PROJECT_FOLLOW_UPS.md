@@ -1408,3 +1408,111 @@ controlInterpretation and the group.area_share / group.count_share wording, reco
 - Updated paths: scripts/*.mjs -> ../../shared/reference-data; IngredientReferenceCopyTest -> ../../shared/reference-data; tools model defaults -> ../shared/model/weed_yolo26s_960.pt; tool examples -> ../data/...; AGENTS.md, docs/START_HERE.md, docs/SKILL.md. tools/requirements.txt (84 packages, uv pip freeze) so the Python environment can be rebuilt.
 - Checked: assembleDebug + unit/phone test compile from android/; packaged reference JSON and both .tflite byte-identical to the last good APK; scripts' paths resolve; Python env still imports ultralytics/cv2 after the move; installed on the phone, no crash.
 - Root .gitignore keeps data/, research/, builds, caches, venvs, keys and personal settings out of git. Preview: 424 files, ~171 MB, largest 36.6 MB (.tflite). No secrets; the Windows user name appears in 3 training-path notes.
+- Under-vine lines on their own page (user request, 2026-11-13): Prepare this video now shows short summaries that fit on one screen (video card; (1) Under-vine lines: status + Set lines / Adjust lines; (2) Paper reference: status + Mark paper in video; Next: Detection mode). Set/Adjust lines opens "Under-vine lines" (AppTab.UnderVineLines, UnderVineLinesScreen): lines shown at once (saved ones or the 10%/65% start), frame slider (starts mid-video), check strip, Save lines / Use whole picture -> saves (this video + default for new videos) and returns; Back returns without saving. Checked on the phone (no lines saved during the check).
+- Prepare this video wording (user request): each card now says what the step is in plain (non-italic) text, then "Now: <setting>" with its button on the same row (Set lines / Adjust lines; Mark paper / Change); page fits on one screen on the S24 Ultra (checked). Lines page sentence reworded: saved lines are used for this video and new recorded/imported videos start with them (mount usually unchanged); adjustable per video.
+- Open question for the user: lines that follow the drip pipe per frame (pipe at 6-17% of picture height p10-p90, max 26%, hidden in ~40% of frames in the 203-weed video), holding the last position when hidden, falling back to fixed lines without a pipe; test against fixed lines on the user's videos before use.
+- Wording (user): lines mark the "under-vine zone" (labels Zone top / Zone bottom, no drip-line wording); paper reference described as a known-size reference for more accurate area and volume (no camera height); explanation under Save lines removed.
+- Zone-following research (tools/under_vine_zone_follow_research.py, docs/under_vine_zone_follow_20261113.jpg): per-row profiles (greenness, brightness, dark share, vertical edges) of each frame aligned to the frame where the lines were drawn (shift +-25%, scale 0.88-1.12). User's 203-weed video, lines 10%/66% drawn at 52 s, checked in the 62 one-second frames where the drip pipe is visible: fixed lines off by median 3.5%, p90 8.9%, max 17% of picture height; followed lines off by median 1.9%, p90 2.8%, max 3.5% (includes pipe-finder noise). At 76-86 s the zone slid down up to 12%; fixed bottom line cut the zone, followed lines stayed on it. Row start (1 s, post) and end (96 s, headland) give large shifts: need a confidence floor / hold-last rule. Not yet in the app.
+- Zone following built into the app (2026-11-13): ml/ZoneFollower.kt (port of the research tool: 135x240 per-row profile of greenness, brightness, dark share, |Sobel y|; 9-tap vertical blur; standardised; shift +-25% x scale 0.88-1.12 search). Saved lines (UnderVineZone v2) carry the profile of the frame they were drawn on (Base64 int8). Analysis: 15 frames at 5-95% are matched first; the lines follow only if the median match >= 0.7, else fixed lines as before. Per frame: accept a match >= max(0.6, video median - 0.1); each line moves <= 8% of picture height per second and stays within 20% of where it was drawn; otherwise hold. Annotated video shades/draws the moving lines; tracking log has zoneTop/zoneBottom/zoneMatch; AnalysisResult.underVineZoneFollowed / underVineZoneMatch (store indexes 73-74); results text says whether the lines followed the zone. Lines page check strip shows followed positions and says follow / stay fixed.
+- Other footage check (Python): older July-Aug 2025 videos (camera pointing down, no lane, uniform dry grass) match poorly (median 0.20-0.61) and following there was no better or worse than fixed lines, so they fall back to fixed lines. Both November mount videos pass (0.83, 0.72).
+- Phone runs (MotionHeightRunTest, -e zoneReferenceSeconds): 203-weed video, lines 10%/66% drawn at 52 s: fixed 82 weeds (57 grass, 25 broadleaf) vs following 59 (33 grass, 26 broadleaf); the difference builds 60-90 s when the zone slid down and the fixed top line took in grass beyond the row (red box at 88 s, docs check). Lines held at 8%/68% through the end-of-row headland after the relative score rule (before it they were squeezed to 0-48%). Second video, 12%/68% drawn at 65 s: fixed 76 (42 grass, 34 broadleaf) vs following 72 (36, 36); top line ranged 3-18%, bottom 62-78%. App lines match the Python tool within ~1% of picture height. Saved data unchanged (md5).
+- Noticed: in the last ~10 s of the 203-weed video (headland after the row end) grass counts rise (19 -> 33 grass between 86 and 96 s) with fixed or following lines. Possible follow-up: frames that do not look like the row at all (very low zone match) could be left out of counting.
+- Headland / outside-the-row frames (checked, NOT built): the zone match is low at both ends of both November videos (start 0.32-0.55, end 0.43-0.52, in-row mostly 0.6-0.9), and those edge stretches held 8 of 59 and 6 of 72 counted weeds. But by eye the low-scoring starts are the row start at the end post / anchor wire with real under-vine weeds, and the second video's low end (92-94 s) is still in the row; only the first video's last ~3 s (96-98 s) are headland grass. A score-based trim would drop real weeds, so it was not added. Advice: stop recording when the ATV leaves the row; optional manual "row ends at" trim only if that is not workable (user prefers no per-drive input).
+- Paper reference page (user requests): "Pick a frame" text now says the strip is the first 15 seconds, one frame every half second; "Paper not found automatically" line removed (and no "found in 0 frames"); Letter/A4 sizes shown in the Setup units (21.6 x 27.9 cm / 8.5 x 11.0 in; 21.0 x 29.7 cm / 8.3 x 11.7 in) without source links (user exception to cite-every-fact); Result shows the field of view used (e.g. 60 x 47 deg, Auto checked) with Change, and a missing field of view gets a "Set field of view" button; both open Edit setup and return to the paper page (videoSetupReturnTab). Corner taps are not kept across that trip (re-tap after changing the field of view).
+
+## Code and algorithm review (2026-11-14)
+
+Reviewed counting (WeedTrackCounter), area (WeedSizeEstimator, TrackAreaMeasurements, AreaFill), volume (MotionHeight,
+fillVolume), the analyzer and the database.
+
+Changed (no change to counts, area or volume of new runs):
+- weeds table: new `area_source` column (Measured / Filled), database version 3; filled-in areas are now saved per weed.
+- Saved pre-November volumes: the grass/broadleaf split used the two assumed heights the wrong way round; fixed.
+- WeedSizeEstimator no longer returns an assumed-height volume; volume only comes from measured heights.
+- Removed ExperimentalWeedHeightEstimator (replaced by MotionHeight) and its two tests.
+- WeedTrackCounter: merged two identical gap constants, removed an unused return value and two aliases.
+
+Checked, left as is:
+- Counting a weed the first time it is seen: 23 of 78 weeds in the 2026-11-13 Thorough run were seen in one frame only
+  (median confidence 0.25 against 0.72+ for weeds seen 3+ times). Looked at all 23 in the detected video: about 18 are
+  real small weeds, so a "seen twice" rule would drop real weeds. Not changed.
+
+Open findings (need a decision or field data):
+1. Fallen grape clusters are detected as broadleaf weeds (#15, #20 in that run). Add them as "not a weed" examples
+   when correcting the hard frames.
+2. Weeds on the under-vine line: 8 of the 23 single-view weeds sat on the lower line and were inside the zone for one
+   frame. A weed counts if it is ever inside. Option: decide by where the weed's root is in most of its views.
+3. Area of tall weeds is too large: pixels are projected onto the ground, but a canopy at height h is closer to the
+   camera, so its true area is ground area x (1 - h/H)^2 (about 0.8 for an 10 cm canopy under a 0.95 m camera).
+   The per-weed measured height could correct this; check on the field day with a sheet raised to a known height.
+4. In-app camera (CameraWorkspaceScreen, CameraPreview, CameraX) can no longer be reached: Record opens the phone's
+   camera app. Removing it would drop about 600 lines, the CameraX libraries and maybe the CAMERA permission.
+5. The drive record is one text of 77 position-numbered fields (record_text). It works and old saves depend on it;
+   moving the fields to named columns or JSON is a larger change, best after version 1.
+6. Explanations are italic on about 50 places (ExplainerText) and plain on the newer pages; pick one style.
+
+## Herbicide narrowing, remaining step 2 items (2026-11-14)
+
+- DriveWeedSummary (new): from the drive's per-weed rows, the grass/broadleaf split of weed area (only when every weed
+  has an area) and how much of the row had weeds (1 m stretches; a weed's place = its middle video time x row length,
+  assuming a steady driving speed).
+- "Herbicide options for these weeds" card now starts with "From this video": weed type by area (mixed stands only),
+  measured weed height, and "Along the row: weeds in about X of Y (Z%)".
+- Fit ranking uses each type's share of weed area when available, otherwise counts (as before).
+- Area to treat has a third choice, "Weedy parts": label rate x ground monitored x share of weedy stretches. Same label
+  rule as "Weeds only" (shown only when the label allows treating part of the strip).
+- Checked on the phone with the 78-weed run: 32 m of 55 m (58%); glufosinate 4.5-7.7 g whole strip, 2.6-4.5 g weedy parts.
+- Not done: step 3 (review the other 16 labels for height/stage limits; needs the user's sign-off). Tests not written.
+
+## Under-vine line rule, plain explanations, tilt finding (2026-11-14)
+
+- Weeds on an under-vine line: a weed now counts while its root was inside the lines in at least half of its views
+  (before: if it was ever inside). Weeds rooted up to 8% of the picture height outside a line are followed but not
+  counted (VideoFrameAnalyzer zoneMarginShare; WeedTrackCounter zoneHits, uncountTrack). Same video, Standard, lines
+  17.8-80.8%: old rule 76 weeds / 0.464 m2, new rule 75 weeds / 0.462 m2 (4 followed but never counted, 1 counted then
+  dropped, 1 counted later). Small effect: weeds seen once on the line still count.
+- Explanations (ExplainerText / explainerStyle) are plain, no longer italic.
+- Finding: the phone's tilt during recording is only saved by the unreachable in-app recorder (PhoneTiltRecorder in
+  MainActivity.toggleRecording). Videos recorded with the phone's camera app have no tilt readings, so the typed setup
+  tilt (or the paper reference tilt) is used for the whole video. Removed the setup sentence that said recorded videos
+  save the measured tilt. Decision pending: remove the in-app camera (recommended for version 1) or record tilt in the
+  background while the camera app is open.
+
+## In-app camera removed (2026-11-14)
+
+- User decision: record only with the phone's camera app (Super Steady); typed tilt plus the paper reference for
+  version 1. Field day: compare area of a known-size sheet on smooth and bumpy ground; if bumpy is clearly worse,
+  build background tilt recording while the camera app is open.
+- Removed: camera/CameraPreview.kt, CameraWorkspaceScreen and its panels, PermissionScreen, MainActivity recording
+  (toggleRecording, pause, checkCameraCapabilities, detectStabilizationSupport, createVideoFile), the CameraX
+  libraries and the CAMERA permission. CaptureScreens.kt 858 -> 304 lines, MainActivity.kt 948 -> 759. APK about 2.4 MB smaller.
+- Kept for a later background tilt recorder: PhoneTiltRecorder, writeTiltSamples, withSensorTilt (PhoneTilt.kt, now
+  unused). TiltTimeline is still read for older videos that have readings.
+- Phone tests GrowerQuestionsFlowTest, RecordVideoFlowTest, RowLengthSetupTest updated to the new WeedScannerApp
+  parameters (compiled, not run).
+- Checked on the phone: Capture > Record Video > Update GPS and open camera opens the Samsung camera (Super Steady on) without the CAMERA permission. Recording and returning with a new video not tried.
+
+## Six weed-size rules added (2026-11-14, user sign-off "if it is useful, do it")
+
+- product_references.json: WeedHeight Check rules for fluazifop, sethoxydim, clethodim, carfentrazone, paraquat and
+  rimsulfuron (label words and PDF pages in docs/LABEL_WEED_SIZE_REVIEW_20261114.md); version
+  US-grape-reference-2026-11-14.1; resealed with scripts/seal-reviewed-product-catalog.mjs. Rule count 96 -> 102
+  (ProductReferenceStoreTest and product-reference-catalog.test.mjs updated; the node catalog test passes).
+- MeasuredWeedHeights.from(weeds, classIndex): grass-only products use grass heights, broadleaf-only products
+  broadleaf heights, both-type products all weeds. Fewer than 10 measured weeds of a type = no height check.
+- ProductUseAssessment.sizeWarnings: matched weed-size checks show on the card under "Weed size" (not only inside
+  Details and sources).
+- Not yet seen on the phone (locked). Expected on the 78-weed run: carfentrazone shows the warning (19 of 54 measured
+  broadleaf weeds are 3 in or taller); paraquat does not (1 of 54 over 6 in).
+- No product names in shown text: cards are headed by the active ingredient (user confirmed 2026-11-14).
+
+## Detailed guidance shortened (2026-11-14)
+
+- User: the herbicide cards were too long and "From this video" repeated other pages.
+- "Herbicide options for these weeds": every ingredient is one closed row (name, Best fit / Partial fit, Show), with
+  a short flag line when it has a status or a weed-size warning ("Label review needed · Weed size warning"). Tapping
+  opens the full card unchanged. The prevention list shows the same flag line.
+- Removed the "From this video" block (WeedFactsLines): height is in each weed-size warning, the weedy length is
+  under Area to treat when "Weedy parts" is chosen, the type split by area is on the results page.
+- Checked on the phone (78-weed run): six rows fit on one screen; Carfentrazone-ethyl opens to its full card.
+- Later the same day (user): the flag line under closed rows was removed; warnings show when a row is opened. The card has two groups: "Area to treat" (buttons + one line) and "N ingredients fit equally" (one line + rows).

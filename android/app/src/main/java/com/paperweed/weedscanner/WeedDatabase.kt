@@ -9,8 +9,8 @@ import android.database.sqlite.SQLiteOpenHelper
  *
  * drives  one analysed drive along one row: block, row, date, video, counts, area, volume, cover, and the full
  *         record text (same fields as the old shared-preferences record, so nothing is lost).
- * weeds   one counted weed in one drive: type, first/last video time (its place along the row), area, height,
- *         where the height came from (Measured / Filled from similar weeds), volume, and measured plant height (top_cm).
+ * weeds   one counted weed in one drive: type, first/last video time (its place along the row), area and height,
+ *         where each came from (Measured / Filled from similar weeds), volume, and measured plant height (top_cm).
  * meta    small key/value notes, e.g. when old records were copied in.
  *
  * Drives of the same row are linked by the same block_name + row_name text; the weeds table lets the app show where along
@@ -59,6 +59,7 @@ internal class WeedDatabase private constructor(context: Context, name: String) 
                 height_source TEXT,
                 volume_cm3 REAL,
                 top_cm REAL,
+                area_source TEXT,
                 PRIMARY KEY (drive_id, track_id)
             )
             """.trimIndent(),
@@ -69,11 +70,16 @@ internal class WeedDatabase private constructor(context: Context, name: String) 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
         // Add steps for each version; never drop tables holding grower data.
         if (oldVersion < 2) db.execSQL("ALTER TABLE weeds ADD COLUMN top_cm REAL") // measured plant height (2026-11-13)
+        if (oldVersion < 3) {
+            // Whether a weed's area was measured or filled in (2026-11-14); earlier rows only held measured areas.
+            db.execSQL("ALTER TABLE weeds ADD COLUMN area_source TEXT")
+            db.execSQL("UPDATE weeds SET area_source = 'Measured' WHERE area_m2 IS NOT NULL")
+        }
     }
 
     companion object {
         const val DefaultName = "weedscanner.db"
-        private const val Version = 2
+        private const val Version = 3
         private val open = mutableMapOf<String, WeedDatabase>()
 
         fun open(context: Context, name: String = DefaultName): WeedDatabase = synchronized(open) {

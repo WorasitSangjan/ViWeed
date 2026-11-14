@@ -8,8 +8,8 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToLong
 
-private const val UncountedTrackGapMillis = 2_500L
-private const val CountedTrackGapMillis = 2_500L
+// A weed not seen for this long is forgotten (every weed is counted the first time it is seen).
+private const val TrackGapMillis = 2_500L
 private const val MaxFrameStepForMatch = 2
 private const val MinimumHitsForGapReconnect = 2
 private const val MinimumAppearanceSimilarity = 0.56f
@@ -70,6 +70,8 @@ internal data class CountedWeedSize(
     val lastSeenMillis: Long? = null,
     /** Measured plant height (weed top), cm; null when not measured. */
     val measuredTopCm: Double? = null,
+    /** How much the weed's area changed between the views used for it (standard deviation, m²). */
+    val areaSpreadM2: Double? = null,
 )
 
 /**
@@ -118,6 +120,8 @@ internal data class TrackedDetection(
     val detection: ModelDetection,
     val trackId: Int,
     val isNew: Boolean,
+    /** False for a weed followed near the under-vine lines but not (yet) counted. */
+    val counted: Boolean = true,
 )
 
 internal data class TrackMotionState(
@@ -148,6 +152,8 @@ private data class WeedTrack(
     var velocityX: Float = 0f,
     var velocityY: Float = 0f,
     var hits: Int = 1,
+    /** Views with the root inside the under-vine zone; the weed counts while these are at least half of [hits]. */
+    var zoneHits: Int = 1,
     var counted: Boolean = false,
     var countedClassIndex: Int? = null,
     var countedSize: WeedSizeEstimate? = null,
@@ -167,9 +173,8 @@ private data class WeedTrack(
         sampleTimeMillis: Long,
         frameNumber: Int,
         appearance: WeedAppearance?,
-    ): Float {
+    ) {
         val elapsedSeconds = ((sampleTimeMillis - lastSeenAtMillis).coerceAtLeast(1L)) / 1000f
-        val previousCenterY = detection.centerY
         val measuredVelocityX = (next.centerX - detection.centerX) / elapsedSeconds
         val measuredVelocityY = (next.centerY - detection.centerY) / elapsedSeconds
         if (hits == 1) {
@@ -193,7 +198,6 @@ private data class WeedTrack(
         hits += 1
         classConfidence[next.classIndex] =
             classConfidence.getOrDefault(next.classIndex, 0f) + next.confidence
-        return previousCenterY
     }
 }
 
@@ -286,15 +290,15 @@ internal class WeedTrackCounter(
         sampleTimeMillis: Long = (frameNumber - 1L) * 1000L,
         appearances: List<WeedAppearance?> = List(detections.size) { null },
         estimateSize: (ModelDetection, Int) -> WeedSizeEstimate = { _, _ -> WeedSizeEstimate() },
+        /** Per detection: is its root inside the under-vine zone in this frame? (All true without a zone.) */
+        inZone: List<Boolean> = List(detections.size) { true },
     ): WeedCounts {
+        require(inZone.size == detections.size) { "Each detection must have a corresponding zone entry" }
         require(appearances.size == detections.size) {
             "Each detection must have a corresponding appearance entry"
         }
         val frameDetections = arrayOfNulls<TrackedDetection>(detections.size)
-        tracks.removeAll { track ->
-            sampleTimeMillis - track.lastSeenAtMillis >
-                if (track.counted) CountedTrackGapMillis else UncountedTrackGapMillis
-        }
+        tracks.removeAll { track -> sampleTimeMillis - track.lastSeenAtMillis > TrackGapMillis }
 
         val shift = recentShift.takeIf { frameNumber - recentShiftFrame in 1..RecentShiftMaxAgeFrames }
         val candidates = tracks.flatMapIndexed { trackIndex, track ->
@@ -331,13 +335,19 @@ internal class WeedTrackCounter(
                 frameNumber = frameNumber,
                 appearance = appearances[candidate.detectionIndex],
             )
+            if (inZone[candidate.detectionIndex]) track.zoneHits += 1
             collectAreaSample(track, detection, frameWidth, frameHeight, estimateSize)
+            // A weed on a zone line counts only while it was inside in at least half of its views.
+            val wasCounted = track.counted
+            val inside = track.zoneHits * 2 >= track.hits
+            if (inside && !wasCounted) countNewTrack(track) else if (!inside && wasCounted) uncountTrack(track)
             correctClassIfChanged(track)
             if (track.counted) refreshCountedSize(track)
             frameDetections[candidate.detectionIndex] = TrackedDetection(
                 detection = detection,
                 trackId = track.id,
-                isNew = false,
+                isNew = track.counted && !wasCounted,
+                counted = track.counted,
             )
             matchedTracks += candidate.trackIndex
             matchedDetections += candidate.detectionIndex
@@ -351,14 +361,16 @@ internal class WeedTrackCounter(
                     lastSeenAtMillis = sampleTimeMillis,
                     lastSeenFrameNumber = frameNumber,
                     anchorAppearance = appearances[detectionIndex],
+                    zoneHits = if (inZone[detectionIndex]) 1 else 0,
                 )
                 collectAreaSample(track, detection, frameWidth, frameHeight, estimateSize)
-                countNewTrack(track)
+                if (inZone[detectionIndex]) countNewTrack(track)
                 tracks += track
                 frameDetections[detectionIndex] = TrackedDetection(
                     detection = detection,
                     trackId = track.id,
-                    isNew = true,
+                    isNew = track.counted,
+                    counted = track.counted,
                 )
             }
         }
@@ -377,6 +389,7 @@ internal class WeedTrackCounter(
      */
     fun needsHeight(trackId: Int, boxAreaPx: Float): Boolean {
         val track = tracks.firstOrNull { it.id == trackId } ?: return false
+        if (!track.counted) return false
         if (track.heightAttempts < MaxHeightAttempts) return true
         val biggest = track.heightViews.maxOfOrNull { it.boxAreaPx } ?: return false
         return track.heightAttempts < MaxHeightAttemptsWithBiggerView && boxAreaPx >= BiggerViewRatio * biggest
@@ -405,6 +418,21 @@ internal class WeedTrackCounter(
             monocotCount = counts.monocotCount + if (classIndex == 1) 1 else 0,
         )
         refreshCountedSize(track)
+    }
+
+    /** Takes a weed back out of the count and the size totals (it turned out to sit outside the under-vine zone). */
+    private fun uncountTrack(track: WeedTrack) {
+        val classIndex = track.countedClassIndex
+        counts = counts.copy(
+            weedCount = counts.weedCount - 1,
+            dicotCount = counts.dicotCount - if (classIndex == 0) 1 else 0,
+            monocotCount = counts.monocotCount - if (classIndex == 1) 1 else 0,
+        )
+        track.counted = false
+        track.countedClassIndex = null
+        removeCountedSize(track)
+        countedWeeds.remove(track.id)
+        publishSizeTotals()
     }
 
     private fun correctClassIfChanged(track: WeedTrack) {
@@ -442,7 +470,7 @@ internal class WeedTrackCounter(
         val topCm = keptViews.map { it.result.topCm }.sorted().takeIf { it.isNotEmpty() }
             ?.let { it[(it.size - 1) / 2] }?.coerceAtLeast(0.0)
         countedWeeds[track.id] = CountedWeedSize(track.classIndex, area, heightCm, track.id, track.firstSeenAtMillis,
-            track.lastSeenAtMillis, topCm)
+            track.lastSeenAtMillis, topCm, track.areaMeasurements.spreadM2)
         val revised = WeedSizeEstimate(
             areaM2 = area,
             // Measured canopy height (median of the weed's pixels) x ground area; no height, no volume.
@@ -453,16 +481,7 @@ internal class WeedTrackCounter(
         val previousClassIndex = track.countedSizeClassIndex
         if (previous == revised && previousClassIndex == track.classIndex) return
 
-        if (previous != null) {
-            previous.areaUnavailableCause?.let { cause ->
-                areaFailureCounts[cause] = areaFailureCounts.getValue(cause) - 1
-            }
-            if (previous.areaM2 == null) unmeasuredWeedCount -= 1
-            else measuredAreaM2 -= previous.areaM2
-            measuredVolumeCm3 -= previous.volumeCm3 ?: 0L
-            if (previous.volumeCm3 != null) weedsWithVolume -= 1
-            removeClassArea(previousClassIndex, previous.areaM2)
-        }
+        removeCountedSize(track)
         if (revised.areaM2 == null) unmeasuredWeedCount += 1
         else measuredAreaM2 += revised.areaM2
         measuredVolumeCm3 += revised.volumeCm3 ?: 0L
@@ -474,6 +493,25 @@ internal class WeedTrackCounter(
 
         track.countedSize = revised
         track.countedSizeClassIndex = track.classIndex
+        publishSizeTotals()
+    }
+
+    /** Takes the weed's current size out of the running totals. */
+    private fun removeCountedSize(track: WeedTrack) {
+        val previous = track.countedSize ?: return
+        previous.areaUnavailableCause?.let { cause ->
+            areaFailureCounts[cause] = areaFailureCounts.getValue(cause) - 1
+        }
+        if (previous.areaM2 == null) unmeasuredWeedCount -= 1
+        else measuredAreaM2 -= previous.areaM2
+        measuredVolumeCm3 -= previous.volumeCm3 ?: 0L
+        if (previous.volumeCm3 != null) weedsWithVolume -= 1
+        removeClassArea(track.countedSizeClassIndex, previous.areaM2)
+        track.countedSize = null
+        track.countedSizeClassIndex = null
+    }
+
+    private fun publishSizeTotals() {
         counts = counts.copy(
             areaM2 = if (unmeasuredWeedCount == 0) measuredAreaM2.coerceAtLeast(0.0) else null,
             volumeCm3 = if (unmeasuredWeedCount == 0 && weedsWithVolume == counts.weedCount) measuredVolumeCm3 else null,
@@ -536,18 +574,16 @@ private fun WeedTrack.matchScore(
     }
     val consecutiveAppearanceRecovery = frameStep <= 1 &&
         (latestAppearanceSimilarity ?: 0f) >= MinimumGapAppearanceSimilarity
-    val baseAllowedX = if (established) {
+    val allowedX = if (established) {
         max(detection.width * 0.9f, frameWidth * EstablishedTrackFrameWidthRatio)
     } else {
         max(detection.width * 2.0f, frameWidth * 0.18f)
     } * timeScale
-    val baseAllowedY = if (established) {
+    val allowedY = if (established) {
         max(detection.height * 0.8f, frameHeight * EstablishedTrackFrameHeightRatio)
     } else {
         max(detection.height * 1.4f, frameHeight * 0.14f)
     } * timeScale
-    val allowedX = baseAllowedX
-    val allowedY = baseAllowedY
     val distanceX = abs(next.centerX - predictedX)
     val distanceY = abs(next.centerY - predictedY)
     if (distanceX > allowedX || distanceY > allowedY) return 0f

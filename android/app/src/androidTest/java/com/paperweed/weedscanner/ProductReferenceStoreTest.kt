@@ -49,7 +49,7 @@ class ProductReferenceStoreTest {
             "59639-99", "100-526", "352-768", "70506-36", "71512-18"),
             catalog!!.products.map { it.epaRegistration }.toSet())
         assertEquals(19, catalog.products.sumOf { it.uses.size })
-        assertEquals(96, catalog.products.sumOf { product -> product.uses.sumOf { it.rules.size } })
+        assertEquals(102, catalog.products.sumOf { product -> product.uses.sumOf { it.rules.size } })
         assertEquals(setOf("CA", "ID", "MI", "NY", "OR", "PA", "WA"), catalog.targetStates)
         assertEquals(LocalDate.of(2026, 11, 9), catalog.reviewedOn) // Michigan added 2026-11-09
         assertEquals(LabelCurrency.LatestListed, catalog.products.first().currency)

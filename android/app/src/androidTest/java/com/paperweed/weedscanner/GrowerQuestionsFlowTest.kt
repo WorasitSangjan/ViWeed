@@ -84,12 +84,12 @@ class GrowerQuestionsFlowTest {
                         WeedScannerTheme {
                             Box(Modifier.width(width.dp).height(640.dp).testTag("grower_page")) {
                                 WeedScannerApp(
-                                    cameraStatus = CameraStatus(), recordingState = RecordingState(),
+                                    cameraStatus = CameraStatus(),
                                     rowMetadata = RowMetadata(), savedVideos = emptyList(), savedAnalyses = records.value,
                                     analysisState = state.value, historyNavigationRequest = 0,
-                                    onCameraReady = { _, _ -> }, onRowMetadataChange = {},
+                                    onRowMetadataChange = {},
                                     onCheckPhoneCamera = { value, checked -> checked(value) },
-                                    onRefreshGps = {}, onRecordToggle = {}, onPauseToggle = {}, onOpenPhoneCamera = {},
+                                    onRefreshGps = {}, onOpenPhoneCamera = {},
                                     onOpenVideo = {}, onShareVideo = {}, onOpenDetectedVideo = {}, onShareDetectedVideo = {},
                                     onDeleteDetectedVideo = {}, onOpenAnalysisRecord = { record ->
                                         state.value = AnalysisState(selectedVideoId = record.sourceVideoId,

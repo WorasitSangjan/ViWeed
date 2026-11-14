@@ -54,7 +54,9 @@ internal fun AnalysisResult.detectionGuidanceEvidence(): DetectionGuidanceEviden
             "Confirm the detected weed species and weed growth stage. Vine age, vine growth stage, harvest plans and vineyard location then narrow the label checks."
         else -> "Review the video and repeat detection if weeds are visible but missing from the result."
     }
-    val rawArea = if (areaUnavailableCauses.isEmpty()) areaM2 ?: treatment?.weedCanopyAreaM2 else null
+    // Edge-only weeds filled in with a typical size leave a full area even though their cause is still recorded.
+    val rawArea = if (areaUnavailableCauses.isEmpty() || (areaFilledWeeds > 0 && areaM2 != null))
+        areaM2 ?: treatment?.weedCanopyAreaM2 else null
     val rawGround = treatment?.surveyedGroundAreaM2
     val invalid = rawArea?.let { !it.isFinite() || it < 0.0 } == true ||
         rawGround?.let { !it.isFinite() || it <= 0.0 } == true ||

@@ -6,9 +6,6 @@ import android.net.Uri
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.camera.core.Camera
-import androidx.camera.video.Recorder
-import androidx.camera.video.VideoCapture
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -42,11 +39,9 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
-import com.paperweed.weedscanner.CameraPermission
 import com.paperweed.weedscanner.CameraStatus
 import com.paperweed.weedscanner.AnalysisResult
 import com.paperweed.weedscanner.AnalysisState
-import com.paperweed.weedscanner.RecordingState
 import com.paperweed.weedscanner.RowMetadata
 import com.paperweed.weedscanner.ScanQuality
 import com.paperweed.weedscanner.GrowerContext
@@ -71,6 +66,7 @@ internal enum class AppTab {
     History,
     ScanSetup,
     PaperReference,
+    UnderVineLines,
     ScanningVideo,
     Analysis,
     AnalysisResult,
@@ -81,12 +77,6 @@ internal enum class AppTab {
 internal enum class ScanMode {
     Record,
 }
-
-private val ScanPermissions = arrayOf(
-    CameraPermission,
-    FineLocationPermission,
-    CoarseLocationPermission,
-)
 
 private val LocationPermissions = arrayOf(
     FineLocationPermission,
@@ -128,18 +118,14 @@ private fun hasNotificationAccess(context: android.content.Context): Boolean {
 @Composable
 fun WeedScannerApp(
     cameraStatus: CameraStatus,
-    recordingState: RecordingState,
     rowMetadata: RowMetadata,
     savedVideos: List<SavedRowVideo>,
     savedAnalyses: List<SavedAnalysisRecord>,
     analysisState: AnalysisState,
     historyNavigationRequest: Long,
-    onCameraReady: (Camera, VideoCapture<Recorder>) -> Unit,
     onRowMetadataChange: (RowMetadata) -> Unit,
     onCheckPhoneCamera: (RowMetadata, (RowMetadata) -> Unit) -> Unit,
     onRefreshGps: ((GpsRefreshResult) -> Unit) -> Unit,
-    onRecordToggle: () -> Unit,
-    onPauseToggle: () -> Unit,
     onOpenPhoneCamera: () -> Unit,
     onOpenVideo: (SavedRowVideo) -> Unit,
     onShareVideo: (SavedRowVideo) -> Unit,
@@ -160,19 +146,15 @@ fun WeedScannerApp(
     var selectedTab by remember { mutableStateOf(AppTab.Setup) }
     var selectedAnalysisVideo by remember { mutableStateOf<SavedRowVideo?>(null) }
     var editingVideoSetup by remember { mutableStateOf<SavedRowVideo?>(null) }
+    // Where Edit setup returns to for a saved video (Detection setup, or the paper page that opened it).
+    var videoSetupReturnTab by remember { mutableStateOf(AppTab.ScanSetup) }
+    var setupScrollToPhoneModel by remember { mutableStateOf(false) }
     var selectedScanQuality by remember { mutableStateOf(ScanQuality.Standard) }
     var growerContextRecordId by remember { mutableStateOf<Long?>(null) }
     val currentAnalysisRecord = savedAnalyses.firstOrNull { it.id == analysisState.selectedAnalysisId }
         ?.takeIf { it.sourceVideoId == selectedAnalysisVideo?.id }
     var activeScanMode by remember { mutableStateOf<ScanMode?>(null) }
-    var pendingCameraMode by remember { mutableStateOf<ScanMode?>(null) }
     var pendingGpsRefresh by remember { mutableStateOf<((GpsRefreshResult) -> Unit)?>(null) }
-    var hasCameraPermission by remember {
-        mutableStateOf(
-            ContextCompat.checkSelfPermission(context, CameraPermission) ==
-                PackageManager.PERMISSION_GRANTED
-        )
-    }
     var hasLocationPermission by remember {
         mutableStateOf(
             ContextCompat.checkSelfPermission(context, FineLocationPermission) ==
@@ -186,8 +168,6 @@ fun WeedScannerApp(
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
     ) { grants ->
-        hasCameraPermission = grants[CameraPermission] == true ||
-            ContextCompat.checkSelfPermission(context, CameraPermission) == PackageManager.PERMISSION_GRANTED
         hasLocationPermission = grants[FineLocationPermission] == true ||
             grants[CoarseLocationPermission] == true ||
             ContextCompat.checkSelfPermission(context, FineLocationPermission) == PackageManager.PERMISSION_GRANTED ||
@@ -198,13 +178,6 @@ fun WeedScannerApp(
         hasNotificationPermission = grants[PostNotificationsPermission] == true ||
             hasNotificationAccess(context)
 
-        val requestedMode = pendingCameraMode
-        if (requestedMode == ScanMode.Record) {
-            if (hasLocationPermission && hasVideoLibraryPermission && hasNotificationPermission) {
-                activeScanMode = requestedMode
-                selectedTab = AppTab.Scan
-            }
-        }
         pendingGpsRefresh?.let { completion ->
             val preciseLocation = ContextCompat.checkSelfPermission(context, FineLocationPermission) == PackageManager.PERMISSION_GRANTED
             if (preciseLocation && hasVideoLibraryPermission && hasNotificationPermission) {
@@ -218,7 +191,6 @@ fun WeedScannerApp(
                 completion(GpsRefreshResult.Error("Allow $missing in app settings, then try again.", needsAppSettings = true))
             }
         }
-        pendingCameraMode = null
         pendingGpsRefresh = null
     }
     val importVideoLauncher = rememberLauncherForActivityResult(
@@ -262,7 +234,7 @@ fun WeedScannerApp(
                             else editingVideoSetup = video.copy(metadata = metadata)
                         },
                         onBackToSetup = {
-                            selectedTab = if (editingVideoSetup == null) AppTab.Setup else AppTab.ScanSetup
+                            selectedTab = if (editingVideoSetup == null) AppTab.Setup else videoSetupReturnTab
                             editingVideoSetup = null
                         },
                         onOpenCameraSettings = {
@@ -273,12 +245,13 @@ fun WeedScannerApp(
                                 onSaveVideoSetup(video)
                                 selectedAnalysisVideo = video
                                 editingVideoSetup = null
-                                selectedTab = AppTab.ScanSetup
+                                selectedTab = videoSetupReturnTab
                             }
                         },
                         continueLabel = if (editingVideoSetup == null) "Next: Camera settings" else "Save setup",
                         videoName = editingVideoSetup?.fileName,
                         videoPath = editingVideoSetup?.filePath,
+                        scrollToPhoneModel = editingVideoSetup != null && setupScrollToPhoneModel,
                         editingCameraStatus = cameraStatus,
                         onCheckEditingCamera = {
                             val video = editingVideoSetup
@@ -300,7 +273,6 @@ fun WeedScannerApp(
                     AppTab.Scan -> ScanScreen(
                         rowMetadata = rowMetadata,
                         activeScanMode = activeScanMode,
-                        hasCameraPermission = hasCameraPermission,
                         onRecordRow = {
                             activeScanMode = ScanMode.Record
                         },
@@ -319,27 +291,6 @@ fun WeedScannerApp(
                         },
                         onBackToMethods = { activeScanMode = null },
                         onOpenPhoneCamera = onOpenPhoneCamera,
-                        content = {
-                            CameraWorkspaceScreen(
-                                cameraStatus = cameraStatus,
-                                recordingState = recordingState,
-                                rowMetadata = rowMetadata,
-                                onBackToMethods = { activeScanMode = null },
-                                onCameraReady = onCameraReady,
-                                onRecordToggle = onRecordToggle,
-                                onPauseToggle = onPauseToggle,
-                                onOpenPhoneCamera = onOpenPhoneCamera,
-                                onUnderVineZoneChange = onUnderVineZoneChange,
-                            )
-                        },
-                        permissionContent = {
-                            PermissionScreen(
-                                onRequestPermission = {
-                                    pendingCameraMode = activeScanMode ?: ScanMode.Record
-                                    permissionLauncher.launch(ScanPermissions)
-                                },
-                            )
-                        },
                     )
  
                     AppTab.History -> HistoryScreen(
@@ -361,19 +312,28 @@ fun WeedScannerApp(
                         onBackToHistory = { selectedTab = AppTab.History },
                         onEditSetup = { video ->
                             editingVideoSetup = video
+                            videoSetupReturnTab = AppTab.ScanSetup
+                            setupScrollToPhoneModel = false
                             selectedTab = AppTab.MountingSetup
                         },
                         onOpenPaperReference = { selectedTab = AppTab.PaperReference },
-                        onSaveUnderVineZone = { video, zone ->
+                        onOpenUnderVineLines = { selectedTab = AppTab.UnderVineLines },
+                        onRunAnalysis = { video ->
+                            onAnalyzeVideo(video, selectedScanQuality)
+                            selectedTab = AppTab.ScanningVideo
+                        },
+                    )
+
+                    AppTab.UnderVineLines -> UnderVineLinesScreen(
+                        video = selectedAnalysisVideo,
+                        onBack = { selectedTab = AppTab.ScanSetup },
+                        onSave = { video, zone ->
                             val updated = video.copy(metadata = video.metadata.copy(underVineZone = zone?.encode().orEmpty()))
                             onSaveVideoSetup(updated)
                             selectedAnalysisVideo = updated
                             // The mount's lines: new videos start with them (whole picture clears them too).
                             onUnderVineZoneChange(zone)
-                        },
-                        onRunAnalysis = { video ->
-                            onAnalyzeVideo(video, selectedScanQuality)
-                            selectedTab = AppTab.ScanningVideo
+                            selectedTab = AppTab.ScanSetup
                         },
                     )
 
@@ -384,6 +344,12 @@ fun WeedScannerApp(
                             onSaveVideoSetup(updated)
                             selectedAnalysisVideo = updated
                             selectedTab = AppTab.ScanSetup
+                        },
+                        onEditSetup = { video ->
+                            editingVideoSetup = video
+                            videoSetupReturnTab = AppTab.PaperReference
+                            setupScrollToPhoneModel = true
+                            selectedTab = AppTab.MountingSetup
                         },
                     )
 

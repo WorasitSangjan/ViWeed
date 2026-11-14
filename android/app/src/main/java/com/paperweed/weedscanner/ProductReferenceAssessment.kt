@@ -99,13 +99,17 @@ internal data class ProductUseAssessment(
     val matchedRuleIds: List<String> = emptyList(),
     // Leading reasons that are conflicts or label-review warnings; the rest are routine checks.
     val warningCount: Int = 0,
+    // Weed-size checks that matched (also in [reasons]); shown on the card itself, not only in the details fold.
+    val sizeWarnings: List<String> = emptyList(),
 )
 
 /**
  * Plant heights measured from the video (weed top, ATV-motion method; experimental, not yet checked against ruler
  * heights), grouped like the label height answers. Only weeds with a measured height count; filled-in heights do not.
  */
-internal data class MeasuredWeedHeights(val under3: Int, val threeToSix: Int, val over6: Int, val tallestCm: Double) {
+internal data class MeasuredWeedHeights(val under3: Int, val threeToSix: Int, val over6: Int, val tallestCm: Double,
+    /** Which weeds these are, for the sentence shown: "weeds", "grass weeds" or "broadleaf weeds". */
+    val group: String = "weeds") {
     val measured: Int get() = under3 + threeToSix + over6
 
     /** The tallest group holding at least 10% of measured weeds; null when too few weeds were measured. */
@@ -118,7 +122,7 @@ internal data class MeasuredWeedHeights(val under3: Int, val threeToSix: Int, va
         }
 
     val summary: String
-        get() = "Measured from the video (experimental, not yet checked against ruler heights): of $measured weeds " +
+        get() = "Measured from the video (experimental, not yet checked against ruler heights): of $measured $group " +
             "measured, $under3 under 3 in, $threeToSix 3 to 6 in, $over6 over 6 in; tallest " +
             String.format(Locale.US, "%.1f in (%.0f cm).", tallestCm / CmPerInch, tallestCm)
 
@@ -126,14 +130,17 @@ internal data class MeasuredWeedHeights(val under3: Int, val threeToSix: Int, va
         const val MinMeasuredForHeightCheck = 10
         private const val CmPerInch = 2.54
 
-        fun from(weeds: List<WeedRecord>): MeasuredWeedHeights? {
-            val tops = weeds.filter { it.heightSource == HeightSource.Measured }.mapNotNull { it.topCm }
+        /** [classIndex] 1 = grass weeds only, 0 = broadleaf weeds only, null = all weeds. */
+        fun from(weeds: List<WeedRecord>, classIndex: Int? = null): MeasuredWeedHeights? {
+            val tops = weeds.filter { it.heightSource == HeightSource.Measured && (classIndex == null || it.classIndex == classIndex) }
+                .mapNotNull { it.topCm }
             if (tops.size < MinMeasuredForHeightCheck) return null
             return MeasuredWeedHeights(
                 under3 = tops.count { it < 3 * CmPerInch },
                 threeToSix = tops.count { it >= 3 * CmPerInch && it <= 6 * CmPerInch },
                 over6 = tops.count { it > 6 * CmPerInch },
                 tallestCm = tops.max(),
+                group = when (classIndex) { 1 -> "grass weeds"; 0 -> "broadleaf weeds"; else -> "weeds" },
             )
         }
     }
@@ -176,6 +183,9 @@ internal fun ProductReferenceCatalog.assess(
     dicotCount: Int,
     today: LocalDate,
     measuredHeights: MeasuredWeedHeights? = null,
+    /** Heights of grass weeds only and of broadleaf weeds only, for products that control one type. */
+    grassHeights: MeasuredWeedHeights? = null,
+    broadleafHeights: MeasuredWeedHeights? = null,
 ): ProductReferenceReport {
     if (answers.guidanceVersion != 1) return ProductReferenceReport("Review and save your vineyard answers again.")
     if (answers.vineyardCountry.isBlank()) return ProductReferenceReport("Add the vineyard country in Edit answers to check product references.")
@@ -196,7 +206,12 @@ internal fun ProductReferenceCatalog.assess(
         (it.weedGroup in setOf(ReferenceWeedGroup.Grass, ReferenceWeedGroup.GrassAndBroadleaf) && monocotCount > 0) ||
             (it.weedGroup in setOf(ReferenceWeedGroup.Broadleaf, ReferenceWeedGroup.GrassAndBroadleaf) && dicotCount > 0)
     }.flatMap { product -> product.uses.map { use ->
-        assessUse(product, use, answers, state, today, measuredHeights)
+        // A grass-only or broadleaf-only product is checked against the heights of that weed type only.
+        assessUse(product, use, answers, state, today, when (product.weedGroup) {
+            ReferenceWeedGroup.Grass -> grassHeights
+            ReferenceWeedGroup.Broadleaf -> broadleafHeights
+            ReferenceWeedGroup.GrassAndBroadleaf -> measuredHeights
+        })
     } }
     val notOfferedNote = if (notOffered.isEmpty()) "" else
         " Not shown for $state (not found in the state's product registry): ${notOffered.joinToString()}."
@@ -268,7 +283,8 @@ private fun ProductReferenceCatalog.assessUse(
             else -> ProductCheckStatus.NeedsChecks
         },
         (conflicts + reviewReasons + checks).distinct(), matchedRules.map { it.id },
-        (conflicts + reviewReasons).distinct().size)
+        (conflicts + reviewReasons).distinct().size,
+        matchedRules.filter { it.field == ScenarioField.WeedHeight && it.effect == ScenarioEffect.Check }.map { it.text() })
 }
 
 private fun ProductScenarioRule.matches(answers: GrowerContext, state: String?, measured: MeasuredWeedHeights?): Boolean {

@@ -54,7 +54,7 @@ fun AnalysisResult.areaUnavailableExplanation(): String? {
         messages += "Some green-area measurements could not be used. Detect the video again."
     }
     if (AreaUnavailableCause.IncompleteView in areaUnavailableCauses) {
-        messages += "Some weeds had no usable view away from the image edge. Their full area could not be estimated. For new videos, keep weeds fully in frame."
+        messages += "Some weeds touched the picture edge in every frame, so their size could not be measured. Setting the under-vine lines, or detecting again with Thorough check (more frames per second), may help."
     }
     if (AreaUnavailableCause.NoMeasurement in areaUnavailableCauses) {
         messages += "Some tracked weeds had no usable area measurement. Check the video and camera settings, then detect again."

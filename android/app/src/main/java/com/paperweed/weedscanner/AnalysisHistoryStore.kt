@@ -62,7 +62,7 @@ class AnalysisHistoryStore(context: Context, databaseName: String = WeedDatabase
 
     /** Every counted weed of one drive, in the order the weeds were found. */
     fun loadWeeds(driveId: Long): List<WeedRecord> = database.readableDatabase.rawQuery(
-        "SELECT track_id, class_index, first_seen_s, last_seen_s, area_m2, height_cm, height_source, top_cm " +
+        "SELECT track_id, class_index, first_seen_s, last_seen_s, area_m2, height_cm, height_source, top_cm, area_source " +
             "FROM weeds WHERE drive_id = ? ORDER BY track_id",
         arrayOf(driveId.toString()),
     ).use { c ->
@@ -77,6 +77,7 @@ class AnalysisHistoryStore(context: Context, databaseName: String = WeedDatabase
                     heightCm = c.doubleOrNull(5),
                     heightSource = c.getString(6)?.let { name -> HeightSource.entries.firstOrNull { it.name == name } },
                     topCm = c.doubleOrNull(7),
+                    areaSource = c.getString(8)?.let { name -> AreaSource.entries.firstOrNull { it.name == name } },
                 ),
             )
         }
@@ -142,6 +143,7 @@ class AnalysisHistoryStore(context: Context, databaseName: String = WeedDatabase
                     put("height_source", weed.heightSource?.name)
                     put("volume_cm3", weed.volumeCm3)
                     put("top_cm", weed.topCm)
+                    put("area_source", weed.areaSource?.name)
                 })
             }
         }
@@ -269,6 +271,10 @@ internal fun decodeRecord(record: String): SavedAnalysisRecord? {
             weedsWithVolume = parts.getOrNull(70)?.toIntOrNull() ?: 0,
             weedsWithEstimatedHeight = parts.getOrNull(71)?.toIntOrNull() ?: 0,
         underVineZone = parts.getOrNull(72).orEmpty(),
+        underVineZoneFollowed = parts.getOrNull(73) == "1",
+        underVineZoneMatch = parts.getOrNull(74)?.toDoubleOrNull(),
+        areaFilledWeeds = parts.getOrNull(75)?.toIntOrNull() ?: 0,
+        areaErrorPercent = parts.getOrNull(76)?.toDoubleOrNull(),
         ),
     )
 }
@@ -350,6 +356,10 @@ internal fun encodeRecord(record: SavedAnalysisRecord): String {
         result.weedsWithVolume.toString(),
         result.weedsWithEstimatedHeight.toString(),
         record.metadata.underVineZone,
+        if (result.underVineZoneFollowed) "1" else "0",
+        result.underVineZoneMatch?.toString().orEmpty(),
+        result.areaFilledWeeds.toString(),
+        result.areaErrorPercent?.toString().orEmpty(),
     ).joinToString(Separator)
 }
 

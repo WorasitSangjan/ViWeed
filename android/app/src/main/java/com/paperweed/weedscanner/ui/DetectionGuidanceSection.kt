@@ -39,7 +39,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
@@ -106,10 +105,6 @@ internal fun DetectionGuidanceSection(result: AnalysisResult, modifier: Modifier
             Column(Modifier.testTag("key-figures"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(ResultWording.text(ResultText.KeyFiguresHeading), color = WeedMutedText,
                     style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
-                val zone = com.paperweed.weedscanner.UnderVineZone.parse(result.underVineZone)
-                Text(if (zone != null) ResultWording.text(ResultText.CountedZone, "range" to zone.percentText)
-                    else ResultWording.text(ResultText.CountedWholePicture),
-                    Modifier.testTag("counted-zone"), color = WeedMutedText, style = MaterialTheme.typography.bodySmall)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     KeyFigureTile(ResultWording.text(ResultText.TotalCountLabel),
                         if (evidence.countsConsistent) result.weedCount.toString() else null, evidence.summary, Modifier.weight(1f))
@@ -163,12 +158,6 @@ internal fun DetectionGuidanceSection(result: AnalysisResult, modifier: Modifier
                                     areaProblem ?: ResultWording.text(ResultText.GroupAreaMissing))
                         }
                         if (sentences.coverPercent != null) ExplainerText(ResultWording.text(ResultText.CoverBasis))
-                        // Edge-only or unmeasured weeds: the weed area above is a lower limit.
-                        if (result.areaLowerBound() != null) ExplainerText(ResultWording.text(ResultText.AreaLowerBoundNote,
-                            "count" to result.unmeasuredWeedCount.toString()), Modifier.testTag("area-lower-bound-note"))
-                        ExplainerText(ResultWording.text(
-                            if (result.areaMethod.contains("camera height from paper reference")) ResultText.AreaHeightFromPaper
-                            else ResultText.AreaHeightNotChecked), Modifier.testTag("area-height-check"))
                     }
                 }
                 // Volume by weed type, kept apart from area so the two kinds of figure are not mixed.
@@ -241,9 +230,10 @@ internal fun NumberedResultCard(number: Int, title: String, modifier: Modifier =
     }
 }
 
-// One role for every sentence that explains a result: small, muted and italic, set directly under what it explains.
+// One role for every sentence that explains a result: small, muted and plain (not italic, 2026-11-14), set directly
+// under what it explains.
 @Composable
-internal fun explainerStyle(): TextStyle = MaterialTheme.typography.bodySmall.copy(fontStyle = FontStyle.Italic)
+internal fun explainerStyle(): TextStyle = MaterialTheme.typography.bodySmall
 
 @Composable
 internal fun ExplainerText(text: String, modifier: Modifier = Modifier) {
@@ -254,25 +244,71 @@ internal fun ExplainerText(text: String, modifier: Modifier = Modifier) {
 internal fun DetectionMeasurementNotes(result: AnalysisResult) {
     val units = LocalMeasurementUnits.current
     val sentences = remember(result, units) { result.measurementSentences(units) }
+    val groups = remember(result, sentences) { measurementNoteGroups(result, sentences) }
     Column(Modifier.fillMaxWidth().testTag("preliminary-measurement-notes")) {
         GuidanceDisclosure(ResultWording.text(ResultText.MeasurementsAndNotes)) {
-            val methods = buildList {
-                if (result.weedCount == 0) add(ResultText.NoWeedsNote)
-                add(ResultText.EstimateGroundMethod)
-                add(ResultText.EstimateAreaMethod)
-                if (sentences.volumeValue != null) add(when {
-                    result.volumeMethod.contains("similar-weed heights") -> ResultText.EstimateVolumeMotionFilledMethod
-                    result.volumeMethod.contains("ATV motion") -> ResultText.EstimateVolumeMotionMethod
-                    result.volumeMethod.contains("assumed", ignoreCase = true) -> ResultText.EstimateVolumeAssumedMethod
-                    else -> ResultText.EstimateVolumeUnknownMethod
-                })
-                add(ResultText.EstimateCoverMethod)
-                add(ResultText.AreaDisplayRounding)
-                add(ResultText.EstimatesNote)
+            // Grouped in the order the results are shown: count, area, cover, volume, then what applies to all.
+            groups.forEach { (title, bullets) ->
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(title, Modifier.semantics { heading() }, color = WeedText, style = AppText.body,
+                        fontWeight = FontWeight.SemiBold)
+                    GuidanceBullets(bullets, color = WeedText, style = MaterialTheme.typography.bodySmall)
+                }
             }
-            GuidanceBullets(methods.map { ResultWording.text(it) }, color = WeedMutedText, style = explainerStyle())
         }
     }
+}
+
+private fun measurementNoteGroups(result: AnalysisResult, sentences: com.paperweed.weedscanner.MeasurementSentences):
+    List<Pair<String, List<String>>> {
+    fun t(key: ResultText, vararg values: Pair<String, String>) = ResultWording.text(key, *values)
+    fun topic(key: ResultText, text: String) = t(key) + ": " + text
+    // A group with one bullet already has its heading, so the bullet drops its own "Topic:" lead-in.
+    fun single(list: List<String>) = if (list.size == 1) list.map { line ->
+        line.substringAfter(": ", line).replaceFirstChar { it.uppercase() } } else list
+    val zone = com.paperweed.weedscanner.UnderVineZone.parse(result.underVineZone)
+    val count = buildList {
+        add(topic(ResultText.TopicWeedCount, if (zone != null) t(ResultText.CountedZone, "range" to zone.percentText) + " " +
+            t(if (result.underVineZoneFollowed) ResultText.CountedZoneFollowed else ResultText.CountedZoneFixed)
+            else t(ResultText.CountedWholePicture)))
+        if (result.weedCount == 0) add(t(ResultText.NoWeedsNote))
+    }
+    val area = buildList {
+        add(t(ResultText.EstimateGroundMethod))
+        // This video's area method (views used, tilt per frame, outline model) when recorded; else the general one.
+        add(if (result.areaMethod.startsWith("Estimated green ground-projected area v3:"))
+            t(ResultText.GroupArea) + ": " + describeAreaMethod(result.areaMethod).replaceFirstChar { it.lowercase() }
+            else t(ResultText.EstimateAreaMethod))
+        if (result.weedCount > 0) {
+            // Only worth saying when paper measured the height; otherwise it is simply the setup value.
+            if (result.areaMethod.contains("camera height from paper reference"))
+                add(topic(ResultText.TopicCameraHeight, t(ResultText.AreaHeightFromPaper)))
+            when {
+                result.areaFilledWeeds > 0 -> add(topic(ResultText.TopicEdgeWeeds, t(ResultText.AreaFilledNote,
+                    "count" to result.areaFilledWeeds.toString(), "total" to result.weedCount.toString())))
+                result.areaLowerBound() != null -> add(topic(ResultText.TopicEdgeWeeds, t(ResultText.AreaEdgeUnknown,
+                    "count" to result.unmeasuredWeedCount.toString())))
+            }
+            val error = result.areaErrorPercent
+            val hasArea = result.areaM2 != null && sentences.values.any { it.label == t(ResultText.WeedAreaLabel) }
+            if (hasArea && error != null && error.isFinite()) add(topic(ResultText.TopicAreaAccuracy, t(ResultText.AreaError,
+                "percent" to kotlin.math.max(1, kotlin.math.ceil(error).toInt()).toString()) + " " + t(ResultText.AreaErrorBasis)))
+        }
+        add(t(ResultText.AreaDisplayRounding))
+    }
+    val volume = if (sentences.volumeValue == null) emptyList() else listOf(t(when {
+        result.volumeMethod.contains("similar-weed heights") -> ResultText.EstimateVolumeMotionFilledMethod
+        result.volumeMethod.contains("ATV motion") -> ResultText.EstimateVolumeMotionMethod
+        result.volumeMethod.contains("assumed", ignoreCase = true) -> ResultText.EstimateVolumeAssumedMethod
+        else -> ResultText.EstimateVolumeUnknownMethod
+    }))
+    return listOf(
+        t(ResultText.GroupCount) to single(count),
+        t(ResultText.GroupArea) to area,
+        t(ResultText.GroupCover) to single(listOf(t(ResultText.EstimateCoverMethod))),
+        t(ResultText.GroupVolume) to single(volume),
+        t(ResultText.GroupGeneral) to single(listOf(t(ResultText.EstimatesNote))),
+    ).filter { it.second.isNotEmpty() }
 }
 
 @Composable

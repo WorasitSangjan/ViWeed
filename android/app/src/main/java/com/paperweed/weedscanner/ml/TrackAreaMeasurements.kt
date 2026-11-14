@@ -24,6 +24,14 @@ internal class TrackAreaMeasurements {
                 else sorted[middle]
         }
 
+    /** Standard deviation of the kept views' areas (how much this weed's size changed between frames); null below 2 views. */
+    val spreadM2: Double?
+        get() {
+            if (samples.size < 2) return null
+            val mean = samples.sumOf { it.areaM2 } / samples.size
+            return kotlin.math.sqrt(samples.sumOf { (it.areaM2 - mean) * (it.areaM2 - mean) } / (samples.size - 1))
+        }
+
     fun consider(detection: ModelDetection, frameWidth: Int, frameHeight: Int, estimate: WeedSizeEstimate) {
         val area = estimate.areaM2?.takeIf { it.isFinite() && it >= 0.0 }
         if (area == null) {

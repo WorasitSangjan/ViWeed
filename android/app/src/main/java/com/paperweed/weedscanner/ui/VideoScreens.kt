@@ -219,7 +219,7 @@ internal fun ScanSetupScreen(
     onEditSetup: (SavedRowVideo) -> Unit,
     onRunAnalysis: (SavedRowVideo) -> Unit,
     onOpenPaperReference: () -> Unit = {},
-    onSaveUnderVineZone: (SavedRowVideo, com.paperweed.weedscanner.UnderVineZone?) -> Unit = { _, _ -> },
+    onOpenUnderVineLines: () -> Unit = {},
 ) {
     // Two pages, like Mounting setup: Step 1 prepare the video (what to count), Step 2 detection mode (how closely).
     var step by rememberSaveable(video?.id) { mutableIntStateOf(1) }
@@ -249,32 +249,24 @@ internal fun ScanSetupScreen(
                     AppPillButton("Edit setup", { onEditSetup(video) })
                 }
             }
-            NumberedResultCard(1, "Under-vine lines", Modifier.testTag("detection-step-lines"), gap = 10.dp) {
-                VideoUnderVineZoneEditor(video) { zone -> onSaveUnderVineZone(video, zone) }
+            // Short summaries; each opens its own page and comes back here.
+            NumberedResultCard(1, "Under-vine lines", Modifier.testTag("detection-step-lines"), gap = 8.dp) {
+                val zone = video.metadata.underVineZoneOrNull
+                SetupStepText("Two lines mark the under-vine zone. Only weeds inside the zone are counted, " +
+                    "not weeds in the driving lane or beyond the row.")
+                SetupStatusRow(if (zone != null) "Between the lines" else "Whole picture",
+                    if (zone != null) "Adjust lines" else "Set lines", onOpenUnderVineLines, "open-under-vine-lines")
             }
-            NumberedResultCard(2, "Paper reference (optional)", Modifier.testTag("detection-step-paper"), gap = 10.dp) {
-                val units = LocalMeasurementUnits.current
-                if (video.metadata.usesPaperReference()) {
-                    ScanDetailLine("Used", video.metadata.setupLine(units).replace(" (paper reference)", ""))
-                } else {
-                    ExplainerText("Paper on the ground at the start of the row? Mark it to measure the real camera height.")
-                }
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AppSpace.S),
-                    verticalAlignment = Alignment.CenterVertically) {
-                    AppPillButton(if (video.metadata.paperReference() != null) "Change paper reference" else "Mark paper in video",
-                        onOpenPaperReference)
-                }
+            NumberedResultCard(2, "Paper reference (optional)", Modifier.testTag("detection-step-paper"), gap = 8.dp) {
+                SetupStepText("A Letter or A4 sheet on the ground at the start of the row gives the app a known size, " +
+                    "so it can check the ground scale used for weed area and volume.")
+                SetupStatusRow(if (video.metadata.usesPaperReference()) "Used" else "Not used",
+                    if (video.metadata.paperReference() != null) "Change" else "Mark paper", onOpenPaperReference,
+                    "open-paper-reference")
             }
             AppPrimaryButton("Next: Detection mode", { step = 2 })
         } else {
             // What step 1 decided, so the operator can confirm before starting.
-            AppCard {
-                MethodTitleRow(title = video.title, iconRes = R.drawable.ic_film_reel)
-                val zone = video.metadata.underVineZoneOrNull
-                ScanDetailLine("Counted", if (zone != null) "Between the under-vine lines (${zone.percentText})"
-                    else "Whole picture, including any driving lane")
-                ScanDetailLine("Paper reference", if (video.metadata.usesPaperReference()) "Used" else "Not used")
-            }
             AppCard {
                 ExplainerText("More frames give closer coverage and take longer. For videos over 5 minutes, the frame limit lowers the sampling rate. Slower phone? Start with Quick check.")
                 ScanQualitySelector(selectedQuality = selectedQuality, onQualityChange = onQualityChange)
@@ -452,4 +444,20 @@ private fun DetectionVideoPlayer(
 @Composable
 private fun SetupSubheading(text: String) {
     Text(text, color = WeedText, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+}
+
+// Plain (not italic) text that says what a setup step is.
+@Composable
+private fun SetupStepText(text: String) {
+    Text(text, color = WeedText, style = MaterialTheme.typography.bodyMedium)
+}
+
+// "Now: <setting>" with the step's button on the same row, to keep Prepare this video on one screen.
+@Composable
+private fun SetupStatusRow(status: String, button: String, onClick: () -> Unit, tag: String) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AppSpace.S),
+        verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.weight(1f)) { ScanDetailLine("Now", status) }
+        AppPillButton(button, onClick, Modifier.testTag(tag))
+    }
 }

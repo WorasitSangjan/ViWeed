@@ -89,10 +89,8 @@ internal class WeedSizeEstimator(metadata: RowMetadata?) {
         }
         if (!areaM2.isFinite()) return WeedSizeEstimate(areaUnavailableCause = AreaUnavailableCause.InvalidPixels)
 
-        return WeedSizeEstimate(
-            areaM2 = areaM2,
-            volumeCm3 = volumeCm3ForArea(areaM2, classIndex),
-        )
+        // Volume needs a measured height (MotionHeight); the tracker adds it per weed.
+        return WeedSizeEstimate(areaM2 = areaM2)
     }
 }
 
@@ -174,6 +172,7 @@ internal fun groundWidthBetweenM(
     return (far - near).takeIf { it.isFinite() && it > 0.0 }
 }
 
+/** Old assumed-height volume (16 / 13 cm). Only used to split saved pre-November-2026 volumes by weed type. */
 internal fun volumeCm3ForArea(areaM2: Double, classIndex: Int): Long {
     val assumedWeedHeightCm = when (classIndex) {
         0 -> 16.0

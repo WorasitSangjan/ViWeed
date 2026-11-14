@@ -75,7 +75,7 @@ internal fun GrowerQuestionsScreen(
 ) {
     // Same blue area, icon and title size as Basic control guidance, the block that leads here.
     GuidancePage("Vineyard conditions", R.drawable.ic_treatment_recommendation, onBack,
-        titleStyle = MaterialTheme.typography.headlineMedium, blueBody = true) {
+        titleStyle = MaterialTheme.typography.headlineMedium, blueBody = true, overline = "Analysis · Step 2 of 2") {
         if (record == null) {
             Text("This analysis is no longer available.", color = WeedError)
             return@GuidancePage
@@ -195,7 +195,9 @@ internal fun FieldGuidanceScreen(record: SavedAnalysisRecord?, onBack: () -> Uni
                 // Validated areas only, so an amount never appears where Detection results says area was not calculated.
                 evidence.surveyedGroundAreaM2, evidence.estimatedWeedAreaM2,
                 vineyardChecks = checks, vineyardChecksError = checksError,
-                scenarioCatalog = scenarioCatalog, scenarioReport = scenarioReport, driveId = record.id)
+                scenarioCatalog = scenarioCatalog, scenarioReport = scenarioReport, driveId = record.id,
+                videoSeconds = record.result.videoDurationSeconds,
+                rowLengthMeters = record.metadata.rowLengthMeters.toDoubleOrNull())
         } else {
             GuidanceSourcesAndNotes(null, false, checks, checksError, scenarioCatalog, scenarioReport)
         }
@@ -234,7 +236,7 @@ private fun guidanceTime(timestampMillis: Long): String =
 @Composable
 private fun GuidancePage(title: String, @DrawableRes iconRes: Int?, onBack: () -> Unit,
     titleStyle: TextStyle = MaterialTheme.typography.headlineLarge, highlightHeading: Boolean = true,
-    blueBody: Boolean = false, content: @Composable () -> Unit) {
+    blueBody: Boolean = false, overline: String? = null, content: @Composable () -> Unit) {
     // Guidance pages are blue, so their links and text buttons are blue too.
     CompositionLocalProvider(LocalAppLinkColor provides WeedInfoText) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 2.dp),
@@ -244,6 +246,8 @@ private fun GuidancePage(title: String, @DrawableRes iconRes: Int?, onBack: () -
             Text("Back", color = if (highlightHeading) WeedInfoText else WeedPrimary,
                 style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
         }
+        // Same step line as Setup and Detection setup.
+        overline?.let { Text(it, color = WeedMutedText, style = AppText.sectionLabel) }
         // A blue body puts the heading and the content in one blue block instead of a separate heading band.
         if (blueBody) Column(Modifier.fillMaxWidth().background(WeedControlGuidanceContainer, RoundedCornerShape(AppSpace.CardRadius)).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)) {

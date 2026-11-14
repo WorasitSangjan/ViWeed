@@ -246,9 +246,20 @@ data class AnalysisResult(
     val weeds: List<WeedRecord> = emptyList(),
     /** Under-vine zone the weeds were counted in (UnderVineZone.encode()); empty = whole picture. */
     val underVineZone: String = "",
+    /** True when the lines followed the zone as the ATV moved (the video matched the drawn frame well). */
+    val underVineZoneFollowed: Boolean = false,
+    /** Median match of the video's sample frames with the frame the lines were drawn on (0-1); null = not checked. */
+    val underVineZoneMatch: Double? = null,
+    /** Weeds seen only at the picture edge whose area was filled in with the typical size of measured weeds. */
+    val areaFilledWeeds: Int = 0,
+    /** Likely error of the weed area (95% range, ±%), from frame-to-frame size changes and filled-in weeds. */
+    val areaErrorPercent: Double? = null,
 )
 
 enum class HeightSource { Measured, Filled }
+
+/** Measured = from the weed's own views; Filled = typical area of measured weeds of its type (seen only at the edge). */
+enum class AreaSource { Measured, Filled }
 
 /** One counted weed in one drive. Seconds are video time: the weed's place along the row. */
 data class WeedRecord(
@@ -262,6 +273,7 @@ data class WeedRecord(
     val heightSource: HeightSource?,
     /** Measured plant height (top of the weed), cm; only for measured weeds. Experimental. */
     val topCm: Double? = null,
+    val areaSource: AreaSource? = null,
 ) {
     val volumeCm3: Double?
         get() = if (areaM2 != null && heightCm != null) areaM2 * 10_000.0 * heightCm else null

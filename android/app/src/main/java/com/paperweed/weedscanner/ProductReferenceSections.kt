@@ -21,6 +21,13 @@ internal fun ProductReference.coveredCount(monocots: Int, dicots: Int): Int {
     return (if (grass) monocots else 0) + (if (broadleaf) dicots else 0)
 }
 
+/** Same as [coveredCount] with any weight per group, e.g. each group's weed area. */
+internal fun ProductReference.coveredWeight(grass: Double, broadleaf: Double): Double {
+    val coversGrass = weedGroup == ReferenceWeedGroup.Grass || weedGroup == ReferenceWeedGroup.GrassAndBroadleaf
+    val coversBroadleaf = weedGroup == ReferenceWeedGroup.Broadleaf || weedGroup == ReferenceWeedGroup.GrassAndBroadleaf
+    return (if (coversGrass) grass else 0.0) + (if (coversBroadleaf) broadleaf else 0.0)
+}
+
 internal fun ProductReference.fit(monocots: Int, dicots: Int): ReferenceFit =
     if (coveredCount(monocots, dicots) == monocots + dicots) ReferenceFit.Best else ReferenceFit.Partial
 

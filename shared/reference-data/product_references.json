@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "version": "US-grape-reference-2026-11-09.1",
+  "version": "US-grape-reference-2026-11-14.1",
   "reviewedOn": "2026-11-09",
   "reviewAfter": "2027-02-07",
   "targetStates": [
@@ -64,6 +64,17 @@
               "effect": "Check",
               "message": "Check previous applications: the reviewed grape use requires at least 14 days between applications and no more than 3 applications per year. Check cumulative annual limits on the exact label as well.",
               "sourceSection": "PDF page 50, section 8.23 use restrictions"
+            },
+            {
+              "id": "fusilade-weed-size",
+              "field": "WeedHeight",
+              "operator": "In",
+              "values": [
+                "Over6"
+              ],
+              "effect": "Check",
+              "message": "The label says not to treat grasses past their listed growth stage. Most annual grasses are listed at 2 to 6 in; some at 1 to 4 in.",
+              "sourceSection": "PDF page 19, use restrictions (section 5.1); PDF page 23, annual grass height table (section 7.1)"
             }
           ],
           "applicationNotes": [
@@ -94,10 +105,10 @@
               "PNW Weed Management Handbook, vineyard section"
             ]
           },
-          "reviewedDataSha256": "3f18f59fbb1ced4b06aa5b046188e907045feace7ee57bce5966efd926d55b01"
+          "reviewedDataSha256": "d337c15a46bec985f4177d6d6e25a65bb8030af65e917ea964d6664bb59d9663"
         }
       ],
-      "reviewedProductSha256": "7883b8a597d382ee602f66787e8d07ecad6005c8d38111fd318892f185aa2079"
+      "reviewedProductSha256": "81e46346636237b6815769a60a6c41c8bbd24838adb2f6d6ec3507ea516ad932"
     },
     {
       "id": "goal_2xl_92894_2",
@@ -705,6 +716,17 @@
               "effect": "Check",
               "message": "Check previous applications, required additives and grape-specific annual limits. Do not graze or feed treated vineyard vegetation; the label's pomace/raisin-waste exception is separate.",
               "sourceSection": "PDF pages 12-17 and 24, Grape"
+            },
+            {
+              "id": "poast-weed-size",
+              "field": "WeedHeight",
+              "operator": "In",
+              "values": [
+                "Over6"
+              ],
+              "effect": "Check",
+              "message": "The label says it may not work on grasses taller than its listed maximum heights: 4 in for crabgrass, goosegrass, wild oats and volunteer cereals, 8 in for most other annual grasses (West region).",
+              "sourceSection": "PDF page 11, application instructions; PDF pages 13-14, Table 5 (Region 1)"
             }
           ],
           "applicationNotes": [
@@ -731,10 +753,10 @@
               "PNW Weed Management Handbook, vineyard section"
             ]
           },
-          "reviewedDataSha256": "0963eed5cab2cbaed8d71b0e3260ce668214ea9200266f377afc2b790ef09b13"
+          "reviewedDataSha256": "de754a81cb6aa79682b344c8cf9a9a7ba5c8cfe6d876f7400758acbb402db80e"
         }
       ],
-      "reviewedProductSha256": "8c4364aff4081485805cb375074bfdfcc2ec69dd0f00fd2849d228182385c871"
+      "reviewedProductSha256": "f87682e2261121d1f6d6c79cb6354dc10d53896a0a5927b564f27b7858792a39"
     },
     {
       "id": "select_max_59639_132",
@@ -823,6 +845,17 @@
               "effect": "Check",
               "message": "On Long Island the New York registration limits use to 32 fl oz (0.25 lb ai) per acre per season.",
               "sourceSection": "State registry check 2026-11-08 (see docs/STATE_REGISTRATION_CHECK_20261108.md)"
+            },
+            {
+              "id": "select-max-weed-size",
+              "field": "WeedHeight",
+              "operator": "In",
+              "values": [
+                "Over6"
+              ],
+              "effect": "Check",
+              "message": "The label says to treat only at its listed grass heights: 2 to 6 in for most annual grasses, up to 8 in for some.",
+              "sourceSection": "PDF pages 42-43, use directions for annual grasses"
             }
           ],
           "applicationNotes": [
@@ -849,10 +882,10 @@
               "PNW Weed Management Handbook, vineyard section"
             ]
           },
-          "reviewedDataSha256": "b4f956ebdf16bb72c3cfe86e1f34e490a2e2d5e61fa3938019eea3faa76d099e"
+          "reviewedDataSha256": "5c130f9398c351cf62bc71548cad8278f2581a36b3c7294cbfec675045bbe3ea"
         }
       ],
-      "reviewedProductSha256": "ba673c9ad5c65e432400886e8246e7a68868f3cd94714ba60138e1cf25795421"
+      "reviewedProductSha256": "85b8543e68530a4f6dcf398f871df3044bcb89a144a88116bd415eaa6fba42de"
     },
     {
       "id": "shark_ew_279_3242",
@@ -913,6 +946,18 @@
               "effect": "Review",
               "message": "The reviewed label's product was not found in this state's product registry. Other carfentrazone products may be registered here. Check your own product's label: its rate per acre of product will differ.",
               "sourceSection": "State registry checks 2026-11-08 and 2026-11-09 (see docs/STATE_REGISTRATION_CHECK_20261108.md)"
+            },
+            {
+              "id": "shark-weed-size",
+              "field": "WeedHeight",
+              "operator": "In",
+              "values": [
+                "ThreeToSix",
+                "Over6"
+              ],
+              "effect": "Check",
+              "message": "The label covers listed weeds up to 4 in tall (rosettes under 3 in across). Some weeds here may be taller.",
+              "sourceSection": "PDF page 16, weeds controlled; PDF page 22, application directions"
             }
           ],
           "applicationNotes": [
@@ -939,10 +984,10 @@
               "PNW Weed Management Handbook, vineyard section"
             ]
           },
-          "reviewedDataSha256": "c3881001e9da7afa65917fa1531694bc2a22364b5ff5629f3874acd076dfc0c0"
+          "reviewedDataSha256": "50dd7cea3ed1ea5d95c44980cd2e30a335ffc3bb9212bb67fed21d2e9b932297"
         }
       ],
-      "reviewedProductSha256": "584590aef98cb059a54c662c95d7c4ca8f44b5e3a09acb5774aa573621067e57"
+      "reviewedProductSha256": "413fb2adb8df70871527323e62aacc7d54dc5ec4f57f4b6f196f29c1d49d8e15"
     },
     {
       "id": "weedar64_71368_1",
@@ -1174,6 +1219,17 @@
               "effect": "Review",
               "message": "The reviewed label's product is inactive in this state's product registry (since 2026-04-01). Another paraquat product may be registered. Check your own product's label: its rate per acre of product will differ.",
               "sourceSection": "State registry check 2026-11-08 (see docs/STATE_REGISTRATION_CHECK_20261108.md)"
+            },
+            {
+              "id": "gramoxone-weed-size",
+              "field": "WeedHeight",
+              "operator": "In",
+              "values": [
+                "Over6"
+              ],
+              "effect": "Check",
+              "message": "The label says it works best on weeds under 6 in tall; larger weeds may be harder to control.",
+              "sourceSection": "PDF page 17, product information; PDF page 27, application directions"
             }
           ],
           "applicationNotes": [
@@ -1199,10 +1255,10 @@
               "PNW Weed Management Handbook, vineyard section: rate only (the Oregon State guide lists a 24-hour re-entry interval)"
             ]
           },
-          "reviewedDataSha256": "82c23157719c884e1375e64225cb88bce96e070592a434be3865048ea218a5b4"
+          "reviewedDataSha256": "a756b6eb2b7c4dfab2848ddaf8ae3600b11cd550474ce2d6f520a8a8dccb1678"
         }
       ],
-      "reviewedProductSha256": "c4345f3ce428b5857ef9316a1b0ce8cb98eed9243429810dec4341960ad1757a"
+      "reviewedProductSha256": "2789d6321c5451b78f01e232bb1aaa47a93a44394963b0a2820d85c1ef4890a2"
     },
     {
       "id": "surflan_as_70506_43",
@@ -1784,6 +1840,18 @@
               "effect": "Check",
               "message": "Confirm broadcast versus banded treatment and their different application limits/intervals. The separate pomegranate/tropical-fruit supplement bundled in this PDF is not used to assess grapes.",
               "sourceSection": "PDF pages 14 and 22-24; separate supplement PDF pages 52-58"
+            },
+            {
+              "id": "matrix-weed-size",
+              "field": "WeedHeight",
+              "operator": "In",
+              "values": [
+                "ThreeToSix",
+                "Over6"
+              ],
+              "effect": "Check",
+              "message": "The label lists control of emerged weeds at 1 to 2 in. Some weeds here may be taller.",
+              "sourceSection": "PDF pages 23-24, weeds controlled in grapes and tree crops"
             }
           ],
           "applicationNotes": [
@@ -1809,10 +1877,10 @@
               "PNW Weed Management Handbook, vineyard section"
             ]
           },
-          "reviewedDataSha256": "26b2045602b9df21b03d096913f04e0549ca781922da5acf8c0d1694bd912941"
+          "reviewedDataSha256": "9da93a7801ca18c98adceba9b2f49d7653e3c387c7bf403cdbc137cd7e421407"
         }
       ],
-      "reviewedProductSha256": "aceb5e379f440c166affd9f6c8f3a58145ee4a15456c74694c9585ab48e77b59"
+      "reviewedProductSha256": "121375ef68bc1bd5c685fb97e6d6612660b6fee3ce7174b77a5819c20f221a65"
     },
     {
       "id": "devrinol50df_70506_36",
@@ -2139,5 +2207,5 @@
       ]
     }
   ],
-  "reviewedCatalogSha256": "ecb3c32af49e94658f467a33b44e311a50d7e4ceeb4a4813443b52e94ab03815"
+  "reviewedCatalogSha256": "982e1a6f7154844e2077bc38e7320cf5c1a2c8ae99efad419d4f21fc6bd0f237"
 }

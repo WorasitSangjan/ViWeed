@@ -98,12 +98,12 @@ class RowLengthSetupTest {
             CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, fontScale)) {
                 WeedScannerTheme {
                     WeedScannerApp(
-                        cameraStatus = CameraStatus(), recordingState = RecordingState(),
+                        cameraStatus = CameraStatus(),
                         rowMetadata = setup.value, savedVideos = videos.value, savedAnalyses = emptyList(),
                         analysisState = AnalysisState(), historyNavigationRequest = 0L,
-                        onCameraReady = { _, _ -> }, onRowMetadataChange = { setup.value = it },
+                        onRowMetadataChange = { setup.value = it },
                         onCheckPhoneCamera = { metadata, onChecked -> onChecked(metadata) },
-                        onRefreshGps = {}, onRecordToggle = {}, onPauseToggle = {},
+                        onRefreshGps = {},
                         onOpenPhoneCamera = {}, onOpenVideo = {}, onShareVideo = {}, onOpenDetectedVideo = {},
                         onShareDetectedVideo = {}, onDeleteDetectedVideo = {}, onOpenAnalysisRecord = {},
                         onDeleteAnalysisRecord = {}, onAnalyzeVideo = { video, _ -> analyzed = video },

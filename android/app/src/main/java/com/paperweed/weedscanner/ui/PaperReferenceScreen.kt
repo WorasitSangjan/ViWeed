@@ -1,5 +1,6 @@
 package com.paperweed.weedscanner.ui
 
+import com.paperweed.weedscanner.toFovSourceLabel
 import android.graphics.Bitmap
 import android.media.MediaMetadataRetriever
 import androidx.compose.foundation.Canvas
@@ -94,6 +95,7 @@ internal fun PaperReferenceScreen(
     video: SavedRowVideo?,
     onBack: () -> Unit,
     onSave: (SavedRowVideo) -> Unit,
+    onEditSetup: (SavedRowVideo) -> Unit = {},
 ) {
     AppScreen {
         AppBackButton(onBack)
@@ -102,12 +104,12 @@ internal fun PaperReferenceScreen(
             AppCard { ExplainerText("Open Video and tap Detect on a saved row video.") }
             return@AppScreen
         }
-        PaperReferenceContent(video, onSave)
+        PaperReferenceContent(video, onSave, onEditSetup)
     }
 }
 
 @Composable
-private fun PaperReferenceContent(video: SavedRowVideo, onSave: (SavedRowVideo) -> Unit) {
+private fun PaperReferenceContent(video: SavedRowVideo, onSave: (SavedRowVideo) -> Unit, onEditSetup: (SavedRowVideo) -> Unit) {
     val units = LocalMeasurementUnits.current
     val existing = remember(video.id) { video.metadata.paperReference() }
     val thumbnails = remember(video.filePath) { mutableStateListOf<Pair<Long, ImageBitmap>>() }
@@ -212,13 +214,12 @@ private fun PaperReferenceContent(video: SavedRowVideo, onSave: (SavedRowVideo) 
     }
 
     AppCard(title = "1. Pick a frame") {
-        ExplainerText("Pick a frame from the first seconds where the paper lies flat and all 4 corners show.")
+        ExplainerText("These are the first 15 seconds of the video, one frame every half second. Pick one where the paper lies flat and all 4 corners show.")
         when {
             stripError != null -> Text(stripError!!, color = WeedError, style = AppText.label)
             thumbnails.isEmpty() -> ExplainerText("Loading frames…")
             searching -> ExplainerText("Looking for the paper…")
-            found.isEmpty() -> ExplainerText("Paper not found automatically. Pick a frame and tap the corners.")
-            else -> ExplainerText("Paper found in ${found.size} frame${if (found.size == 1) "" else "s"} (marked \u201cpaper\u201d).")
+            found.isNotEmpty() -> ExplainerText("Paper found in ${found.size} frame${if (found.size == 1) "" else "s"} (marked \u201cpaper\u201d).")
         }
         LazyRow(horizontalArrangement = Arrangement.spacedBy(AppSpace.S)) {
             items(thumbnails, key = { it.first }) { (time, image) ->
@@ -265,8 +266,9 @@ private fun PaperReferenceContent(video: SavedRowVideo, onSave: (SavedRowVideo) 
     }
 
     AppCard(title = "3. Paper size") {
-        SizeChoiceRow(LetterPaper.name, sizeChoice == SizeChoice.Letter) { sizeChoice = SizeChoice.Letter }
-        SizeChoiceRow(A4Paper.name, sizeChoice == SizeChoice.A4) { sizeChoice = SizeChoice.A4 }
+        // Standard sheet sizes, shown in the units chosen in Setup.
+        SizeChoiceRow(LetterPaper.labelIn(units), sizeChoice == SizeChoice.Letter) { sizeChoice = SizeChoice.Letter }
+        SizeChoiceRow(A4Paper.labelIn(units), sizeChoice == SizeChoice.A4) { sizeChoice = SizeChoice.A4 }
         SizeChoiceRow("Other flat board", sizeChoice == SizeChoice.Custom) { sizeChoice = SizeChoice.Custom }
         if (sizeChoice == SizeChoice.Custom) {
             val unit = if (units == MeasurementUnits.US) "in" else "cm"
@@ -275,10 +277,6 @@ private fun PaperReferenceContent(video: SavedRowVideo, onSave: (SavedRowVideo) 
             }, second = { m ->
                 SetupField("Long side ($unit)", customLong, { customLong = it }, m, KeyboardType.Decimal)
             })
-        }
-        Column {
-            AppSourceLink(LetterPaper.sourceTitle, LetterPaper.sourceUrl)
-            AppSourceLink(A4Paper.sourceTitle, A4Paper.sourceUrl)
         }
     }
 
@@ -301,11 +299,22 @@ private fun PaperReferenceContent(video: SavedRowVideo, onSave: (SavedRowVideo) 
 
     AppCard(title = "4. Result") {
         when {
-            hFov == null || vFov == null -> Text("This video has no field of view. Use Edit setup to add it first.", color = WeedError, style = AppText.body)
+            hFov == null || vFov == null -> {
+                Text("This video has no camera field of view, which the measurement needs. Choose the phone model that recorded the video to set it.",
+                    color = WeedError, style = AppText.body)
+                AppPillButton("Choose phone model", { onEditSetup(video) })
+            }
             corners.size < 4 -> ExplainerText("Tap all 4 corners to measure the camera height.")
             size == null -> Text("Enter both sides of the board.", color = WeedError, style = AppText.body)
             result == null -> Text("These corners do not fit a flat rectangle of this size. Check each corner and the paper size.", color = WeedError, style = AppText.body)
             else -> PaperResult(video, result, units)
+        }
+        // The result depends on the field of view, so show which one is used and let it be changed.
+        if (hFov != null && vFov != null) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AppSpace.S),
+            verticalAlignment = Alignment.CenterVertically) {
+            Text("Field of view: ${hFov.toInt()}° × ${vFov.toInt()}° (${video.metadata.fovSource.toFovSourceLabel()}), from the phone model that recorded the video",
+                Modifier.weight(1f), color = WeedText, style = AppText.label)
+            AppPillButton("Change", { onEditSetup(video) })
         }
     }
 
@@ -465,4 +474,11 @@ private fun Double.toInputLength(units: MeasurementUnits): String {
 private fun String.toMetersOrNull(units: MeasurementUnits): Double? {
     val value = trim().toDoubleOrNull()?.takeIf { it.isFinite() && it > 0.0 && it < 1000.0 } ?: return null
     return if (units == MeasurementUnits.US) value * CentimetersPerInch / 100 else value / 100
+}
+
+private fun com.paperweed.weedscanner.ReferenceSize.labelIn(units: MeasurementUnits): String {
+    val paper = name.substringBefore(" (")
+    return if (units == MeasurementUnits.US) String.format(Locale.US, "%s (%.1f × %.1f in)", paper,
+        shortSideMeters * 100 / CentimetersPerInch, longSideMeters * 100 / CentimetersPerInch)
+    else String.format(Locale.US, "%s (%.1f × %.1f cm)", paper, shortSideMeters * 100, longSideMeters * 100)
 }

@@ -68,11 +68,11 @@ class RecordVideoFlowTest {
             CompositionLocalProvider(LocalContext provides deniedContext) {
                 WeedScannerTheme {
                     WeedScannerApp(
-                        cameraStatus = CameraStatus(), recordingState = RecordingState(), rowMetadata = RowMetadata(),
+                        cameraStatus = CameraStatus(), rowMetadata = RowMetadata(),
                         savedVideos = emptyList(), savedAnalyses = emptyList(), analysisState = AnalysisState(),
-                        historyNavigationRequest = 0L, onCameraReady = { _, _ -> }, onRowMetadataChange = {},
+                        historyNavigationRequest = 0L, onRowMetadataChange = {},
                         onCheckPhoneCamera = { _, _ -> }, onRefreshGps = { callbacks += it },
-                        onRecordToggle = {}, onPauseToggle = {}, onOpenPhoneCamera = { openedCamera++ },
+                        onOpenPhoneCamera = { openedCamera++ },
                         onOpenVideo = {}, onShareVideo = {}, onOpenDetectedVideo = {}, onShareDetectedVideo = {},
                         onDeleteDetectedVideo = {}, onOpenAnalysisRecord = {}, onDeleteAnalysisRecord = {},
                         onAnalyzeVideo = { _, _ -> }, onSaveVideoSetup = {}, onDeleteVideo = {}, onImportVideo = {},

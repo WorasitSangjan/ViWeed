@@ -90,7 +90,7 @@ internal fun UnderVineZoneOverlay(
             }
             val stroke = if (editable) 4.dp.toPx() else 2.dp.toPx()
             val dash = if (editable) null else PathEffect.dashPathEffect(floatArrayOf(18f, 12f))
-            listOf(topY to "Vine / drip line", bottomY to "Lane edge").forEachIndexed { index, (y, label) ->
+            listOf(topY to "Zone top", bottomY to "Zone bottom").forEachIndexed { index, (y, label) ->
                 drawLine(ZoneLine, Offset(0f, y), Offset(size.width, y), stroke, pathEffect = dash)
                 if (editable) {
                     val handle = 14.dp.toPx() * if (dragging == index) 1.3f else 1f

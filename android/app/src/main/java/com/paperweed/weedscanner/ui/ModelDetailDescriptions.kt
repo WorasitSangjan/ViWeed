@@ -26,9 +26,8 @@ internal fun describeCountingMethod(method: String): String = when (method) {
 
 internal fun describeAreaMethod(method: String): String = when {
     method.startsWith("Estimated green ground-projected area v3:") ->
-        "Uses green pixels and camera geometry; takes a median from up to five higher-confidence views away from image edges." +
+        "Uses green pixels and camera geometry; takes a median from up to five higher-confidence views away from the picture edge." +
             (if (method.contains("tilt per frame from the phone sensor")) " Uses the phone's tilt at each frame." else "") +
-            (if (method.contains("camera height from paper reference")) " Camera height measured from paper in the video." else "") +
             (if (method.contains("weed outline from the segmentation model")) " Weed pixels from the outline model, not the colour rule." else "") +
             (if (method.contains("weed outline from the segmentation model")) "" else " May include non-weed greenery.")
     method.startsWith("Estimated green ground-projected area v2:") ->

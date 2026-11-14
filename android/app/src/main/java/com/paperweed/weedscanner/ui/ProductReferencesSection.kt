@@ -58,6 +58,7 @@ import com.paperweed.weedscanner.ingredientName
 import com.paperweed.weedscanner.isOlderLabel
 import com.paperweed.weedscanner.presentationSection
 import com.paperweed.weedscanner.prominentReasonCount
+import com.paperweed.weedscanner.coveredWeight
 import com.paperweed.weedscanner.ui.theme.WeedError
 import com.paperweed.weedscanner.ui.theme.WeedMutedText
 import com.paperweed.weedscanner.ui.theme.WeedInfoText
@@ -72,15 +73,22 @@ import java.time.LocalDate
 internal fun ProductReferencesSection(answers: GrowerContext, monocots: Int, dicots: Int,
     groundAreaM2: Double? = null, weedAreaM2: Double? = null, vineyardChecks: List<Pair<String, String>> = emptyList(),
     vineyardChecksError: String? = null, scenarioCatalog: VineyardScenarioCatalog? = null,
-    scenarioReport: VineyardScenarioReport? = null, driveId: Long? = null) {
+    scenarioReport: VineyardScenarioReport? = null, driveId: Long? = null, videoSeconds: Long = 0L,
+    rowLengthMeters: Double? = null) {
     val context = LocalContext.current.applicationContext
     val catalog = remember(context) { ProductReferenceStore(context).catalog }
     // Plant heights measured in this drive (saved per weed since 2026-11-13); older drives have none.
-    val measuredHeights = remember(context, driveId) {
-        driveId?.let { id -> runCatching { MeasuredWeedHeights.from(AnalysisHistoryStore(context).loadWeeds(id)) }.getOrNull() }
+    val weeds = remember(context, driveId) {
+        driveId?.let { id -> runCatching { AnalysisHistoryStore(context).loadWeeds(id) }.getOrNull() }.orEmpty()
+    }
+    val measuredHeights = remember(weeds) { MeasuredWeedHeights.from(weeds) }
+    val heightsByType = remember(weeds) { MeasuredWeedHeights.from(weeds, 1) to MeasuredWeedHeights.from(weeds, 0) }
+    val weedSummary = remember(weeds, videoSeconds, rowLengthMeters) {
+        com.paperweed.weedscanner.DriveWeedSummary.from(weeds, videoSeconds, rowLengthMeters)
     }
     ProductReferenceContent(catalog, answers, monocots, dicots, LocalDate.now(), groundAreaM2, weedAreaM2,
-        vineyardChecks, vineyardChecksError, scenarioCatalog, scenarioReport, measuredHeights)
+        vineyardChecks, vineyardChecksError, scenarioCatalog, scenarioReport, measuredHeights, weedSummary,
+        heightsByType.first, heightsByType.second)
 }
 
 // Same order as Detection results: numbered white cards for what to review, then one fold for sources and notes.
@@ -98,6 +106,9 @@ internal fun ProductReferenceContent(
     scenarioCatalog: VineyardScenarioCatalog? = null,
     scenarioReport: VineyardScenarioReport? = null,
     measuredHeights: MeasuredWeedHeights? = null,
+    weedSummary: com.paperweed.weedscanner.DriveWeedSummary? = null,
+    grassHeights: MeasuredWeedHeights? = null,
+    broadleafHeights: MeasuredWeedHeights? = null,
 ) {
     var treatedArea by rememberSaveable { mutableStateOf(TreatedArea.WholeStrip) }
     Column(Modifier.fillMaxWidth().testTag("product-references"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -110,8 +121,8 @@ internal fun ProductReferenceContent(
             GuidanceSourcesAndNotes(null, false, vineyardChecks, vineyardChecksError, scenarioCatalog, scenarioReport)
             return@Column
         }
-        val report = remember(catalog, answers, monocots, dicots, today, measuredHeights) {
-            catalog.assess(answers, monocots, dicots, today, measuredHeights)
+        val report = remember(catalog, answers, monocots, dicots, today, measuredHeights, grassHeights, broadleafHeights) {
+            catalog.assess(answers, monocots, dicots, today, measuredHeights, grassHeights, broadleafHeights)
         }
         val sections = report.assessments.groupBy { it.presentationSection() }
         val existing = sections[ProductReferenceSection.ExistingWeeds].orEmpty()
@@ -124,14 +135,27 @@ internal fun ProductReferenceContent(
                 existing.isEmpty() -> ExplainerText(
                     "No option for weeds already growing fits your answers. No treatment has been selected.")
                 else -> {
-                    if (existing.any { it.use.labelRates != null }) TreatedAreaSwitch(treatedArea) { treatedArea = it }
+                    if (existing.any { it.use.labelRates != null }) TreatedAreaSwitch(treatedArea, weedSummary) { treatedArea = it }
                     // Only the closest fit shows; equally good fits all show, since picking one would be a recommendation.
-                    val bestCover = existing.maxOf { it.product.coveredCount(monocots, dicots) }
-                    val (best, others) = existing.partition { it.product.coveredCount(monocots, dicots) == bestCover }
+                    // Fit is by weed area per type when every weed has an area, otherwise by count.
+                    val grassShare = weedSummary?.grassAreaShare
+                    val weight: (ProductReference) -> Double = { product ->
+                        if (grassShare != null) product.coveredWeight(grassShare, 1.0 - grassShare)
+                        else product.coveredCount(monocots, dicots).toDouble()
+                    }
+                    val bestCover = existing.maxOf { weight(it.product) }
+                    val (best, others) = existing.partition { weight(it.product) >= bestCover - 1e-9 }
                     val bestCount = best.map { it.product }.distinct().size
-                    if (bestCount > 1) ExplainerText("$bestCount equal fits, listed in catalog order.")
+                    // Second group, same heading style as "Area to treat": what the list is, then the list.
+                    // One row per ingredient; tapping a row opens its full card (2026-11-14).
+                    Column(Modifier.padding(top = 8.dp).testTag("fit-list-heading"), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(if (bestCount > 1) "$bestCount ingredients fit equally" else "Closest fit", color = WeedText,
+                            style = AppText.body, fontWeight = FontWeight.Bold)
+                        ExplainerText(if (bestCount > 1) "Listed in catalog order, not ranked. Tap one for its warnings and label figures."
+                            else "Tap it for its warnings and label figures.")
+                    }
                     ReferenceAssessmentList(best, monocots, dicots, catalog.version, treatedArea, groundAreaM2, weedAreaM2,
-                        today, rankByFit = true)
+                        today, rankByFit = true, collapsible = true, weight = weight, weedyShare = weedSummary?.weedyShare)
                     if (others.isNotEmpty()) {
                         var showOthers by rememberSaveable(catalog.version) { mutableStateOf(false) }
                         HorizontalDivider(color = WeedOutlineVariant)
@@ -139,7 +163,8 @@ internal fun ProductReferenceContent(
                         AppToggleLink(if (showOthers) "Hide other options" else "Other options ($count)",
                             { showOthers = !showOthers }, Modifier.testTag("other-options"))
                         if (showOthers) ReferenceAssessmentList(others, monocots, dicots, catalog.version, treatedArea,
-                            groundAreaM2, weedAreaM2, today, rankByFit = true)
+                            groundAreaM2, weedAreaM2, today, rankByFit = true, collapsible = true, weight = weight,
+                            weedyShare = weedSummary?.weedyShare)
                     }
                 }
             }
@@ -254,12 +279,13 @@ internal fun NotesHeading(text: String) {
 @Composable
 private fun ReferenceAssessmentList(rows: List<ProductUseAssessment>, monocots: Int, dicots: Int, catalogVersion: String,
     treatedArea: TreatedArea, groundAreaM2: Double?, weedAreaM2: Double?, today: LocalDate, rankByFit: Boolean = false,
-    showRates: Boolean = true, collapsible: Boolean = false) {
+    showRates: Boolean = true, collapsible: Boolean = false,
+    weight: (ProductReference) -> Double = { it.coveredCount(monocots, dicots).toDouble() }, weedyShare: Double? = null) {
     // A collapsible list reads as one tight list of names; full cards keep room between them.
     Column(verticalArrangement = Arrangement.spacedBy(if (collapsible) 0.dp else 10.dp)) {
         // sortedByDescending is stable, so equal fits keep catalog order.
         val products = rows.groupBy { it.product }.entries.let { entries ->
-            if (rankByFit) entries.sortedByDescending { it.key.coveredCount(monocots, dicots) } else entries.toList()
+            if (rankByFit) entries.sortedByDescending { weight(it.key) } else entries.toList()
         }
         products.forEach { (product, assessments) ->
             HorizontalDivider(color = WeedOutlineVariant)
@@ -294,10 +320,17 @@ private fun ReferenceAssessmentList(rows: List<ProductUseAssessment>, monocots: 
                                 color = if (product.activeIngredientKey == "paraquat") WeedError else WeedText,
                                 style = AppText.body)
                         }
+                        // Weed-size checks (measured height against the label's size range) stay visible on the card.
+                        if (assessment.sizeWarnings.isNotEmpty()) Column(Modifier.testTag("size-warning-${product.id}")) {
+                            Text("Weed size", color = WeedWarning, style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.Bold)
+                            GuidanceBullets(assessment.sizeWarnings.map(::ingredientReferenceText), color = WeedText,
+                                style = AppText.body)
+                        }
                         // A use that conflicts with the answers shows no amount, so it never reads as permission.
                         val rates = assessment.use.labelRates
                         if (showRates) {
-                            if (rates != null) LabelRatesBlock(product, rates, treatedArea, groundAreaM2, weedAreaM2, today)
+                            if (rates != null) LabelRatesBlock(product, rates, treatedArea, groundAreaM2, weedAreaM2, today, weedyShare)
                             else ExplainerText("Label rates for this ingredient are not included in this version. Read them on the label.",
                                 Modifier.testTag("no-label-rates-${product.id}"))
                         }
@@ -330,6 +363,7 @@ private fun ReferenceDetails(product: ProductReference, assessments: List<Produc
             // The harvest-interval check repeats the Days before harvest row whenever label figures are shown.
             val checks = assessment.reasons.drop(assessment.prominentReasonCount())
                 .filterNot { use.labelRates != null && use.preharvestDays != null && it.isHarvestIntervalCheck(use.preharvestDays) }
+                .filterNot { it in assessment.sizeWarnings } // already shown on the card
             if (checks.isNotEmpty()) {
                 NotesHeading("Conditions to check")
                 GuidanceBullets(checks.map(::ingredientReferenceText), color = WeedText, style = MaterialTheme.typography.bodyMedium)
@@ -388,7 +422,9 @@ private const val PnwUrl = "https://pnwhandbooks.org/sites/pnwhandbooks/files/we
 private const val UcIpmUrl = "https://ipm.ucanr.edu/agriculture/grape/herbicide-treatment-table/"
 
 @Composable
-private fun TreatedAreaSwitch(selected: TreatedArea, onSelect: (TreatedArea) -> Unit) {
+private fun TreatedAreaSwitch(selected: TreatedArea, summary: com.paperweed.weedscanner.DriveWeedSummary?,
+    onSelect: (TreatedArea) -> Unit) {
+    val units = LocalMeasurementUnits.current
     Column(Modifier.fillMaxWidth().testTag("treated-area-switch"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text("Area to treat", color = WeedText, style = AppText.body, fontWeight = FontWeight.Bold)
         SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
@@ -408,21 +444,35 @@ private fun TreatedAreaSwitch(selected: TreatedArea, onSelect: (TreatedArea) -> 
                     modifier = Modifier.heightIn(min = 48.dp).testTag("treated-area-${option.name}"),
                     icon = {},
                 ) {
-                    Text(if (option == TreatedArea.WholeStrip) "Whole strip" else "Weed patches only",
-                        style = MaterialTheme.typography.labelLarge)
+                    Text(when (option) {
+                        TreatedArea.WholeStrip -> "Whole strip"
+                        TreatedArea.WeedyStretches -> "Weedy parts"
+                        TreatedArea.WeedPatches -> "Weeds only"
+                    }, style = MaterialTheme.typography.labelLarge, maxLines = 1)
                 }
             }
         }
-        ExplainerText(if (selected == TreatedArea.WholeStrip) "Amounts for all the ground monitored in this scan."
-            else "Amounts for the estimated weed area only.")
+        ExplainerText(when (selected) {
+            TreatedArea.WholeStrip -> "Amounts are for all the ground monitored in this scan."
+            TreatedArea.WeedyStretches -> {
+                val weedy = summary?.weedyLengthM
+                val row = summary?.rowLengthM
+                if (weedy != null && row != null) "Amounts are for the parts of the row that had weeds: about " +
+                    "${units.length(kotlin.math.round(weedy))} of ${units.length(row)}, assuming a steady driving speed."
+                else "Amounts are for the parts of the row that had weeds."
+            }
+            TreatedArea.WeedPatches -> "Amounts are for the estimated weed area only."
+        })
     }
 }
 
 @Composable
 private fun LabelRatesBlock(product: ProductReference, rates: LabelRates, area: TreatedArea,
-    groundAreaM2: Double?, weedAreaM2: Double?, today: LocalDate) {
+    groundAreaM2: Double?, weedAreaM2: Double?, today: LocalDate, weedyShare: Double? = null) {
     val units = LocalMeasurementUnits.current
-    val amount = remember(rates, area, groundAreaM2, weedAreaM2) { rates.ingredientAmount(area, groundAreaM2, weedAreaM2) }
+    val amount = remember(rates, area, groundAreaM2, weedAreaM2, weedyShare) {
+        rates.ingredientAmount(area, groundAreaM2, weedAreaM2, weedyShare)
+    }
     // Label figures sit in their own tinted box so they read apart from the warnings above them.
     Column(Modifier.fillMaxWidth().testTag("label-rates-${product.id}")
         .background(WeedControlGuidanceContainer, RoundedCornerShape(8.dp)).padding(horizontal = 10.dp, vertical = 6.dp),

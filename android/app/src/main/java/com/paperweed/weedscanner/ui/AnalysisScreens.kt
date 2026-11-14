@@ -125,7 +125,7 @@ internal fun AnalysisResultScreen(
 
     AppScreen(Modifier.testTag("analysis-result-page")) {
         AppBackButton(onBackToAnalysis)
-        AppScreenTitle("Analysis result")
+        AppScreenTitle("Analysis result", overline = "Analysis · Step 1 of 2")
         if (video == null) {
             AppCard { ExplainerText("Open an analysis record to view the result.") }
             return@AppScreen
@@ -225,10 +225,6 @@ internal fun ModelTechnicalDetailsSection(
                     ModelDetailBullet("Frames checked", result.samplingRate.ifBlank { "Not recorded for this analysis." })
                     ModelDetailBullet("Weed counting", describeCountingMethod(result.countingMethod))
                     ModelDetailBullet("Average detections", describeAverageDetections(result.avgDetectionsPerFrame))
-                }
-                ModelDetailGroup("Measurement methods") {
-                    ModelDetailBullet("Area", describeAreaMethod(result.areaMethod))
-                    ModelDetailBullet("Volume", describeVolumeMethod(result.volumeMethod))
                 }
                 ModelDetailGroup("Model image and data") {
                     ModelDetailBullet("Image sent to model (input)", describeModelInput(result.modelInput))
