@@ -1,0 +1,122 @@
+[
+ {
+  "earlier": 24,
+  "later": 25,
+  "frame": 143,
+  "gap": 1,
+  "dist": 0.1,
+  "how": "tracker",
+  "same_class": true,
+  "size_ratio": 1.11,
+  "area_earlier": 0.0014769089764675458,
+  "area_later": 0.0014909691751858658
+ },
+ {
+  "earlier": 59,
+  "later": 60,
+  "frame": 262,
+  "gap": 3,
+  "dist": 0.17,
+  "how": "extrapolated",
+  "same_class": true,
+  "size_ratio": 0.97,
+  "area_earlier": 0.043303662156485914,
+  "area_later": 0.017258259662431934
+ },
+ {
+  "earlier": 75,
+  "later": 77,
+  "frame": 299,
+  "gap": 1,
+  "dist": 0.24,
+  "how": "tracker",
+  "same_class": true,
+  "size_ratio": 0.92,
+  "area_earlier": 0.0014431610235514307,
+  "area_later": 0.0011192680416419033
+ },
+ {
+  "earlier": 67,
+  "later": 68,
+  "frame": 278,
+  "gap": 1,
+  "dist": 0.28,
+  "how": "tracker",
+  "same_class": true,
+  "size_ratio": 0.92,
+  "area_earlier": 0.0011333580394029543,
+  "area_later": 0.0009291618987445503
+ },
+ {
+  "earlier": 83,
+  "later": 84,
+  "frame": 340,
+  "gap": 1,
+  "dist": 0.44,
+  "how": "tracker",
+  "same_class": true,
+  "size_ratio": 0.46,
+  "area_earlier": 0.04938233144825016,
+  "area_later": 0.0234291653521701
+ },
+ {
+  "earlier": 34,
+  "later": 38,
+  "frame": 185,
+  "gap": 1,
+  "dist": 0.47,
+  "how": "tracker",
+  "same_class": true,
+  "size_ratio": 0.73,
+  "area_earlier": 0.002946025163882965,
+  "area_later": 0.0010760942762166592
+ },
+ {
+  "earlier": 78,
+  "later": 79,
+  "frame": 300,
+  "gap": 1,
+  "dist": 0.48,
+  "how": "tracker",
+  "same_class": true,
+  "size_ratio": 15.34,
+  "area_earlier": 0.001794383262312503,
+  "area_later": 0.02387930487460762
+ },
+ {
+  "earlier": 10,
+  "later": 12,
+  "frame": 69,
+  "gap": 1,
+  "dist": 0.52,
+  "how": "tracker",
+  "same_class": true,
+  "size_ratio": 1.68,
+  "area_earlier": 0.005017335033710681,
+  "area_later": 0.00286609592054763
+ },
+ {
+  "earlier": 13,
+  "later": 14,
+  "frame": 75,
+  "gap": 1,
+  "dist": 0.75,
+  "how": "same frame",
+  "same_class": true,
+  "size_ratio": 2.38,
+  "area_earlier": 0.004936944818069296,
+  "area_later": 0.05322546103399149
+ },
+ {
+  "earlier": 39,
+  "later": 43,
+  "frame": 192,
+  "gap": 5,
+  "dist": 0.76,
+  "how": "extrapolated",
+  "same_class": true,
+  "size_ratio": 1.07,
+  "area_earlier": 0.0008913288201559887,
+  "area_later": 0.000867450424496334
+ }
+]

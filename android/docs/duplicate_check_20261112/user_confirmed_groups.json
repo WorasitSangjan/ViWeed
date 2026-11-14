@@ -1,0 +1,59 @@
+{
+ "analysisId": 1792045015240,
+ "trackingLog": "scan_20261014_231522_tracking.jsonl",
+ "reviewedBy": "user, 2026-11-12, from duplicate_pairs_1-5.jpg and duplicate_pairs_6-10.jpg",
+ "sameWeed": [
+  [
+   24,
+   25
+  ],
+  [
+   75,
+   77
+  ],
+  [
+   67,
+   68
+  ],
+  [
+   83,
+   84
+  ],
+  [
+   35,
+   37
+  ],
+  [
+   78,
+   79
+  ],
+  [
+   39,
+   43
+  ],
+  [
+   10,
+   11,
+   12
+  ],
+  [
+   13,
+   14
+  ],
+  [
+   71,
+   72
+  ]
+ ],
+ "differentWeeds": [
+  [
+   59,
+   60
+  ],
+  [
+   34,
+   38
+  ]
+ ],
+ "note": "User confirmed 2026-11-12: '10' = pair 10 (39/43) same AND IDs 10, 11, 12 one weed. 71/72 confirmed same from duplicate_pair_11.jpg."
+}

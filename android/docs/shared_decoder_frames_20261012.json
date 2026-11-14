@@ -1,0 +1,362 @@
+[
+  {
+    "requestedUs": 0,
+    "actualUs": 0,
+    "legacyDecodeMs": 412.674947,
+    "sharedDecodeMs": 172.928438,
+    "rgbMeanAbsoluteError": 0,
+    "legacyConfig": "ARGB_8888",
+    "originalDetections": [
+      {
+        "class": 1,
+        "confidence": 0.9157251,
+        "x": 487.11084,
+        "y": 778.0491,
+        "width": 546.0416,
+        "height": 360.52594
+      },
+      {
+        "class": 1,
+        "confidence": 0.1116764,
+        "x": 369.84723,
+        "y": 33.273438,
+        "width": 320.5536,
+        "height": 69.0054
+      }
+    ],
+    "sharedDetections": [
+      {
+        "class": 1,
+        "confidence": 0.9157251,
+        "x": 487.11084,
+        "y": 778.0491,
+        "width": 546.0416,
+        "height": 360.52594
+      },
+      {
+        "class": 1,
+        "confidence": 0.1116764,
+        "x": 369.84723,
+        "y": 33.273438,
+        "width": 320.5536,
+        "height": 69.0054
+      }
+    ]
+  },
+  {
+    "requestedUs": 972000,
+    "actualUs": 967055,
+    "legacyDecodeMs": 468.604479,
+    "sharedDecodeMs": 244.417917,
+    "rgbMeanAbsoluteError": 0,
+    "legacyConfig": "ARGB_8888",
+    "originalDetections": [
+      {
+        "class": 1,
+        "confidence": 0.92584807,
+        "x": 485.33136,
+        "y": 777.12244,
+        "width": 543.0751,
+        "height": 364.73364
+      },
+      {
+        "class": 1,
+        "confidence": 0.10967619,
+        "x": 661.9188,
+        "y": 47.88542,
+        "width": 180.65869,
+        "height": 95.74394
+      }
+    ],
+    "sharedDetections": [
+      {
+        "class": 1,
+        "confidence": 0.92584807,
+        "x": 485.33136,
+        "y": 777.12244,
+        "width": 543.0751,
+        "height": 364.73364
+      },
+      {
+        "class": 1,
+        "confidence": 0.10967619,
+        "x": 661.9188,
+        "y": 47.88542,
+        "width": 180.65869,
+        "height": 95.74394
+      }
+    ]
+  },
+  {
+    "requestedUs": 9728000,
+    "actualUs": 9720722,
+    "legacyDecodeMs": 2030.069166,
+    "sharedDecodeMs": 1421.074479,
+    "rgbMeanAbsoluteError": 0,
+    "legacyConfig": "ARGB_8888",
+    "originalDetections": [
+      {
+        "class": 1,
+        "confidence": 0.8299075,
+        "x": 476.75134,
+        "y": 788.2046,
+        "width": 579.59753,
+        "height": 341.41888
+      },
+      {
+        "class": 0,
+        "confidence": 0.22682215,
+        "x": 442.73785,
+        "y": 518.67206,
+        "width": 149.21054,
+        "height": 104.80179
+      }
+    ],
+    "sharedDetections": [
+      {
+        "class": 1,
+        "confidence": 0.8299075,
+        "x": 476.75134,
+        "y": 788.2046,
+        "width": 579.59753,
+        "height": 341.41888
+      },
+      {
+        "class": 0,
+        "confidence": 0.22682215,
+        "x": 442.73785,
+        "y": 518.67206,
+        "width": 149.21054,
+        "height": 104.80179
+      }
+    ]
+  },
+  {
+    "requestedUs": 24322000,
+    "actualUs": 24326677,
+    "legacyDecodeMs": 2942.050051,
+    "sharedDecodeMs": 2392.365208,
+    "rgbMeanAbsoluteError": 0,
+    "legacyConfig": "ARGB_8888",
+    "originalDetections": [
+      {
+        "class": 1,
+        "confidence": 0.49313045,
+        "x": 516.46423,
+        "y": 861.9615,
+        "width": 483.82556,
+        "height": 197.73889
+      },
+      {
+        "class": 0,
+        "confidence": 0.10689445,
+        "x": 312.74652,
+        "y": 85.71924,
+        "width": 202.44077,
+        "height": 94.87644
+      }
+    ],
+    "sharedDetections": [
+      {
+        "class": 1,
+        "confidence": 0.49313045,
+        "x": 516.46423,
+        "y": 861.9615,
+        "width": 483.82556,
+        "height": 197.73889
+      },
+      {
+        "class": 0,
+        "confidence": 0.10689445,
+        "x": 312.74652,
+        "y": 85.71924,
+        "width": 202.44077,
+        "height": 94.87644
+      }
+    ]
+  },
+  {
+    "requestedUs": 48644000,
+    "actualUs": 48636466,
+    "legacyDecodeMs": 4704.404946,
+    "sharedDecodeMs": 3986.692186,
+    "rgbMeanAbsoluteError": 0,
+    "legacyConfig": "ARGB_8888",
+    "originalDetections": [
+      {
+        "class": 0,
+        "confidence": 0.79718244,
+        "x": 469.95032,
+        "y": 868.3738,
+        "width": 311.31888,
+        "height": 185.64081
+      },
+      {
+        "class": 0,
+        "confidence": 0.6664791,
+        "x": 300.99652,
+        "y": 228.0867,
+        "width": 76.58548,
+        "height": 94.62616
+      },
+      {
+        "class": 0,
+        "confidence": 0.40446585,
+        "x": 344.70074,
+        "y": 480.7862,
+        "width": 75.3219,
+        "height": 54.29251
+      },
+      {
+        "class": 0,
+        "confidence": 0.39771074,
+        "x": 553.28345,
+        "y": 59.911346,
+        "width": 410.77682,
+        "height": 105.872986
+      },
+      {
+        "class": 0,
+        "confidence": 0.31650707,
+        "x": 385.39847,
+        "y": 620.0028,
+        "width": 270.39423,
+        "height": 215.30707
+      },
+      {
+        "class": 1,
+        "confidence": 0.2140186,
+        "x": 594.8367,
+        "y": 602.7755,
+        "width": 173.80054,
+        "height": 162.97803
+      },
+      {
+        "class": 0,
+        "confidence": 0.1349079,
+        "x": 251.85861,
+        "y": 704.2327,
+        "width": 72.52614,
+        "height": 61.392456
+      }
+    ],
+    "sharedDetections": [
+      {
+        "class": 0,
+        "confidence": 0.79718244,
+        "x": 469.95032,
+        "y": 868.3738,
+        "width": 311.31888,
+        "height": 185.64081
+      },
+      {
+        "class": 0,
+        "confidence": 0.6664791,
+        "x": 300.99652,
+        "y": 228.0867,
+        "width": 76.58548,
+        "height": 94.62616
+      },
+      {
+        "class": 0,
+        "confidence": 0.40446585,
+        "x": 344.70074,
+        "y": 480.7862,
+        "width": 75.3219,
+        "height": 54.29251
+      },
+      {
+        "class": 0,
+        "confidence": 0.39771074,
+        "x": 553.28345,
+        "y": 59.911346,
+        "width": 410.77682,
+        "height": 105.872986
+      },
+      {
+        "class": 0,
+        "confidence": 0.31650707,
+        "x": 385.39847,
+        "y": 620.0028,
+        "width": 270.39423,
+        "height": 215.30707
+      },
+      {
+        "class": 1,
+        "confidence": 0.2140186,
+        "x": 594.8367,
+        "y": 602.7755,
+        "width": 173.80054,
+        "height": 162.97803
+      },
+      {
+        "class": 0,
+        "confidence": 0.1349079,
+        "x": 251.85861,
+        "y": 704.2327,
+        "width": 72.52614,
+        "height": 61.392456
+      }
+    ]
+  },
+  {
+    "requestedUs": 72966000,
+    "actualUs": 72962755,
+    "legacyDecodeMs": 4837.46604,
+    "sharedDecodeMs": 3842.308176,
+    "rgbMeanAbsoluteError": 0,
+    "legacyConfig": "ARGB_8888",
+    "originalDetections": [
+      {
+        "class": 1,
+        "confidence": 0.6857818,
+        "x": 519.6813,
+        "y": 805.3347,
+        "width": 618.5986,
+        "height": 308.1084
+      },
+      {
+        "class": 0,
+        "confidence": 0.24267569,
+        "x": 373.15677,
+        "y": 216.81592,
+        "width": 321.54633,
+        "height": 198.67108
+      },
+      {
+        "class": 1,
+        "confidence": 0.19908485,
+        "x": 410.5994,
+        "y": 51.025784,
+        "width": 374.1845,
+        "height": 103.240746
+      }
+    ],
+    "sharedDetections": [
+      {
+        "class": 1,
+        "confidence": 0.6857818,
+        "x": 519.6813,
+        "y": 805.3347,
+        "width": 618.5986,
+        "height": 308.1084
+      },
+      {
+        "class": 0,
+        "confidence": 0.24267569,
+        "x": 373.15677,
+        "y": 216.81592,
+        "width": 321.54633,
+        "height": 198.67108
+      },
+      {
+        "class": 1,
+        "confidence": 0.19908485,
+        "x": 410.5994,
+        "y": 51.025784,
+        "width": 374.1845,
+        "height": 103.240746
+      }
+    ]
+  }
+]

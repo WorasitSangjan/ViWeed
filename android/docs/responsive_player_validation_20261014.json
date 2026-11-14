@@ -1,0 +1,6 @@
+{
+  "realDecoderPixels": true,
+  "analysisAfterCompletion": true,
+  "analysisClickWorks": true,
+  "fixture": "2-second original-video remux; no detection run"
+}

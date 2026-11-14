@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "dataKind": "synthetic",
+  "videoId": "synthetic-geometry-not-a-vineyard-video",
+  "validatedForProduction": false,
+  "assumptions": "Level ground; upright image; zero camera roll; top vertically above base; confirmed effective video FOV. Box edges do not verify top/base. Pixel-fit rejection is not a confidence score. Track identities are supplied, not validated here.",
+  "modes": [
+    {
+      "source": "MarkedTopAndBase",
+      "measuredWeeds": 2,
+      "weedsWithUsableHeight": 1,
+      "weedsWithoutUsableHeight": 1,
+      "meanAbsoluteErrorMeters": 1.6653345369377348e-16,
+      "meanSignedErrorMeters": -1.6653345369377348e-16,
+      "observations": [
+        {
+          "trackId": 1,
+          "timestampMillis": 0,
+          "accepted": true,
+          "heightMeters": 0.33333333333333315,
+          "failure": null,
+          "reprojectionErrorPixels": 0
+        },
+        {
+          "trackId": 1,
+          "timestampMillis": 200,
+          "accepted": true,
+          "heightMeters": 0.33333333333333315,
+          "failure": null,
+          "reprojectionErrorPixels": 0
+        }
+      ],
+      "tracks": [
+        {
+          "trackId": 1,
+          "heightMeters": 0.33333333333333315,
+          "rulerHeightMeters": 0.3333333333333333,
+          "signedErrorMeters": -1.6653345369377348e-16,
+          "failure": null
+        },
+        {
+          "trackId": 2,
+          "heightMeters": null,
+          "rulerHeightMeters": 0.2,
+          "signedErrorMeters": null,
+          "failure": "NoValidObservations"
+        }
+      ]
+    },
+    {
+      "source": "AssumedBoxEdges",
+      "measuredWeeds": 2,
+      "weedsWithUsableHeight": 1,
+      "weedsWithoutUsableHeight": 1,
+      "meanAbsoluteErrorMeters": 1.6653345369377348e-16,
+      "meanSignedErrorMeters": -1.6653345369377348e-16,
+      "observations": [
+        {
+          "trackId": 1,
+          "timestampMillis": 0,
+          "accepted": true,
+          "heightMeters": 0.33333333333333315,
+          "failure": null,
+          "reprojectionErrorPixels": 0
+        },
+        {
+          "trackId": 1,
+          "timestampMillis": 200,
+          "accepted": true,
+          "heightMeters": 0.33333333333333315,
+          "failure": null,
+          "reprojectionErrorPixels": 0
+        },
+        {
+          "trackId": 2,
+          "timestampMillis": 400,
+          "accepted": false,
+          "heightMeters": null,
+          "failure": "ClippedBox",
+          "reprojectionErrorPixels": null
+        }
+      ],
+      "tracks": [
+        {
+          "trackId": 1,
+          "heightMeters": 0.33333333333333315,
+          "rulerHeightMeters": 0.3333333333333333,
+          "signedErrorMeters": -1.6653345369377348e-16,
+          "failure": null
+        },
+        {
+          "trackId": 2,
+          "heightMeters": null,
+          "rulerHeightMeters": 0.2,
+          "signedErrorMeters": null,
+          "failure": "NoValidObservations"
+        }
+      ]
+    }
+  ]
+}

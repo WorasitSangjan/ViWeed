@@ -1,0 +1,263 @@
+{
+  "device": "samsung SM-S928U1",
+  "sdk": 36,
+  "sourceVideo": "\/storage\/emulated\/0\/Android\/data\/com.paperweed.weedscanner\/files\/row_videos\/import_20261011_170713.mp4",
+  "confidenceThreshold": 0.1,
+  "timedRounds": 2,
+  "warmupRuns": 2,
+  "runs": [
+    {
+      "name": "current",
+      "thermalBefore": 0,
+      "initializationMs": 123.115937,
+      "status": "ok",
+      "inferenceMs": [
+        1156.948958,
+        1155.425885,
+        1159.061979,
+        1158.727916,
+        1158.754218,
+        1161.539115,
+        1158.167291,
+        1158.915,
+        1159.013437,
+        1158.504791
+      ],
+      "meanMs": 1158.5058589999999,
+      "medianMs": 1158.741067,
+      "p90Ms": 1159.061979,
+      "detectionsPerFrame": [
+        2,
+        2,
+        2,
+        7,
+        3
+      ],
+      "mismatchedFrames": 0,
+      "comparison": "Same count and classes; matched box IoU >= 0.99; confidence difference <= 0.005",
+      "thermalAfter": 0
+    },
+    {
+      "name": "cpu_2_threads",
+      "thermalBefore": 0,
+      "initializationMs": 126.22026,
+      "status": "ok",
+      "inferenceMs": [
+        1156.634999,
+        1156.453906,
+        1158.125938,
+        1158.210416,
+        1157.939166,
+        1155.441823,
+        1158.203541,
+        1156.759583,
+        1155.317552,
+        1161.418854
+      ],
+      "meanMs": 1157.4505777999998,
+      "medianMs": 1157.3493745,
+      "p90Ms": 1158.210416,
+      "detectionsPerFrame": [
+        2,
+        2,
+        2,
+        7,
+        3
+      ],
+      "mismatchedFrames": 0,
+      "comparison": "Same count and classes; matched box IoU >= 0.99; confidence difference <= 0.005",
+      "thermalAfter": 0
+    },
+    {
+      "name": "cpu_4_threads",
+      "thermalBefore": 0,
+      "initializationMs": 123.789323,
+      "status": "ok",
+      "inferenceMs": [
+        1156.71927,
+        1164.504218,
+        1159.655,
+        1166.35401,
+        1155.537968,
+        1159.925468,
+        1155.708854,
+        1160.926614,
+        1159.161301,
+        1158.452552
+      ],
+      "meanMs": 1159.6945255,
+      "medianMs": 1159.4081505,
+      "p90Ms": 1164.504218,
+      "detectionsPerFrame": [
+        2,
+        2,
+        2,
+        7,
+        3
+      ],
+      "mismatchedFrames": 0,
+      "comparison": "Same count and classes; matched box IoU >= 0.99; confidence difference <= 0.005",
+      "thermalAfter": 0
+    },
+    {
+      "name": "xnnpack_1_thread",
+      "thermalBefore": 0,
+      "initializationMs": 126.21276,
+      "status": "ok",
+      "inferenceMs": [
+        1157.99776,
+        1158.308905,
+        1157.178853,
+        1155.989375,
+        1157.926614,
+        1158.348541,
+        1158.343437,
+        1155.59,
+        1159.55151,
+        1157.000833
+      ],
+      "meanMs": 1157.6235828000001,
+      "medianMs": 1157.962187,
+      "p90Ms": 1158.348541,
+      "detectionsPerFrame": [
+        2,
+        2,
+        2,
+        7,
+        3
+      ],
+      "mismatchedFrames": 0,
+      "comparison": "Same count and classes; matched box IoU >= 0.99; confidence difference <= 0.005",
+      "thermalAfter": 0
+    },
+    {
+      "name": "xnnpack_2_threads",
+      "thermalBefore": 0,
+      "initializationMs": 113.730313,
+      "status": "ok",
+      "inferenceMs": [
+        1157.823124,
+        1158.326614,
+        1172.112031,
+        1165.881406,
+        1157.031041,
+        1156.808229,
+        1156.855155,
+        1157.604844,
+        1159.225156,
+        1159.317239
+      ],
+      "meanMs": 1160.0984839,
+      "medianMs": 1158.074869,
+      "p90Ms": 1165.881406,
+      "detectionsPerFrame": [
+        2,
+        2,
+        2,
+        7,
+        3
+      ],
+      "mismatchedFrames": 0,
+      "comparison": "Same count and classes; matched box IoU >= 0.99; confidence difference <= 0.005",
+      "thermalAfter": 0
+    },
+    {
+      "name": "xnnpack_4_threads",
+      "thermalBefore": 0,
+      "initializationMs": 129.59875,
+      "status": "ok",
+      "inferenceMs": [
+        1153.881614,
+        1156.277031,
+        1155.908541,
+        1156.067916,
+        1153.738958,
+        1157.409843,
+        1154.775781,
+        1157.541093,
+        1159.462031,
+        1155.263021
+      ],
+      "meanMs": 1156.0325828999999,
+      "medianMs": 1155.9882284999999,
+      "p90Ms": 1157.541093,
+      "detectionsPerFrame": [
+        2,
+        2,
+        2,
+        7,
+        3
+      ],
+      "mismatchedFrames": 0,
+      "comparison": "Same count and classes; matched box IoU >= 0.99; confidence difference <= 0.005",
+      "thermalAfter": 0
+    },
+    {
+      "name": "gpu_precision_preserved",
+      "thermalBefore": 0,
+      "status": "failed",
+      "error": "IllegalArgumentException: Internal error: Failed to apply delegate: Following operations are not supported by GPU delegate:\nADD: Max version supported: 2. Requested version 4.\nCAST: Not supported Cast case. Input type: INT32 and output type: INT64\nCAST: Not supported Cast case. Input type: INT64 and output type: FLOAT32\nCAST: Not supported Cast case. Input type: INT64 and output type: INT32\nCONCATENATION: OP is supported, but tensor type\/shape isn't compatible.\nDIV: OP is supported, but tensor type\/shape isn't compatible.\nFLOOR_MOD",
+      "thermalAfter": 0
+    },
+    {
+      "name": "current_repeat",
+      "thermalBefore": 0,
+      "initializationMs": 126.047917,
+      "status": "ok",
+      "inferenceMs": [
+        1158.240729,
+        1158.44552,
+        1157.832656,
+        1158.561614,
+        1155.520468,
+        1156.554531,
+        1156.460417,
+        1157.65453,
+        1164.650728,
+        1157.880207
+      ],
+      "meanMs": 1158.18014,
+      "medianMs": 1157.8564314999999,
+      "p90Ms": 1158.561614,
+      "detectionsPerFrame": [
+        2,
+        2,
+        2,
+        7,
+        3
+      ],
+      "mismatchedFrames": 0,
+      "comparison": "Same count and classes; matched box IoU >= 0.99; confidence difference <= 0.005",
+      "thermalAfter": 0
+    }
+  ],
+  "modelSha256": "16c0d7c72b165fd870745b357ca6bb224ecd65fdd210ec50f04520fa7606778a",
+  "inputShape": [
+    1,
+    3,
+    960,
+    960
+  ],
+  "outputShape": [
+    1,
+    300,
+    6
+  ],
+  "sourceDurationMs": 97289,
+  "sourceFrameWidth": 1080,
+  "sourceFrameHeight": 1920,
+  "frameTimesUs": [
+    972000,
+    9728000,
+    24322000,
+    48644000,
+    72966000
+  ],
+  "decodeAndPreprocessMs": [
+    428.913438,
+    363.689115,
+    483.999167,
+    331.346875,
+    512.903959
+  ]
+}

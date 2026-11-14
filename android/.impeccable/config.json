@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "work/proposed-preliminary-results.html"
+        ],
+        "createdAt": "2026-10-22T08:04:08.095Z",
+        "reason": "Agent: the outer vw-phone frame intentionally has edge-to-edge section backgrounds; header, summary, action and disclosure content have 16px horizontal insets. Rendered previews at 320px and 460px confirm text is not flush to the frame and there is no horizontal overflow."
+      }
+    ]
+  }
+}

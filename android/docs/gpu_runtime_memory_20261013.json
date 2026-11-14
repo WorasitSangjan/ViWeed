@@ -1,0 +1,18 @@
+{
+  "backend": "LiteRT GPU FP32",
+  "detections": 2,
+  "processPssKb": 446103,
+  "memoryStatsKb": {
+    "summary.code": "101136",
+    "summary.stack": "584",
+    "summary.graphics": "152132",
+    "summary.java-heap": "46520",
+    "summary.native-heap": "67744",
+    "summary.system": "6395",
+    "summary.total-pss": "446103",
+    "summary.private-other": "71592",
+    "summary.total-swap": "23188"
+  },
+  "nativeHeapAllocatedBytes": 78491664,
+  "note": "Active-model process snapshot, not a peak or complete GPU-memory measurement"
+}

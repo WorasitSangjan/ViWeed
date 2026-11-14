@@ -1,0 +1,4172 @@
+[
+  {
+    "quality": "Fast",
+    "shared": false,
+    "elapsedMs": 15764.77989,
+    "frames": 9,
+    "weedCount": 9,
+    "monocotCount": 8,
+    "dicotCount": 1,
+    "records": [
+      {
+        "frame": 1,
+        "timeUs": 0,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 1,
+        "timingMs": {
+          "decode": 134.582656,
+          "tracking": 83.451979,
+          "inference": 1271.856614,
+          "counting": 1.839114,
+          "export": 7.468802
+        },
+        "motion": [],
+        "detections": [
+          {
+            "id": 1,
+            "new": true,
+            "class": 1,
+            "confidence": 0.83367866,
+            "x": 540,
+            "y": 1629.8892,
+            "width": 1080,
+            "height": 580.2217
+          }
+        ]
+      },
+      {
+        "frame": 2,
+        "timeUs": 498000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 2,
+        "timingMs": {
+          "decode": 283.83625,
+          "tracking": 201.207031,
+          "inference": 1252.829947,
+          "counting": 0.674896,
+          "export": 10.319531
+        },
+        "motion": [
+          {
+            "id": 1,
+            "x": 1360.9243,
+            "y": 1640.8107,
+            "connected": true,
+            "steps": 5,
+            "uncertainty": 0.009814839
+          }
+        ],
+        "detections": [
+          {
+            "id": 2,
+            "new": true,
+            "class": 1,
+            "confidence": 0.7472985,
+            "x": 540,
+            "y": 1679.6709,
+            "width": 1080,
+            "height": 480.65808
+          }
+        ]
+      },
+      {
+        "frame": 3,
+        "timeUs": 996000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 3,
+        "timingMs": {
+          "decode": 166.302813,
+          "tracking": 181.901354,
+          "inference": 1255.044895,
+          "counting": 0.489167,
+          "export": 4.410625
+        },
+        "motion": [
+          {
+            "id": 2,
+            "x": 1329.9772,
+            "y": 1641.6725,
+            "connected": true,
+            "steps": 5,
+            "uncertainty": 0.010411923
+          }
+        ],
+        "detections": [
+          {
+            "id": 3,
+            "new": true,
+            "class": 1,
+            "confidence": 0.2674459,
+            "x": 698.5642,
+            "y": 154.75497,
+            "width": 510.37476,
+            "height": 307.4073
+          }
+        ]
+      },
+      {
+        "frame": 4,
+        "timeUs": 1494000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 3,
+        "timingMs": {
+          "decode": 340.195156,
+          "tracking": 189.914166,
+          "inference": 1256.745052,
+          "counting": 0.056354,
+          "export": 5.660104
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1296.2747,
+            "y": 177.08522,
+            "connected": false,
+            "steps": 4,
+            "uncertainty": 0.009784102
+          }
+        ],
+        "detections": []
+      },
+      {
+        "frame": 5,
+        "timeUs": 1993000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 4,
+        "timingMs": {
+          "decode": 188.371093,
+          "tracking": 180.840468,
+          "inference": 1256.439479,
+          "counting": 0.549271,
+          "export": 5.758385
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1296.2747,
+            "y": 177.08522,
+            "connected": false,
+            "steps": 4,
+            "uncertainty": 0.009784102
+          }
+        ],
+        "detections": [
+          {
+            "id": 4,
+            "new": true,
+            "class": 1,
+            "confidence": 0.8209114,
+            "x": 540,
+            "y": 1584.289,
+            "width": 1080,
+            "height": 659.9226
+          }
+        ]
+      },
+      {
+        "frame": 6,
+        "timeUs": 2491000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 5,
+        "timingMs": {
+          "decode": 316.445052,
+          "tracking": 164.353541,
+          "inference": 1259.695416,
+          "counting": 0.541302,
+          "export": 5.024583
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1296.2747,
+            "y": 177.08522,
+            "connected": false,
+            "steps": 4,
+            "uncertainty": 0.009784102
+          },
+          {
+            "id": 4,
+            "x": 1349.1055,
+            "y": 1583.672,
+            "connected": true,
+            "steps": 5,
+            "uncertainty": 0.0068711243
+          }
+        ],
+        "detections": [
+          {
+            "id": 5,
+            "new": true,
+            "class": 1,
+            "confidence": 0.8937065,
+            "x": 537.4603,
+            "y": 1585.0518,
+            "width": 1074.9207,
+            "height": 665.40967
+          }
+        ]
+      },
+      {
+        "frame": 7,
+        "timeUs": 2989000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 6,
+        "timingMs": {
+          "decode": 189.45974,
+          "tracking": 209.044115,
+          "inference": 1258.638906,
+          "counting": 0.567708,
+          "export": 5.517292
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1296.2747,
+            "y": 177.08522,
+            "connected": false,
+            "steps": 4,
+            "uncertainty": 0.009784102
+          },
+          {
+            "id": 5,
+            "x": 1383.6339,
+            "y": 1528.4001,
+            "connected": true,
+            "steps": 5,
+            "uncertainty": 0.009459218
+          }
+        ],
+        "detections": [
+          {
+            "id": 6,
+            "new": true,
+            "class": 1,
+            "confidence": 0.9062525,
+            "x": 547.8873,
+            "y": 1630.9707,
+            "width": 1064.2253,
+            "height": 574.2446
+          }
+        ]
+      },
+      {
+        "frame": 8,
+        "timeUs": 3487000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 7,
+        "timingMs": {
+          "decode": 368.298854,
+          "tracking": 188.003646,
+          "inference": 1254.073698,
+          "counting": 0.555677,
+          "export": 5.101094
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1296.2747,
+            "y": 177.08522,
+            "connected": false,
+            "steps": 4,
+            "uncertainty": 0.009784102
+          },
+          {
+            "id": 6,
+            "x": 1433.708,
+            "y": 1598.2457,
+            "connected": true,
+            "steps": 5,
+            "uncertainty": 0.013186812
+          }
+        ],
+        "detections": [
+          {
+            "id": 7,
+            "new": true,
+            "class": 1,
+            "confidence": 0.7679689,
+            "x": 540,
+            "y": 1665.9307,
+            "width": 1080,
+            "height": 508.13867
+          }
+        ]
+      },
+      {
+        "frame": 9,
+        "timeUs": 3985000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 9,
+        "timingMs": {
+          "decode": 210.819739,
+          "tracking": 184.204166,
+          "inference": 1254.582604,
+          "counting": 0.825937,
+          "export": 5.85599
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1296.2747,
+            "y": 177.08522,
+            "connected": false,
+            "steps": 4,
+            "uncertainty": 0.009784102
+          },
+          {
+            "id": 7,
+            "x": 1419.393,
+            "y": 1657.7666,
+            "connected": true,
+            "steps": 5,
+            "uncertainty": 0.012015548
+          }
+        ],
+        "detections": [
+          {
+            "id": 8,
+            "new": true,
+            "class": 1,
+            "confidence": 0.6730322,
+            "x": 555.2877,
+            "y": 1659.9464,
+            "width": 1049.4246,
+            "height": 520.1072
+          },
+          {
+            "id": 9,
+            "new": true,
+            "class": 0,
+            "confidence": 0.43187854,
+            "x": 412.77368,
+            "y": 168.60127,
+            "width": 300.7932,
+            "height": 195.05075
+          }
+        ]
+      }
+    ],
+    "stageMs": {
+      "decode": 2198.311353,
+      "tracking": 1582.920466,
+      "inference": 11319.906610999999,
+      "counting": 6.099425999999999,
+      "export": 55.11640599999999
+    }
+  },
+  {
+    "quality": "Fast",
+    "shared": true,
+    "elapsedMs": 15172.41989,
+    "frames": 9,
+    "weedCount": 9,
+    "monocotCount": 8,
+    "dicotCount": 1,
+    "records": [
+      {
+        "frame": 1,
+        "timeUs": 0,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 0,
+        "count": 1,
+        "timingMs": {
+          "decode": 273.700052,
+          "tracking": 0.117552,
+          "inference": 1332.377395,
+          "counting": 0.587135,
+          "export": 4.135938
+        },
+        "motion": [],
+        "detections": [
+          {
+            "id": 1,
+            "new": true,
+            "class": 1,
+            "confidence": 0.83367866,
+            "x": 540,
+            "y": 1629.8892,
+            "width": 1080,
+            "height": 580.2217
+          }
+        ]
+      },
+      {
+        "frame": 2,
+        "timeUs": 498000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 500200,
+        "count": 2,
+        "timingMs": {
+          "decode": 66.309427,
+          "tracking": 157.086353,
+          "inference": 1441.671822,
+          "counting": 0.521875,
+          "export": 13.176354
+        },
+        "motion": [
+          {
+            "id": 1,
+            "x": 1360.9243,
+            "y": 1640.8107,
+            "connected": true,
+            "steps": 5,
+            "uncertainty": 0.009814839
+          }
+        ],
+        "detections": [
+          {
+            "id": 2,
+            "new": true,
+            "class": 1,
+            "confidence": 0.7472985,
+            "x": 540,
+            "y": 1679.6709,
+            "width": 1080,
+            "height": 480.65808
+          }
+        ]
+      },
+      {
+        "frame": 3,
+        "timeUs": 996000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 1000400,
+        "count": 3,
+        "timingMs": {
+          "decode": 61.17375,
+          "tracking": 181.338177,
+          "inference": 1355.545208,
+          "counting": 0.516667,
+          "export": 6.696771
+        },
+        "motion": [
+          {
+            "id": 2,
+            "x": 1329.9772,
+            "y": 1641.6725,
+            "connected": true,
+            "steps": 5,
+            "uncertainty": 0.010411923
+          }
+        ],
+        "detections": [
+          {
+            "id": 3,
+            "new": true,
+            "class": 1,
+            "confidence": 0.2674459,
+            "x": 698.5642,
+            "y": 154.75497,
+            "width": 510.37476,
+            "height": 307.4073
+          }
+        ]
+      },
+      {
+        "frame": 4,
+        "timeUs": 1494000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 1500600,
+        "count": 3,
+        "timingMs": {
+          "decode": 69.409011,
+          "tracking": 192.769479,
+          "inference": 1352.802292,
+          "counting": 0.056198,
+          "export": 4.797656
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1296.2747,
+            "y": 177.08522,
+            "connected": false,
+            "steps": 4,
+            "uncertainty": 0.009784102
+          }
+        ],
+        "detections": []
+      },
+      {
+        "frame": 5,
+        "timeUs": 1993000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 2000800,
+        "count": 4,
+        "timingMs": {
+          "decode": 62.705833,
+          "tracking": 178.252135,
+          "inference": 1361.016198,
+          "counting": 0.552604,
+          "export": 5.900469
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1296.2747,
+            "y": 177.08522,
+            "connected": false,
+            "steps": 4,
+            "uncertainty": 0.009784102
+          }
+        ],
+        "detections": [
+          {
+            "id": 4,
+            "new": true,
+            "class": 1,
+            "confidence": 0.8209114,
+            "x": 540,
+            "y": 1584.289,
+            "width": 1080,
+            "height": 659.9226
+          }
+        ]
+      },
+      {
+        "frame": 6,
+        "timeUs": 2491000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 2484266,
+        "count": 5,
+        "timingMs": {
+          "decode": 55.42849,
+          "tracking": 157.94026,
+          "inference": 1351.509531,
+          "counting": 0.609688,
+          "export": 5.83677
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1296.2747,
+            "y": 177.08522,
+            "connected": false,
+            "steps": 4,
+            "uncertainty": 0.009784102
+          },
+          {
+            "id": 4,
+            "x": 1349.1055,
+            "y": 1583.672,
+            "connected": true,
+            "steps": 5,
+            "uncertainty": 0.0068711243
+          }
+        ],
+        "detections": [
+          {
+            "id": 5,
+            "new": true,
+            "class": 1,
+            "confidence": 0.8937065,
+            "x": 537.4603,
+            "y": 1585.0518,
+            "width": 1074.9207,
+            "height": 665.40967
+          }
+        ]
+      },
+      {
+        "frame": 7,
+        "timeUs": 2989000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 2984400,
+        "count": 6,
+        "timingMs": {
+          "decode": 58.37448,
+          "tracking": 165.18927,
+          "inference": 1380.847395,
+          "counting": 0.631042,
+          "export": 6.335052
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1296.2747,
+            "y": 177.08522,
+            "connected": false,
+            "steps": 4,
+            "uncertainty": 0.009784102
+          },
+          {
+            "id": 5,
+            "x": 1383.6339,
+            "y": 1528.4001,
+            "connected": true,
+            "steps": 5,
+            "uncertainty": 0.009459218
+          }
+        ],
+        "detections": [
+          {
+            "id": 6,
+            "new": true,
+            "class": 1,
+            "confidence": 0.9062525,
+            "x": 547.8873,
+            "y": 1630.9707,
+            "width": 1064.2253,
+            "height": 574.2446
+          }
+        ]
+      },
+      {
+        "frame": 8,
+        "timeUs": 3487000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 3484722,
+        "count": 7,
+        "timingMs": {
+          "decode": 64.971094,
+          "tracking": 167.230156,
+          "inference": 1448.26078,
+          "counting": 0.631615,
+          "export": 5.141042
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1296.2747,
+            "y": 177.08522,
+            "connected": false,
+            "steps": 4,
+            "uncertainty": 0.009784102
+          },
+          {
+            "id": 6,
+            "x": 1433.708,
+            "y": 1598.2457,
+            "connected": true,
+            "steps": 5,
+            "uncertainty": 0.013186812
+          }
+        ],
+        "detections": [
+          {
+            "id": 7,
+            "new": true,
+            "class": 1,
+            "confidence": 0.7679689,
+            "x": 540,
+            "y": 1665.9307,
+            "width": 1080,
+            "height": 508.13867
+          }
+        ]
+      },
+      {
+        "frame": 9,
+        "timeUs": 3985000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 3984922,
+        "count": 9,
+        "timingMs": {
+          "decode": 63.674635,
+          "tracking": 187.667396,
+          "inference": 1454.664218,
+          "counting": 1.068438,
+          "export": 6.684635
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1296.2747,
+            "y": 177.08522,
+            "connected": false,
+            "steps": 4,
+            "uncertainty": 0.009784102
+          },
+          {
+            "id": 7,
+            "x": 1419.393,
+            "y": 1657.7666,
+            "connected": true,
+            "steps": 5,
+            "uncertainty": 0.012015548
+          }
+        ],
+        "detections": [
+          {
+            "id": 8,
+            "new": true,
+            "class": 1,
+            "confidence": 0.6730322,
+            "x": 555.2877,
+            "y": 1659.9464,
+            "width": 1049.4246,
+            "height": 520.1072
+          },
+          {
+            "id": 9,
+            "new": true,
+            "class": 0,
+            "confidence": 0.43187854,
+            "x": 412.77368,
+            "y": 168.60127,
+            "width": 300.7932,
+            "height": 195.05075
+          }
+        ]
+      }
+    ],
+    "stageMs": {
+      "decode": 775.746772,
+      "tracking": 1387.590778,
+      "inference": 12478.694839000002,
+      "counting": 5.175262,
+      "export": 58.70468699999999
+    }
+  },
+  {
+    "quality": "Standard",
+    "shared": false,
+    "elapsedMs": 28260.311239,
+    "frames": 13,
+    "weedCount": 16,
+    "monocotCount": 12,
+    "dicotCount": 4,
+    "records": [
+      {
+        "frame": 1,
+        "timeUs": 0,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 1,
+        "timingMs": {
+          "decode": 155.175417,
+          "tracking": 71.928802,
+          "inference": 1468.138802,
+          "counting": 0.645833,
+          "export": 4.760365
+        },
+        "motion": [],
+        "detections": [
+          {
+            "id": 1,
+            "new": true,
+            "class": 1,
+            "confidence": 0.83367866,
+            "x": 540,
+            "y": 1629.8892,
+            "width": 1080,
+            "height": 580.2217
+          }
+        ]
+      },
+      {
+        "frame": 2,
+        "timeUs": 332000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 2,
+        "timingMs": {
+          "decode": 270.529479,
+          "tracking": 183.950625,
+          "inference": 1455.114739,
+          "counting": 0.560156,
+          "export": 10.21349
+        },
+        "motion": [
+          {
+            "id": 1,
+            "x": 1094.8236,
+            "y": 1643.0083,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.0062956577
+          }
+        ],
+        "detections": [
+          {
+            "id": 2,
+            "new": true,
+            "class": 1,
+            "confidence": 0.4787983,
+            "x": 453.26556,
+            "y": 1689.8899,
+            "width": 906.5311,
+            "height": 460.2201
+          }
+        ]
+      },
+      {
+        "frame": 3,
+        "timeUs": 664000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 3,
+        "timingMs": {
+          "decode": 415.537812,
+          "tracking": 168.29073,
+          "inference": 1468.518593,
+          "counting": 0.689688,
+          "export": 5.826094
+        },
+        "motion": [
+          {
+            "id": 2,
+            "x": 1003.29236,
+            "y": 1695.5894,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.0134164775
+          }
+        ],
+        "detections": [
+          {
+            "id": 3,
+            "new": true,
+            "class": 0,
+            "confidence": 0.101950705,
+            "x": 168.25342,
+            "y": 7.8581743,
+            "width": 57.48706,
+            "height": 15.716349
+          }
+        ]
+      },
+      {
+        "frame": 4,
+        "timeUs": 996000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 4,
+        "timingMs": {
+          "decode": 195.601615,
+          "tracking": 153.314115,
+          "inference": 1610.396354,
+          "counting": 0.627864,
+          "export": 6.120365
+        },
+        "motion": [
+          {
+            "id": 2,
+            "x": 1507.3926,
+            "y": 1656.433,
+            "connected": true,
+            "steps": 8,
+            "uncertainty": 0.023212472
+          },
+          {
+            "id": 3,
+            "x": 641.57275,
+            "y": 68.83888,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.009795995
+          }
+        ],
+        "detections": [
+          {
+            "id": 4,
+            "new": true,
+            "class": 1,
+            "confidence": 0.2674459,
+            "x": 698.5642,
+            "y": 154.75497,
+            "width": 510.37476,
+            "height": 307.4073
+          }
+        ]
+      },
+      {
+        "frame": 5,
+        "timeUs": 1328000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 5,
+        "timingMs": {
+          "decode": 362.243854,
+          "tracking": 163.863022,
+          "inference": 1609.05375,
+          "counting": 0.618437,
+          "export": 7.986042
+        },
+        "motion": [
+          {
+            "id": 4,
+            "x": 1136.4175,
+            "y": 170.7017,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.0076363664
+          }
+        ],
+        "detections": [
+          {
+            "id": 5,
+            "new": true,
+            "class": 1,
+            "confidence": 0.41998354,
+            "x": 540,
+            "y": 1619.5896,
+            "width": 1080,
+            "height": 600.2534
+          }
+        ]
+      },
+      {
+        "frame": 6,
+        "timeUs": 1660000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 6,
+        "timingMs": {
+          "decode": 509.778594,
+          "tracking": 172.694999,
+          "inference": 1650.019427,
+          "counting": 0.647343,
+          "export": 5.5075
+        },
+        "motion": [
+          {
+            "id": 5,
+            "x": 1119.8773,
+            "y": 1630.8014,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.0074882237
+          }
+        ],
+        "detections": [
+          {
+            "id": 6,
+            "new": true,
+            "class": 1,
+            "confidence": 0.21518025,
+            "x": 459.5915,
+            "y": 1570.3286,
+            "width": 904.1044,
+            "height": 690.12256
+          }
+        ]
+      },
+      {
+        "frame": 7,
+        "timeUs": 1993000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 7,
+        "timingMs": {
+          "decode": 180.231302,
+          "tracking": 150.615468,
+          "inference": 1604.524947,
+          "counting": 0.644688,
+          "export": 7.094583
+        },
+        "motion": [
+          {
+            "id": 6,
+            "x": 1045.8971,
+            "y": 1581.9033,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.0055729426
+          }
+        ],
+        "detections": [
+          {
+            "id": 7,
+            "new": true,
+            "class": 1,
+            "confidence": 0.8209114,
+            "x": 540,
+            "y": 1584.289,
+            "width": 1080,
+            "height": 659.9226
+          }
+        ]
+      },
+      {
+        "frame": 8,
+        "timeUs": 2325000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 8,
+        "timingMs": {
+          "decode": 319.057031,
+          "tracking": 165.843021,
+          "inference": 1663.537239,
+          "counting": 0.771354,
+          "export": 8.846771
+        },
+        "motion": [
+          {
+            "id": 7,
+            "x": 1075.5853,
+            "y": 1582.6893,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.0067587527
+          }
+        ],
+        "detections": [
+          {
+            "id": 8,
+            "new": true,
+            "class": 1,
+            "confidence": 0.5424738,
+            "x": 540,
+            "y": 1598.3872,
+            "width": 1080,
+            "height": 640.42676
+          }
+        ]
+      },
+      {
+        "frame": 9,
+        "timeUs": 2657000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 9,
+        "timingMs": {
+          "decode": 472.585365,
+          "tracking": 186.489322,
+          "inference": 1739.785312,
+          "counting": 0.6975,
+          "export": 7.169011
+        },
+        "motion": [
+          {
+            "id": 7,
+            "x": 1610.2156,
+            "y": 1576.1421,
+            "connected": true,
+            "steps": 8,
+            "uncertainty": 0.011986323
+          },
+          {
+            "id": 8,
+            "x": 1098.0398,
+            "y": 1600.2692,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.009794298
+          }
+        ],
+        "detections": [
+          {
+            "id": 9,
+            "new": true,
+            "class": 1,
+            "confidence": 0.91614497,
+            "x": 540,
+            "y": 1608.3674,
+            "width": 1080,
+            "height": 618.0415
+          }
+        ]
+      },
+      {
+        "frame": 10,
+        "timeUs": 2989000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 10,
+        "timingMs": {
+          "decode": 224.656562,
+          "tracking": 182.544114,
+          "inference": 1740.362239,
+          "counting": 0.68427,
+          "export": 7.191719
+        },
+        "motion": [
+          {
+            "id": 9,
+            "x": 1129.1675,
+            "y": 1610.5924,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.016309183
+          }
+        ],
+        "detections": [
+          {
+            "id": 10,
+            "new": true,
+            "class": 1,
+            "confidence": 0.9062525,
+            "x": 547.8873,
+            "y": 1630.9707,
+            "width": 1064.2253,
+            "height": 574.2446
+          }
+        ]
+      },
+      {
+        "frame": 11,
+        "timeUs": 3321000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 12,
+        "timingMs": {
+          "decode": 361.793021,
+          "tracking": 161.23474,
+          "inference": 1738.979323,
+          "counting": 1.193645,
+          "export": 10.301198
+        },
+        "motion": [
+          {
+            "id": 10,
+            "x": 1152.4337,
+            "y": 1625.8928,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.011205552
+          }
+        ],
+        "detections": [
+          {
+            "id": 11,
+            "new": true,
+            "class": 1,
+            "confidence": 0.6081884,
+            "x": 536.15283,
+            "y": 1669.1882,
+            "width": 1072.3057,
+            "height": 501.6234
+          },
+          {
+            "id": 12,
+            "new": true,
+            "class": 0,
+            "confidence": 0.10029728,
+            "x": 118.7735,
+            "y": 130.29279,
+            "width": 237.547,
+            "height": 195.8877
+          }
+        ]
+      },
+      {
+        "frame": 12,
+        "timeUs": 3653000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 14,
+        "timingMs": {
+          "decode": 527.390365,
+          "tracking": 193.788958,
+          "inference": 1741.648488,
+          "counting": 1.270782,
+          "export": 6.578958
+        },
+        "motion": [
+          {
+            "id": 11,
+            "x": 1163.7277,
+            "y": 1683.9712,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.018130228
+          },
+          {
+            "id": 12,
+            "x": 640.2684,
+            "y": 169.6277,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.011703672
+          }
+        ],
+        "detections": [
+          {
+            "id": 13,
+            "new": true,
+            "class": 1,
+            "confidence": 0.84598935,
+            "x": 589.3099,
+            "y": 1668.681,
+            "width": 981.38025,
+            "height": 502.63794
+          },
+          {
+            "id": 14,
+            "new": true,
+            "class": 0,
+            "confidence": 0.43912894,
+            "x": 499.72815,
+            "y": 171.35326,
+            "width": 250.83813,
+            "height": 168.42032
+          }
+        ]
+      },
+      {
+        "frame": 13,
+        "timeUs": 3985000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 16,
+        "timingMs": {
+          "decode": 247.939375,
+          "tracking": 153.296718,
+          "inference": 1828.938177,
+          "counting": 1.297396,
+          "export": 7.966927
+        },
+        "motion": [
+          {
+            "id": 12,
+            "x": 1080.0845,
+            "y": 191.4682,
+            "connected": true,
+            "steps": 8,
+            "uncertainty": 0.019050403
+          },
+          {
+            "id": 13,
+            "x": 1170.8302,
+            "y": 1674.7715,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.009804438
+          },
+          {
+            "id": 14,
+            "x": 996.75433,
+            "y": 197.37708,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.010873511
+          }
+        ],
+        "detections": [
+          {
+            "id": 15,
+            "new": true,
+            "class": 1,
+            "confidence": 0.6730322,
+            "x": 555.2877,
+            "y": 1659.9464,
+            "width": 1049.4246,
+            "height": 520.1072
+          },
+          {
+            "id": 16,
+            "new": true,
+            "class": 0,
+            "confidence": 0.43187854,
+            "x": 412.77368,
+            "y": 168.60127,
+            "width": 300.7932,
+            "height": 195.05075
+          }
+        ]
+      }
+    ],
+    "stageMs": {
+      "decode": 4242.519792,
+      "tracking": 2107.854634,
+      "inference": 21319.017389999997,
+      "counting": 10.348956000000001,
+      "export": 95.563023
+    }
+  },
+  {
+    "quality": "Standard",
+    "shared": true,
+    "elapsedMs": 28297.448843,
+    "frames": 13,
+    "weedCount": 16,
+    "monocotCount": 12,
+    "dicotCount": 4,
+    "records": [
+      {
+        "frame": 1,
+        "timeUs": 0,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 0,
+        "count": 1,
+        "timingMs": {
+          "decode": 331.410833,
+          "tracking": 0.098229,
+          "inference": 1860.660677,
+          "counting": 0.736406,
+          "export": 6.43526
+        },
+        "motion": [],
+        "detections": [
+          {
+            "id": 1,
+            "new": true,
+            "class": 1,
+            "confidence": 0.83367866,
+            "x": 540,
+            "y": 1629.8892,
+            "width": 1080,
+            "height": 580.2217
+          }
+        ]
+      },
+      {
+        "frame": 2,
+        "timeUs": 332000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 333466,
+        "count": 2,
+        "timingMs": {
+          "decode": 74.506667,
+          "tracking": 160.197864,
+          "inference": 1827.243488,
+          "counting": 0.763594,
+          "export": 13.163386
+        },
+        "motion": [
+          {
+            "id": 1,
+            "x": 1094.8236,
+            "y": 1643.0083,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.0062956577
+          }
+        ],
+        "detections": [
+          {
+            "id": 2,
+            "new": true,
+            "class": 1,
+            "confidence": 0.4787983,
+            "x": 453.26556,
+            "y": 1689.8899,
+            "width": 906.5311,
+            "height": 460.2201
+          }
+        ]
+      },
+      {
+        "frame": 3,
+        "timeUs": 664000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 666933,
+        "count": 3,
+        "timingMs": {
+          "decode": 75.06802,
+          "tracking": 155.385885,
+          "inference": 1832.598281,
+          "counting": 0.83401,
+          "export": 6.773854
+        },
+        "motion": [
+          {
+            "id": 2,
+            "x": 1003.29236,
+            "y": 1695.5894,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.0134164775
+          }
+        ],
+        "detections": [
+          {
+            "id": 3,
+            "new": true,
+            "class": 0,
+            "confidence": 0.101950705,
+            "x": 168.25342,
+            "y": 7.8581743,
+            "width": 57.48706,
+            "height": 15.716349
+          }
+        ]
+      },
+      {
+        "frame": 4,
+        "timeUs": 996000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 1000400,
+        "count": 4,
+        "timingMs": {
+          "decode": 72.352499,
+          "tracking": 158.42823,
+          "inference": 1898.533333,
+          "counting": 0.762447,
+          "export": 7.788594
+        },
+        "motion": [
+          {
+            "id": 2,
+            "x": 1507.3926,
+            "y": 1656.433,
+            "connected": true,
+            "steps": 8,
+            "uncertainty": 0.023212472
+          },
+          {
+            "id": 3,
+            "x": 641.57275,
+            "y": 68.83888,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.009795995
+          }
+        ],
+        "detections": [
+          {
+            "id": 4,
+            "new": true,
+            "class": 1,
+            "confidence": 0.2674459,
+            "x": 698.5642,
+            "y": 154.75497,
+            "width": 510.37476,
+            "height": 307.4073
+          }
+        ]
+      },
+      {
+        "frame": 5,
+        "timeUs": 1328000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 1333866,
+        "count": 5,
+        "timingMs": {
+          "decode": 70.04453,
+          "tracking": 151.083283,
+          "inference": 1913.289947,
+          "counting": 0.72,
+          "export": 8.258282
+        },
+        "motion": [
+          {
+            "id": 4,
+            "x": 1136.4175,
+            "y": 170.7017,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.0076363664
+          }
+        ],
+        "detections": [
+          {
+            "id": 5,
+            "new": true,
+            "class": 1,
+            "confidence": 0.41998354,
+            "x": 540,
+            "y": 1619.5896,
+            "width": 1080,
+            "height": 600.2534
+          }
+        ]
+      },
+      {
+        "frame": 6,
+        "timeUs": 1660000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 1667333,
+        "count": 6,
+        "timingMs": {
+          "decode": 73.085572,
+          "tracking": 154.22125,
+          "inference": 1915.771457,
+          "counting": 0.816302,
+          "export": 8.107396
+        },
+        "motion": [
+          {
+            "id": 5,
+            "x": 1119.8773,
+            "y": 1630.8014,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.0074882237
+          }
+        ],
+        "detections": [
+          {
+            "id": 6,
+            "new": true,
+            "class": 1,
+            "confidence": 0.21518025,
+            "x": 459.5915,
+            "y": 1570.3286,
+            "width": 904.1044,
+            "height": 690.12256
+          }
+        ]
+      },
+      {
+        "frame": 7,
+        "timeUs": 1993000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 2000800,
+        "count": 7,
+        "timingMs": {
+          "decode": 74.813801,
+          "tracking": 134.784741,
+          "inference": 1914.474009,
+          "counting": 0.73099,
+          "export": 6.097292
+        },
+        "motion": [
+          {
+            "id": 6,
+            "x": 1045.8971,
+            "y": 1581.9033,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.0055729426
+          }
+        ],
+        "detections": [
+          {
+            "id": 7,
+            "new": true,
+            "class": 1,
+            "confidence": 0.8209114,
+            "x": 540,
+            "y": 1584.289,
+            "width": 1080,
+            "height": 659.9226
+          }
+        ]
+      },
+      {
+        "frame": 8,
+        "timeUs": 2325000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 2317588,
+        "count": 8,
+        "timingMs": {
+          "decode": 69.821667,
+          "tracking": 141.881405,
+          "inference": 1913.002186,
+          "counting": 0.746823,
+          "export": 7.577552
+        },
+        "motion": [
+          {
+            "id": 7,
+            "x": 1075.5853,
+            "y": 1582.6893,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.0067587527
+          }
+        ],
+        "detections": [
+          {
+            "id": 8,
+            "new": true,
+            "class": 1,
+            "confidence": 0.5424738,
+            "x": 540,
+            "y": 1598.3872,
+            "width": 1080,
+            "height": 640.42676
+          }
+        ]
+      },
+      {
+        "frame": 9,
+        "timeUs": 2657000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 2650933,
+        "count": 9,
+        "timingMs": {
+          "decode": 76.988958,
+          "tracking": 134.890053,
+          "inference": 1913.957551,
+          "counting": 0.876354,
+          "export": 7.557605
+        },
+        "motion": [
+          {
+            "id": 7,
+            "x": 1610.2156,
+            "y": 1576.1421,
+            "connected": true,
+            "steps": 8,
+            "uncertainty": 0.011986323
+          },
+          {
+            "id": 8,
+            "x": 1098.0398,
+            "y": 1600.2692,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.009794298
+          }
+        ],
+        "detections": [
+          {
+            "id": 9,
+            "new": true,
+            "class": 1,
+            "confidence": 0.91614497,
+            "x": 540,
+            "y": 1608.3674,
+            "width": 1080,
+            "height": 618.0415
+          }
+        ]
+      },
+      {
+        "frame": 10,
+        "timeUs": 2989000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 2984400,
+        "count": 10,
+        "timingMs": {
+          "decode": 71.52224,
+          "tracking": 128.103593,
+          "inference": 1911.317968,
+          "counting": 0.731979,
+          "export": 7.141406
+        },
+        "motion": [
+          {
+            "id": 9,
+            "x": 1129.1675,
+            "y": 1610.5924,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.016309183
+          }
+        ],
+        "detections": [
+          {
+            "id": 10,
+            "new": true,
+            "class": 1,
+            "confidence": 0.9062525,
+            "x": 547.8873,
+            "y": 1630.9707,
+            "width": 1064.2253,
+            "height": 574.2446
+          }
+        ]
+      },
+      {
+        "frame": 11,
+        "timeUs": 3321000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 3317966,
+        "count": 12,
+        "timingMs": {
+          "decode": 73.244219,
+          "tracking": 136.643854,
+          "inference": 1910.854218,
+          "counting": 1.412604,
+          "export": 8.675677
+        },
+        "motion": [
+          {
+            "id": 10,
+            "x": 1152.4337,
+            "y": 1625.8928,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.011205552
+          }
+        ],
+        "detections": [
+          {
+            "id": 11,
+            "new": true,
+            "class": 1,
+            "confidence": 0.6081884,
+            "x": 536.15283,
+            "y": 1669.1882,
+            "width": 1072.3057,
+            "height": 501.6234
+          },
+          {
+            "id": 12,
+            "new": true,
+            "class": 0,
+            "confidence": 0.10029728,
+            "x": 118.7735,
+            "y": 130.29279,
+            "width": 237.547,
+            "height": 195.8877
+          }
+        ]
+      },
+      {
+        "frame": 12,
+        "timeUs": 3653000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 3651455,
+        "count": 14,
+        "timingMs": {
+          "decode": 71.514426,
+          "tracking": 149.60021,
+          "inference": 1914.59526,
+          "counting": 1.305937,
+          "export": 10.692084
+        },
+        "motion": [
+          {
+            "id": 11,
+            "x": 1163.7277,
+            "y": 1683.9712,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.018130228
+          },
+          {
+            "id": 12,
+            "x": 640.2684,
+            "y": 169.6277,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.011703672
+          }
+        ],
+        "detections": [
+          {
+            "id": 13,
+            "new": true,
+            "class": 1,
+            "confidence": 0.84598935,
+            "x": 589.3099,
+            "y": 1668.681,
+            "width": 981.38025,
+            "height": 502.63794
+          },
+          {
+            "id": 14,
+            "new": true,
+            "class": 0,
+            "confidence": 0.43912894,
+            "x": 499.72815,
+            "y": 171.35326,
+            "width": 250.83813,
+            "height": 168.42032
+          }
+        ]
+      },
+      {
+        "frame": 13,
+        "timeUs": 3985000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 3984922,
+        "count": 16,
+        "timingMs": {
+          "decode": 72.522083,
+          "tracking": 149.936199,
+          "inference": 1913.954583,
+          "counting": 1.441614,
+          "export": 8.501302
+        },
+        "motion": [
+          {
+            "id": 12,
+            "x": 1080.0845,
+            "y": 191.4682,
+            "connected": true,
+            "steps": 8,
+            "uncertainty": 0.019050403
+          },
+          {
+            "id": 13,
+            "x": 1170.8302,
+            "y": 1674.7715,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.009804438
+          },
+          {
+            "id": 14,
+            "x": 996.75433,
+            "y": 197.37708,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.010873511
+          }
+        ],
+        "detections": [
+          {
+            "id": 15,
+            "new": true,
+            "class": 1,
+            "confidence": 0.6730322,
+            "x": 555.2877,
+            "y": 1659.9464,
+            "width": 1049.4246,
+            "height": 520.1072
+          },
+          {
+            "id": 16,
+            "new": true,
+            "class": 0,
+            "confidence": 0.43187854,
+            "x": 412.77368,
+            "y": 168.60127,
+            "width": 300.7932,
+            "height": 195.05075
+          }
+        ]
+      }
+    ],
+    "stageMs": {
+      "decode": 1206.8955150000002,
+      "tracking": 1755.2547960000002,
+      "inference": 24640.252957999997,
+      "counting": 11.87906,
+      "export": 106.76968999999998
+    }
+  },
+  {
+    "quality": "High",
+    "shared": false,
+    "elapsedMs": 52616.574199,
+    "frames": 22,
+    "weedCount": 10,
+    "monocotCount": 5,
+    "dicotCount": 5,
+    "records": [
+      {
+        "frame": 1,
+        "timeUs": 0,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 1,
+        "timingMs": {
+          "decode": 185.368646,
+          "tracking": 91.045468,
+          "inference": 1934.264374,
+          "counting": 0.734479,
+          "export": 5.935417
+        },
+        "motion": [],
+        "detections": [
+          {
+            "id": 1,
+            "new": true,
+            "class": 1,
+            "confidence": 0.83367866,
+            "x": 540,
+            "y": 1629.8892,
+            "width": 1080,
+            "height": 580.2217
+          }
+        ]
+      },
+      {
+        "frame": 2,
+        "timeUs": 190000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 1,
+        "timingMs": {
+          "decode": 248.387135,
+          "tracking": 73.474948,
+          "inference": 1914.171926,
+          "counting": 1.009636,
+          "export": 12.133385
+        },
+        "motion": [
+          {
+            "id": 1,
+            "x": 844.71875,
+            "y": 1634.4833,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.0021294272
+          }
+        ],
+        "detections": [
+          {
+            "id": 1,
+            "new": false,
+            "class": 1,
+            "confidence": 0.10820995,
+            "x": 557.1793,
+            "y": 1616.3857,
+            "width": 1045.6414,
+            "height": 607.2285
+          }
+        ]
+      },
+      {
+        "frame": 3,
+        "timeUs": 380000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 2,
+        "timingMs": {
+          "decode": 356.308593,
+          "tracking": 84.096511,
+          "inference": 1911.992083,
+          "counting": 1.445104,
+          "export": 8.432344
+        },
+        "motion": [
+          {
+            "id": 1,
+            "x": 885.477,
+            "y": 1627.3654,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.0026518467
+          }
+        ],
+        "detections": [
+          {
+            "id": 1,
+            "new": false,
+            "class": 1,
+            "confidence": 0.28350103,
+            "x": 588.3988,
+            "y": 1676.847,
+            "width": 983.2024,
+            "height": 486.3059
+          },
+          {
+            "id": 2,
+            "new": true,
+            "class": 0,
+            "confidence": 0.10762437,
+            "x": 505.52533,
+            "y": 8.560812,
+            "width": 70.707275,
+            "height": 17.121624
+          }
+        ]
+      },
+      {
+        "frame": 4,
+        "timeUs": 569000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 3,
+        "timingMs": {
+          "decode": 475.408594,
+          "tracking": 77.467708,
+          "inference": 1913.266301,
+          "counting": 1.29849,
+          "export": 9.743646
+        },
+        "motion": [
+          {
+            "id": 1,
+            "x": 887.45917,
+            "y": 1682.4968,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.005834201
+          },
+          {
+            "id": 2,
+            "x": 756.7538,
+            "y": 25.857977,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.007678194
+          }
+        ],
+        "detections": [
+          {
+            "id": 1,
+            "new": false,
+            "class": 1,
+            "confidence": 0.49313045,
+            "x": 604.55145,
+            "y": 1723.092,
+            "width": 950.8971,
+            "height": 393.81592
+          },
+          {
+            "id": 3,
+            "new": true,
+            "class": 0,
+            "confidence": 0.10689445,
+            "x": 205.49306,
+            "y": 171.43848,
+            "width": 404.88156,
+            "height": 189.75287
+          }
+        ]
+      },
+      {
+        "frame": 5,
+        "timeUs": 759000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 4,
+        "timingMs": {
+          "decode": 522.540573,
+          "tracking": 81.417396,
+          "inference": 1912.041354,
+          "counting": 0.782916,
+          "export": 7.48375
+        },
+        "motion": [
+          {
+            "id": 1,
+            "x": 908.6358,
+            "y": 1703.6758,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.00540186
+          },
+          {
+            "id": 2,
+            "x": 1011.5138,
+            "y": 50.8223,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.013080054
+          },
+          {
+            "id": 3,
+            "x": 437.44684,
+            "y": 192.2161,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.007985274
+          }
+        ],
+        "detections": [
+          {
+            "id": 4,
+            "new": true,
+            "class": 0,
+            "confidence": 0.57637835,
+            "x": 842.272,
+            "y": 1339.1282,
+            "width": 161.51514,
+            "height": 144.61328
+          }
+        ]
+      },
+      {
+        "frame": 6,
+        "timeUs": 949000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 6,
+        "timingMs": {
+          "decode": 193.790833,
+          "tracking": 77.14724,
+          "inference": 1910.234895,
+          "counting": 1.969375,
+          "export": 9.447969
+        },
+        "motion": [
+          {
+            "id": 1,
+            "x": 1194.0287,
+            "y": 1683.1924,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.01056106
+          },
+          {
+            "id": 3,
+            "x": 678.433,
+            "y": 213.55614,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.01299783
+          },
+          {
+            "id": 4,
+            "x": 1120.4891,
+            "y": 1329.0752,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.0051592
+          }
+        ],
+        "detections": [
+          {
+            "id": 3,
+            "new": false,
+            "class": 1,
+            "confidence": 0.39036435,
+            "x": 638.3446,
+            "y": 153.8305,
+            "width": 518.99536,
+            "height": 305.21692
+          },
+          {
+            "id": 5,
+            "new": true,
+            "class": 1,
+            "confidence": 0.19464354,
+            "x": 166.96729,
+            "y": 1504.5994,
+            "width": 310.94604,
+            "height": 419.45557
+          },
+          {
+            "id": 6,
+            "new": true,
+            "class": 1,
+            "confidence": 0.19318388,
+            "x": 530.60925,
+            "y": 1758.0199,
+            "width": 1061.2185,
+            "height": 323.9602
+          }
+        ]
+      },
+      {
+        "frame": 7,
+        "timeUs": 1139000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 6,
+        "timingMs": {
+          "decode": 275.857864,
+          "tracking": 87.470521,
+          "inference": 1915.082135,
+          "counting": 0.787448,
+          "export": 7.975937
+        },
+        "motion": [
+          {
+            "id": 1,
+            "x": 1473.9635,
+            "y": 1665.0627,
+            "connected": true,
+            "steps": 6,
+            "uncertainty": 0.014483879
+          },
+          {
+            "id": 3,
+            "x": 852.43665,
+            "y": 163.79134,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.012945619
+          },
+          {
+            "id": 5,
+            "x": 469.5095,
+            "y": 1501.0419,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.003922819
+          },
+          {
+            "id": 6,
+            "x": 827.05963,
+            "y": 1744.784,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.003922819
+          }
+        ],
+        "detections": [
+          {
+            "id": 5,
+            "new": false,
+            "class": 1,
+            "confidence": 0.6114918,
+            "x": 405.5808,
+            "y": 1619.5696,
+            "width": 811.1616,
+            "height": 592.47705
+          }
+        ]
+      },
+      {
+        "frame": 8,
+        "timeUs": 1328000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 6,
+        "timingMs": {
+          "decode": 370.412187,
+          "tracking": 77.59401,
+          "inference": 1914.657552,
+          "counting": 0.844687,
+          "export": 8.230573
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1175.7783,
+            "y": 177.98415,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.01610972
+          },
+          {
+            "id": 5,
+            "x": 740.1947,
+            "y": 1616.5603,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.003164101
+          },
+          {
+            "id": 6,
+            "x": 1156.6775,
+            "y": 1738.565,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.00708692
+          }
+        ],
+        "detections": [
+          {
+            "id": 5,
+            "new": false,
+            "class": 1,
+            "confidence": 0.41998354,
+            "x": 540,
+            "y": 1619.5896,
+            "width": 1080,
+            "height": 600.2534
+          }
+        ]
+      },
+      {
+        "frame": 9,
+        "timeUs": 1518000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 6,
+        "timingMs": {
+          "decode": 515.173906,
+          "tracking": 97.33224,
+          "inference": 1911.791249,
+          "counting": 0.101615,
+          "export": 7.316667
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1314.9929,
+            "y": 178.9548,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.017324531
+          },
+          {
+            "id": 5,
+            "x": 682.89374,
+            "y": 1624.8699,
+            "connected": false,
+            "steps": 1,
+            "uncertainty": 0.0012148113
+          },
+          {
+            "id": 6,
+            "x": 1300.9191,
+            "y": 1742.0327,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.008301731
+          }
+        ],
+        "detections": []
+      },
+      {
+        "frame": 10,
+        "timeUs": 1708000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 6,
+        "timingMs": {
+          "decode": 582.73,
+          "tracking": 82.920364,
+          "inference": 1913.023228,
+          "counting": 0.955157,
+          "export": 6.592604
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1314.9929,
+            "y": 178.9548,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.017324531
+          },
+          {
+            "id": 5,
+            "x": 682.89374,
+            "y": 1624.8699,
+            "connected": false,
+            "steps": 1,
+            "uncertainty": 0.0012148113
+          },
+          {
+            "id": 6,
+            "x": 1300.9191,
+            "y": 1742.0327,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.008301731
+          }
+        ],
+        "detections": [
+          {
+            "id": 5,
+            "new": false,
+            "class": 1,
+            "confidence": 0.6751761,
+            "x": 494.87347,
+            "y": 1578.9795,
+            "width": 987.53235,
+            "height": 673.3638
+          }
+        ]
+      },
+      {
+        "frame": 11,
+        "timeUs": 1898000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 7,
+        "timingMs": {
+          "decode": 177.773541,
+          "tracking": 104.528853,
+          "inference": 1913.72927,
+          "counting": 1.795104,
+          "export": 8.110677
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1314.9929,
+            "y": 178.9548,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.017324531
+          },
+          {
+            "id": 5,
+            "x": 494.87347,
+            "y": 1578.9795,
+            "connected": false,
+            "steps": 0,
+            "uncertainty": 0
+          },
+          {
+            "id": 6,
+            "x": 1300.9191,
+            "y": 1742.0327,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.008301731
+          }
+        ],
+        "detections": [
+          {
+            "id": 5,
+            "new": false,
+            "class": 1,
+            "confidence": 0.3903835,
+            "x": 586.2504,
+            "y": 1552.5419,
+            "width": 987.49915,
+            "height": 732.2583
+          },
+          {
+            "id": 7,
+            "new": true,
+            "class": 0,
+            "confidence": 0.10248309,
+            "x": 913.74646,
+            "y": 43.73504,
+            "width": 332.50708,
+            "height": 87.47008
+          }
+        ]
+      },
+      {
+        "frame": 12,
+        "timeUs": 2087000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 7,
+        "timingMs": {
+          "decode": 279.182292,
+          "tracking": 87.527552,
+          "inference": 1912.258853,
+          "counting": 0.882344,
+          "export": 6.395417
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1314.9929,
+            "y": 178.9548,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.017324531
+          },
+          {
+            "id": 5,
+            "x": 898.3835,
+            "y": 1556.2448,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.0024566026
+          },
+          {
+            "id": 6,
+            "x": 1300.9191,
+            "y": 1742.0327,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.008301731
+          },
+          {
+            "id": 7,
+            "x": 1173.5233,
+            "y": 53.25837,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.0064067636
+          }
+        ],
+        "detections": [
+          {
+            "id": 5,
+            "new": false,
+            "class": 1,
+            "confidence": 0.53188336,
+            "x": 586.83844,
+            "y": 1624.1748,
+            "width": 986.2042,
+            "height": 578.42285
+          }
+        ]
+      },
+      {
+        "frame": 13,
+        "timeUs": 2277000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 7,
+        "timingMs": {
+          "decode": 331.729531,
+          "tracking": 80.910364,
+          "inference": 1913.91552,
+          "counting": 0.973385,
+          "export": 9.364219
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1314.9929,
+            "y": 178.9548,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.017324531
+          },
+          {
+            "id": 5,
+            "x": 928.3015,
+            "y": 1620.7319,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.004712539
+          },
+          {
+            "id": 6,
+            "x": 1300.9191,
+            "y": 1742.0327,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.008301731
+          }
+        ],
+        "detections": [
+          {
+            "id": 5,
+            "new": false,
+            "class": 1,
+            "confidence": 0.6421609,
+            "x": 540,
+            "y": 1593.1527,
+            "width": 1080,
+            "height": 646.30396
+          }
+        ]
+      },
+      {
+        "frame": 14,
+        "timeUs": 2467000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 7,
+        "timingMs": {
+          "decode": 429.922135,
+          "tracking": 80.248907,
+          "inference": 1923.330416,
+          "counting": 0.904844,
+          "export": 7.776979
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1314.9929,
+            "y": 178.9548,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.017324531
+          },
+          {
+            "id": 5,
+            "x": 835.508,
+            "y": 1595.0143,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.0025181477
+          },
+          {
+            "id": 6,
+            "x": 1300.9191,
+            "y": 1742.0327,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.008301731
+          }
+        ],
+        "detections": [
+          {
+            "id": 5,
+            "new": false,
+            "class": 1,
+            "confidence": 0.8454249,
+            "x": 538.5913,
+            "y": 1584.5122,
+            "width": 1077.1826,
+            "height": 667.1172
+          }
+        ]
+      },
+      {
+        "frame": 15,
+        "timeUs": 2657000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 7,
+        "timingMs": {
+          "decode": 505.585416,
+          "tracking": 81.107708,
+          "inference": 1915.351145,
+          "counting": 0.892969,
+          "export": 7.495573
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1314.9929,
+            "y": 178.9548,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.017324531
+          },
+          {
+            "id": 5,
+            "x": 860.92773,
+            "y": 1593.4863,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.005745465
+          },
+          {
+            "id": 6,
+            "x": 1300.9191,
+            "y": 1742.0327,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.008301731
+          }
+        ],
+        "detections": [
+          {
+            "id": 5,
+            "new": false,
+            "class": 1,
+            "confidence": 0.91614497,
+            "x": 540,
+            "y": 1608.3674,
+            "width": 1080,
+            "height": 618.0415
+          }
+        ]
+      },
+      {
+        "frame": 16,
+        "timeUs": 2846000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 7,
+        "timingMs": {
+          "decode": 198.083073,
+          "tracking": 92.895573,
+          "inference": 1915.066822,
+          "counting": 0.973438,
+          "export": 7.35875
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1314.9929,
+            "y": 178.9548,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.017324531
+          },
+          {
+            "id": 5,
+            "x": 721.19055,
+            "y": 1600.8486,
+            "connected": false,
+            "steps": 1,
+            "uncertainty": 0.0016442721
+          },
+          {
+            "id": 6,
+            "x": 1300.9191,
+            "y": 1742.0327,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.008301731
+          }
+        ],
+        "detections": [
+          {
+            "id": 5,
+            "new": false,
+            "class": 1,
+            "confidence": 0.8933645,
+            "x": 572.4546,
+            "y": 1610.3948,
+            "width": 1015.0908,
+            "height": 611.2915
+          }
+        ]
+      },
+      {
+        "frame": 17,
+        "timeUs": 3036000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 7,
+        "timingMs": {
+          "decode": 283.406667,
+          "tracking": 98.519687,
+          "inference": 1911.235832,
+          "counting": 0.910209,
+          "export": 7.494583
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1314.9929,
+            "y": 178.9548,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.017324531
+          },
+          {
+            "id": 5,
+            "x": 882.27826,
+            "y": 1604.3264,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.0037929213
+          },
+          {
+            "id": 6,
+            "x": 1300.9191,
+            "y": 1742.0327,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.008301731
+          }
+        ],
+        "detections": [
+          {
+            "id": 5,
+            "new": false,
+            "class": 1,
+            "confidence": 0.8873996,
+            "x": 553.6206,
+            "y": 1636.2852,
+            "width": 1052.7588,
+            "height": 565.979
+          }
+        ]
+      },
+      {
+        "frame": 18,
+        "timeUs": 3226000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 7,
+        "timingMs": {
+          "decode": 367.242084,
+          "tracking": 90.115729,
+          "inference": 1925.947082,
+          "counting": 0.879219,
+          "export": 8.053802
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1314.9929,
+            "y": 178.9548,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.017324531
+          },
+          {
+            "id": 5,
+            "x": 885.92285,
+            "y": 1635.3479,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.0042548305
+          },
+          {
+            "id": 6,
+            "x": 1300.9191,
+            "y": 1742.0327,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.008301731
+          }
+        ],
+        "detections": [
+          {
+            "id": 5,
+            "new": false,
+            "class": 1,
+            "confidence": 0.9058481,
+            "x": 596.86316,
+            "y": 1640.9056,
+            "width": 966.2737,
+            "height": 557.6123
+          }
+        ]
+      },
+      {
+        "frame": 19,
+        "timeUs": 3416000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 8,
+        "timingMs": {
+          "decode": 435.875781,
+          "tracking": 97.25177,
+          "inference": 1920.569218,
+          "counting": 0.975468,
+          "export": 7.63974
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1314.9929,
+            "y": 178.9548,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.017324531
+          },
+          {
+            "id": 5,
+            "x": 942.81775,
+            "y": 1639.6807,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.0034196586
+          },
+          {
+            "id": 6,
+            "x": 1300.9191,
+            "y": 1742.0327,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.008301731
+          }
+        ],
+        "detections": [
+          {
+            "id": 8,
+            "new": true,
+            "class": 1,
+            "confidence": 0.60580623,
+            "x": 524.3193,
+            "y": 1668.0385,
+            "width": 1048.6385,
+            "height": 503.9231
+          }
+        ]
+      },
+      {
+        "frame": 20,
+        "timeUs": 3605000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 9,
+        "timingMs": {
+          "decode": 534.164166,
+          "tracking": 95.952813,
+          "inference": 1921.372864,
+          "counting": 1.264375,
+          "export": 6.959792
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1314.9929,
+            "y": 178.9548,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.017324531
+          },
+          {
+            "id": 5,
+            "x": 1256.1229,
+            "y": 1638.7206,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.009076102
+          },
+          {
+            "id": 6,
+            "x": 1300.9191,
+            "y": 1742.0327,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.008301731
+          },
+          {
+            "id": 8,
+            "x": 846.50793,
+            "y": 1674.3397,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.004299974
+          }
+        ],
+        "detections": [
+          {
+            "id": 8,
+            "new": false,
+            "class": 1,
+            "confidence": 0.8458383,
+            "x": 550.41296,
+            "y": 1666.8845,
+            "width": 1059.1741,
+            "height": 506.23096
+          },
+          {
+            "id": 9,
+            "new": true,
+            "class": 0,
+            "confidence": 0.57069576,
+            "x": 431.51416,
+            "y": 165.4383,
+            "width": 241.20117,
+            "height": 179.32288
+          }
+        ]
+      },
+      {
+        "frame": 21,
+        "timeUs": 3795000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 9,
+        "timingMs": {
+          "decode": 200.097709,
+          "tracking": 88.610521,
+          "inference": 1925.036041,
+          "counting": 1.312656,
+          "export": 7.740678
+        },
+        "motion": [
+          {
+            "id": 8,
+            "x": 910.63275,
+            "y": 1672.287,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.013415163
+          },
+          {
+            "id": 9,
+            "x": 727.6614,
+            "y": 187.97421,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.0059326515
+          }
+        ],
+        "detections": [
+          {
+            "id": 8,
+            "new": false,
+            "class": 1,
+            "confidence": 0.5846534,
+            "x": 567.1198,
+            "y": 1665.6733,
+            "width": 1025.7604,
+            "height": 508.6532
+          },
+          {
+            "id": 9,
+            "new": false,
+            "class": 1,
+            "confidence": 0.36661234,
+            "x": 796.5852,
+            "y": 135.24423,
+            "width": 566.82965,
+            "height": 266.21185
+          }
+        ]
+      },
+      {
+        "frame": 22,
+        "timeUs": 3985000,
+        "decoder": "frame_extraction",
+        "decodedTimeUs": null,
+        "count": 10,
+        "timingMs": {
+          "decode": 261.539271,
+          "tracking": 92.228542,
+          "inference": 1921.588489,
+          "counting": 1.427344,
+          "export": 8.46974
+        },
+        "motion": [
+          {
+            "id": 8,
+            "x": 886.34766,
+            "y": 1667.7137,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.004122861
+          },
+          {
+            "id": 9,
+            "x": 1032.7701,
+            "y": 150.97104,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.0037735435
+          }
+        ],
+        "detections": [
+          {
+            "id": 8,
+            "new": false,
+            "class": 1,
+            "confidence": 0.6730322,
+            "x": 555.2877,
+            "y": 1659.9464,
+            "width": 1049.4246,
+            "height": 520.1072
+          },
+          {
+            "id": 10,
+            "new": true,
+            "class": 0,
+            "confidence": 0.43187854,
+            "x": 412.77368,
+            "y": 168.60127,
+            "width": 300.7932,
+            "height": 195.05075
+          }
+        ]
+      }
+    ],
+    "stageMs": {
+      "decode": 7730.579996999999,
+      "tracking": 1919.8644250000004,
+      "inference": 42169.92664899999,
+      "counting": 23.120262000000004,
+      "export": 176.15224199999997
+    }
+  },
+  {
+    "quality": "High",
+    "shared": true,
+    "elapsedMs": 46346.882743,
+    "frames": 22,
+    "weedCount": 10,
+    "monocotCount": 5,
+    "dicotCount": 5,
+    "records": [
+      {
+        "frame": 1,
+        "timeUs": 0,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 0,
+        "count": 1,
+        "timingMs": {
+          "decode": 343.323697,
+          "tracking": 0.042812,
+          "inference": 1934.614478,
+          "counting": 0.7275,
+          "export": 6.351667
+        },
+        "motion": [],
+        "detections": [
+          {
+            "id": 1,
+            "new": true,
+            "class": 1,
+            "confidence": 0.83367866,
+            "x": 540,
+            "y": 1629.8892,
+            "width": 1080,
+            "height": 580.2217
+          }
+        ]
+      },
+      {
+        "frame": 2,
+        "timeUs": 190000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 183400,
+        "count": 1,
+        "timingMs": {
+          "decode": 86.855365,
+          "tracking": 73.827396,
+          "inference": 1911.046927,
+          "counting": 0.714427,
+          "export": 12.668646
+        },
+        "motion": [
+          {
+            "id": 1,
+            "x": 844.71875,
+            "y": 1634.4833,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.0021294272
+          }
+        ],
+        "detections": [
+          {
+            "id": 1,
+            "new": false,
+            "class": 1,
+            "confidence": 0.10820995,
+            "x": 557.1793,
+            "y": 1616.3857,
+            "width": 1045.6414,
+            "height": 607.2285
+          }
+        ]
+      },
+      {
+        "frame": 3,
+        "timeUs": 380000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 383488,
+        "count": 2,
+        "timingMs": {
+          "decode": 64.785156,
+          "tracking": 76.658229,
+          "inference": 1910.761561,
+          "counting": 1.342969,
+          "export": 7.295052
+        },
+        "motion": [
+          {
+            "id": 1,
+            "x": 885.477,
+            "y": 1627.3654,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.0026518467
+          }
+        ],
+        "detections": [
+          {
+            "id": 1,
+            "new": false,
+            "class": 1,
+            "confidence": 0.28350103,
+            "x": 588.3988,
+            "y": 1676.847,
+            "width": 983.2024,
+            "height": 486.3059
+          },
+          {
+            "id": 2,
+            "new": true,
+            "class": 0,
+            "confidence": 0.10762437,
+            "x": 505.52533,
+            "y": 8.560812,
+            "width": 70.707275,
+            "height": 17.121624
+          }
+        ]
+      },
+      {
+        "frame": 4,
+        "timeUs": 569000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 566900,
+        "count": 3,
+        "timingMs": {
+          "decode": 81.422291,
+          "tracking": 75.193699,
+          "inference": 1916.762656,
+          "counting": 1.401771,
+          "export": 7.535104
+        },
+        "motion": [
+          {
+            "id": 1,
+            "x": 887.45917,
+            "y": 1682.4968,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.005834201
+          },
+          {
+            "id": 2,
+            "x": 756.7538,
+            "y": 25.857977,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.007678194
+          }
+        ],
+        "detections": [
+          {
+            "id": 1,
+            "new": false,
+            "class": 1,
+            "confidence": 0.49313045,
+            "x": 604.55145,
+            "y": 1723.092,
+            "width": 950.8971,
+            "height": 393.81592
+          },
+          {
+            "id": 3,
+            "new": true,
+            "class": 0,
+            "confidence": 0.10689445,
+            "x": 205.49306,
+            "y": 171.43848,
+            "width": 404.88156,
+            "height": 189.75287
+          }
+        ]
+      },
+      {
+        "frame": 5,
+        "timeUs": 759000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 766977,
+        "count": 4,
+        "timingMs": {
+          "decode": 74.410834,
+          "tracking": 58.657864,
+          "inference": 1921.211249,
+          "counting": 0.825625,
+          "export": 6.818646
+        },
+        "motion": [
+          {
+            "id": 1,
+            "x": 908.6358,
+            "y": 1703.6758,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.00540186
+          },
+          {
+            "id": 2,
+            "x": 1011.5138,
+            "y": 50.8223,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.013080054
+          },
+          {
+            "id": 3,
+            "x": 437.44684,
+            "y": 192.2161,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.007985274
+          }
+        ],
+        "detections": [
+          {
+            "id": 4,
+            "new": true,
+            "class": 0,
+            "confidence": 0.57637835,
+            "x": 842.272,
+            "y": 1339.1282,
+            "width": 161.51514,
+            "height": 144.61328
+          }
+        ]
+      },
+      {
+        "frame": 6,
+        "timeUs": 949000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 950377,
+        "count": 6,
+        "timingMs": {
+          "decode": 74.451405,
+          "tracking": 67.164741,
+          "inference": 1911.173072,
+          "counting": 1.908021,
+          "export": 9.379688
+        },
+        "motion": [
+          {
+            "id": 1,
+            "x": 1194.0287,
+            "y": 1683.1924,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.01056106
+          },
+          {
+            "id": 3,
+            "x": 678.433,
+            "y": 213.55614,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.01299783
+          },
+          {
+            "id": 4,
+            "x": 1120.4891,
+            "y": 1329.0752,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.0051592
+          }
+        ],
+        "detections": [
+          {
+            "id": 3,
+            "new": false,
+            "class": 1,
+            "confidence": 0.39036435,
+            "x": 638.3446,
+            "y": 153.8305,
+            "width": 518.99536,
+            "height": 305.21692
+          },
+          {
+            "id": 5,
+            "new": true,
+            "class": 1,
+            "confidence": 0.19464354,
+            "x": 166.96729,
+            "y": 1504.5994,
+            "width": 310.94604,
+            "height": 419.45557
+          },
+          {
+            "id": 6,
+            "new": true,
+            "class": 1,
+            "confidence": 0.19318388,
+            "x": 530.60925,
+            "y": 1758.0199,
+            "width": 1061.2185,
+            "height": 323.9602
+          }
+        ]
+      },
+      {
+        "frame": 7,
+        "timeUs": 1139000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 1133788,
+        "count": 6,
+        "timingMs": {
+          "decode": 74.083021,
+          "tracking": 68.21375,
+          "inference": 1914.108228,
+          "counting": 0.842396,
+          "export": 6.570313
+        },
+        "motion": [
+          {
+            "id": 1,
+            "x": 1473.9635,
+            "y": 1665.0627,
+            "connected": true,
+            "steps": 6,
+            "uncertainty": 0.014483879
+          },
+          {
+            "id": 3,
+            "x": 852.43665,
+            "y": 163.79134,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.012945619
+          },
+          {
+            "id": 5,
+            "x": 469.5095,
+            "y": 1501.0419,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.003922819
+          },
+          {
+            "id": 6,
+            "x": 827.05963,
+            "y": 1744.784,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.003922819
+          }
+        ],
+        "detections": [
+          {
+            "id": 5,
+            "new": false,
+            "class": 1,
+            "confidence": 0.6114918,
+            "x": 405.5808,
+            "y": 1619.5696,
+            "width": 811.1616,
+            "height": 592.47705
+          }
+        ]
+      },
+      {
+        "frame": 8,
+        "timeUs": 1328000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 1333866,
+        "count": 6,
+        "timingMs": {
+          "decode": 74.640677,
+          "tracking": 65.571093,
+          "inference": 1918.167759,
+          "counting": 0.543959,
+          "export": 7.943177
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1175.7783,
+            "y": 177.98415,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.01610972
+          },
+          {
+            "id": 5,
+            "x": 740.1947,
+            "y": 1616.5603,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.003164101
+          },
+          {
+            "id": 6,
+            "x": 1156.6775,
+            "y": 1738.565,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.00708692
+          }
+        ],
+        "detections": [
+          {
+            "id": 5,
+            "new": false,
+            "class": 1,
+            "confidence": 0.41998354,
+            "x": 540,
+            "y": 1619.5896,
+            "width": 1080,
+            "height": 600.2534
+          }
+        ]
+      },
+      {
+        "frame": 9,
+        "timeUs": 1518000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 1517277,
+        "count": 6,
+        "timingMs": {
+          "decode": 72.68724,
+          "tracking": 59.093957,
+          "inference": 1917.981822,
+          "counting": 0.08823,
+          "export": 6.829479
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1314.9929,
+            "y": 178.9548,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.017324531
+          },
+          {
+            "id": 5,
+            "x": 682.89374,
+            "y": 1624.8699,
+            "connected": false,
+            "steps": 1,
+            "uncertainty": 0.0012148113
+          },
+          {
+            "id": 6,
+            "x": 1300.9191,
+            "y": 1742.0327,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.008301731
+          }
+        ],
+        "detections": []
+      },
+      {
+        "frame": 10,
+        "timeUs": 1708000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 1700677,
+        "count": 6,
+        "timingMs": {
+          "decode": 80.039688,
+          "tracking": 69.253593,
+          "inference": 1913.881874,
+          "counting": 0.754635,
+          "export": 5.811667
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1314.9929,
+            "y": 178.9548,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.017324531
+          },
+          {
+            "id": 5,
+            "x": 682.89374,
+            "y": 1624.8699,
+            "connected": false,
+            "steps": 1,
+            "uncertainty": 0.0012148113
+          },
+          {
+            "id": 6,
+            "x": 1300.9191,
+            "y": 1742.0327,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.008301731
+          }
+        ],
+        "detections": [
+          {
+            "id": 5,
+            "new": false,
+            "class": 1,
+            "confidence": 0.6751761,
+            "x": 494.87347,
+            "y": 1578.9795,
+            "width": 987.53235,
+            "height": 673.3638
+          }
+        ]
+      },
+      {
+        "frame": 11,
+        "timeUs": 1898000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 1900766,
+        "count": 7,
+        "timingMs": {
+          "decode": 68.987344,
+          "tracking": 71.519844,
+          "inference": 1917.212187,
+          "counting": 1.382239,
+          "export": 7.862136
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1314.9929,
+            "y": 178.9548,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.017324531
+          },
+          {
+            "id": 5,
+            "x": 494.87347,
+            "y": 1578.9795,
+            "connected": false,
+            "steps": 0,
+            "uncertainty": 0
+          },
+          {
+            "id": 6,
+            "x": 1300.9191,
+            "y": 1742.0327,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.008301731
+          }
+        ],
+        "detections": [
+          {
+            "id": 5,
+            "new": false,
+            "class": 1,
+            "confidence": 0.3903835,
+            "x": 586.2504,
+            "y": 1552.5419,
+            "width": 987.49915,
+            "height": 732.2583
+          },
+          {
+            "id": 7,
+            "new": true,
+            "class": 0,
+            "confidence": 0.10248309,
+            "x": 913.74646,
+            "y": 43.73504,
+            "width": 332.50708,
+            "height": 87.47008
+          }
+        ]
+      },
+      {
+        "frame": 12,
+        "timeUs": 2087000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 2084166,
+        "count": 7,
+        "timingMs": {
+          "decode": 84.919428,
+          "tracking": 70.723802,
+          "inference": 1910.466145,
+          "counting": 0.736563,
+          "export": 8.070052
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1314.9929,
+            "y": 178.9548,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.017324531
+          },
+          {
+            "id": 5,
+            "x": 898.3835,
+            "y": 1556.2448,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.0024566026
+          },
+          {
+            "id": 6,
+            "x": 1300.9191,
+            "y": 1742.0327,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.008301731
+          },
+          {
+            "id": 7,
+            "x": 1173.5233,
+            "y": 53.25837,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.0064067636
+          }
+        ],
+        "detections": [
+          {
+            "id": 5,
+            "new": false,
+            "class": 1,
+            "confidence": 0.53188336,
+            "x": 586.83844,
+            "y": 1624.1748,
+            "width": 986.2042,
+            "height": 578.42285
+          }
+        ]
+      },
+      {
+        "frame": 13,
+        "timeUs": 2277000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 2284244,
+        "count": 7,
+        "timingMs": {
+          "decode": 82.505157,
+          "tracking": 69.524635,
+          "inference": 1912.211926,
+          "counting": 0.718334,
+          "export": 9.096718
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1314.9929,
+            "y": 178.9548,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.017324531
+          },
+          {
+            "id": 5,
+            "x": 928.3015,
+            "y": 1620.7319,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.004712539
+          },
+          {
+            "id": 6,
+            "x": 1300.9191,
+            "y": 1742.0327,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.008301731
+          }
+        ],
+        "detections": [
+          {
+            "id": 5,
+            "new": false,
+            "class": 1,
+            "confidence": 0.6421609,
+            "x": 540,
+            "y": 1593.1527,
+            "width": 1080,
+            "height": 646.30396
+          }
+        ]
+      },
+      {
+        "frame": 14,
+        "timeUs": 2467000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 2467588,
+        "count": 7,
+        "timingMs": {
+          "decode": 71.206251,
+          "tracking": 71.040416,
+          "inference": 1918.034947,
+          "counting": 0.683386,
+          "export": 7.957031
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1314.9929,
+            "y": 178.9548,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.017324531
+          },
+          {
+            "id": 5,
+            "x": 835.508,
+            "y": 1595.0143,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.0025181477
+          },
+          {
+            "id": 6,
+            "x": 1300.9191,
+            "y": 1742.0327,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.008301731
+          }
+        ],
+        "detections": [
+          {
+            "id": 5,
+            "new": false,
+            "class": 1,
+            "confidence": 0.8454249,
+            "x": 538.5913,
+            "y": 1584.5122,
+            "width": 1077.1826,
+            "height": 667.1172
+          }
+        ]
+      },
+      {
+        "frame": 15,
+        "timeUs": 2657000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 2650933,
+        "count": 7,
+        "timingMs": {
+          "decode": 73.336823,
+          "tracking": 70.86052,
+          "inference": 1912.691093,
+          "counting": 0.901198,
+          "export": 8.543125
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1314.9929,
+            "y": 178.9548,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.017324531
+          },
+          {
+            "id": 5,
+            "x": 860.92773,
+            "y": 1593.4863,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.005745465
+          },
+          {
+            "id": 6,
+            "x": 1300.9191,
+            "y": 1742.0327,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.008301731
+          }
+        ],
+        "detections": [
+          {
+            "id": 5,
+            "new": false,
+            "class": 1,
+            "confidence": 0.91614497,
+            "x": 540,
+            "y": 1608.3674,
+            "width": 1080,
+            "height": 618.0415
+          }
+        ]
+      },
+      {
+        "frame": 16,
+        "timeUs": 2846000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 2851011,
+        "count": 7,
+        "timingMs": {
+          "decode": 67.952292,
+          "tracking": 81.974635,
+          "inference": 1912.379531,
+          "counting": 0.81026,
+          "export": 7.959896
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1314.9929,
+            "y": 178.9548,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.017324531
+          },
+          {
+            "id": 5,
+            "x": 721.19055,
+            "y": 1600.8486,
+            "connected": false,
+            "steps": 1,
+            "uncertainty": 0.0016442721
+          },
+          {
+            "id": 6,
+            "x": 1300.9191,
+            "y": 1742.0327,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.008301731
+          }
+        ],
+        "detections": [
+          {
+            "id": 5,
+            "new": false,
+            "class": 1,
+            "confidence": 0.8933645,
+            "x": 572.4546,
+            "y": 1610.3948,
+            "width": 1015.0908,
+            "height": 611.2915
+          }
+        ]
+      },
+      {
+        "frame": 17,
+        "timeUs": 3036000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 3034411,
+        "count": 7,
+        "timingMs": {
+          "decode": 75.069271,
+          "tracking": 71.86875,
+          "inference": 1912.264166,
+          "counting": 0.719948,
+          "export": 11.231198
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1314.9929,
+            "y": 178.9548,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.017324531
+          },
+          {
+            "id": 5,
+            "x": 882.27826,
+            "y": 1604.3264,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.0037929213
+          },
+          {
+            "id": 6,
+            "x": 1300.9191,
+            "y": 1742.0327,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.008301731
+          }
+        ],
+        "detections": [
+          {
+            "id": 5,
+            "new": false,
+            "class": 1,
+            "confidence": 0.8873996,
+            "x": 553.6206,
+            "y": 1636.2852,
+            "width": 1052.7588,
+            "height": 565.979
+          }
+        ]
+      },
+      {
+        "frame": 18,
+        "timeUs": 3226000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 3217888,
+        "count": 7,
+        "timingMs": {
+          "decode": 73.18849,
+          "tracking": 70.804739,
+          "inference": 1923.854322,
+          "counting": 0.67125,
+          "export": 6.889948
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1314.9929,
+            "y": 178.9548,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.017324531
+          },
+          {
+            "id": 5,
+            "x": 885.92285,
+            "y": 1635.3479,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.0042548305
+          },
+          {
+            "id": 6,
+            "x": 1300.9191,
+            "y": 1742.0327,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.008301731
+          }
+        ],
+        "detections": [
+          {
+            "id": 5,
+            "new": false,
+            "class": 1,
+            "confidence": 0.9058481,
+            "x": 596.86316,
+            "y": 1640.9056,
+            "width": 966.2737,
+            "height": 557.6123
+          }
+        ]
+      },
+      {
+        "frame": 19,
+        "timeUs": 3416000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 3418033,
+        "count": 8,
+        "timingMs": {
+          "decode": 64.467604,
+          "tracking": 79.750937,
+          "inference": 1915.404791,
+          "counting": 0.808698,
+          "export": 9.463489
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1314.9929,
+            "y": 178.9548,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.017324531
+          },
+          {
+            "id": 5,
+            "x": 942.81775,
+            "y": 1639.6807,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.0034196586
+          },
+          {
+            "id": 6,
+            "x": 1300.9191,
+            "y": 1742.0327,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.008301731
+          }
+        ],
+        "detections": [
+          {
+            "id": 8,
+            "new": true,
+            "class": 1,
+            "confidence": 0.60580623,
+            "x": 524.3193,
+            "y": 1668.0385,
+            "width": 1048.6385,
+            "height": 503.9231
+          }
+        ]
+      },
+      {
+        "frame": 20,
+        "timeUs": 3605000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 3601433,
+        "count": 9,
+        "timingMs": {
+          "decode": 74.521719,
+          "tracking": 72.664532,
+          "inference": 1918.424843,
+          "counting": 0.730105,
+          "export": 8.607604
+        },
+        "motion": [
+          {
+            "id": 3,
+            "x": 1314.9929,
+            "y": 178.9548,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.017324531
+          },
+          {
+            "id": 5,
+            "x": 1256.1229,
+            "y": 1638.7206,
+            "connected": true,
+            "steps": 4,
+            "uncertainty": 0.009076102
+          },
+          {
+            "id": 6,
+            "x": 1300.9191,
+            "y": 1742.0327,
+            "connected": false,
+            "steps": 5,
+            "uncertainty": 0.008301731
+          },
+          {
+            "id": 8,
+            "x": 846.50793,
+            "y": 1674.3397,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.004299974
+          }
+        ],
+        "detections": [
+          {
+            "id": 8,
+            "new": false,
+            "class": 1,
+            "confidence": 0.8458383,
+            "x": 550.41296,
+            "y": 1666.8845,
+            "width": 1059.1741,
+            "height": 506.23096
+          },
+          {
+            "id": 9,
+            "new": true,
+            "class": 0,
+            "confidence": 0.57069576,
+            "x": 431.51416,
+            "y": 165.4383,
+            "width": 241.20117,
+            "height": 179.32288
+          }
+        ]
+      },
+      {
+        "frame": 21,
+        "timeUs": 3795000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 3801522,
+        "count": 9,
+        "timingMs": {
+          "decode": 77.996198,
+          "tracking": 64.291458,
+          "inference": 1924.299062,
+          "counting": 0.609114,
+          "export": 8.890781
+        },
+        "motion": [
+          {
+            "id": 8,
+            "x": 910.63275,
+            "y": 1672.287,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.013415163
+          },
+          {
+            "id": 9,
+            "x": 727.6614,
+            "y": 187.97421,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.0059326515
+          }
+        ],
+        "detections": [
+          {
+            "id": 8,
+            "new": false,
+            "class": 1,
+            "confidence": 0.5846534,
+            "x": 567.1198,
+            "y": 1665.6733,
+            "width": 1025.7604,
+            "height": 508.6532
+          },
+          {
+            "id": 9,
+            "new": false,
+            "class": 1,
+            "confidence": 0.36661234,
+            "x": 796.5852,
+            "y": 135.24423,
+            "width": 566.82965,
+            "height": 266.21185
+          }
+        ]
+      },
+      {
+        "frame": 22,
+        "timeUs": 3985000,
+        "decoder": "shared_sequential",
+        "decodedTimeUs": 3984922,
+        "count": 10,
+        "timingMs": {
+          "decode": 73.802813,
+          "tracking": 79.626666,
+          "inference": 1921.221093,
+          "counting": 0.676823,
+          "export": 11.057187
+        },
+        "motion": [
+          {
+            "id": 8,
+            "x": 886.34766,
+            "y": 1667.7137,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.004122861
+          },
+          {
+            "id": 9,
+            "x": 1032.7701,
+            "y": 150.97104,
+            "connected": true,
+            "steps": 2,
+            "uncertainty": 0.0037735435
+          }
+        ],
+        "detections": [
+          {
+            "id": 8,
+            "new": false,
+            "class": 1,
+            "confidence": 0.6730322,
+            "x": 555.2877,
+            "y": 1659.9464,
+            "width": 1049.4246,
+            "height": 520.1072
+          },
+          {
+            "id": 10,
+            "new": true,
+            "class": 0,
+            "confidence": 0.43187854,
+            "x": 412.77368,
+            "y": 168.60127,
+            "width": 300.7932,
+            "height": 195.05075
+          }
+        ]
+      }
+    ],
+    "stageMs": {
+      "decode": 1914.6527640000002,
+      "tracking": 1488.3280679999998,
+      "inference": 42168.173732,
+      "counting": 18.597451000000003,
+      "export": 182.83260400000003
+    }
+  }
+]

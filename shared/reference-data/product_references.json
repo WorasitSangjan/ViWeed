@@ -1,0 +1,2143 @@
+{
+  "schemaVersion": 2,
+  "version": "US-grape-reference-2026-11-09.1",
+  "reviewedOn": "2026-11-09",
+  "reviewAfter": "2027-02-07",
+  "targetStates": [
+    "CA",
+    "ID",
+    "MI",
+    "NY",
+    "OR",
+    "PA",
+    "WA"
+  ],
+  "products": [
+    {
+      "id": "fusilade_dx_100_1070",
+      "activeIngredientKey": "fluazifop-P-butyl",
+      "name": "Fusilade DX",
+      "epaRegistration": "100-1070",
+      "ingredient": "Fluazifop-P-butyl 24.5%",
+      "formulation": "Emulsifiable concentrate, 2 lb active ingredient / gal",
+      "weedGroup": "Grass",
+      "labelAcceptedOn": "2025-09-17",
+      "labelUrl": "https://www3.epa.gov/pesticides/chem_search/ppls/000100-01070-20250917.pdf",
+      "productUrl": "https://www.syngenta-us.com/herbicides/fusilade_dx",
+      "currency": "LatestListed",
+      "uses": [
+        {
+          "type": "GrapeGrassControl",
+          "title": "Grapes: grass control",
+          "labelSection": "Section 8.23 (PDF page 50); county prohibition on PDF page 3",
+          "minimumEstablishedYears": null,
+          "preharvestDays": 50,
+          "labelStates": [],
+          "purpose": "EmergedWeeds",
+          "restrictedEntryHours": 12,
+          "scenarioRules": [
+            {
+              "id": "grass-species",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "Confirm the grass species and growth stage; monocot detection does not identify a labeled grass species.",
+              "sourceSection": "PDF pages 11-12 and 50, sections 3.0, 3.1 and 8.23"
+            },
+            {
+              "id": "ny-counties",
+              "field": "State",
+              "operator": "In",
+              "values": [
+                "NY"
+              ],
+              "effect": "Check",
+              "message": "The reviewed label prohibits use in Nassau and Suffolk counties. County has not been checked.",
+              "sourceSection": "PDF page 3, front-panel county restriction"
+            },
+            {
+              "id": "application-history",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "Check previous applications: the reviewed grape use requires at least 14 days between applications and no more than 3 applications per year. Check cumulative annual limits on the exact label as well.",
+              "sourceSection": "PDF page 50, section 8.23 use restrictions"
+            }
+          ],
+          "applicationNotes": [
+            {
+              "text": "The grape section covers foliar postemergence treatment of listed, actively growing grasses, using its broadcast, directed, band or spot methods.",
+              "sourceSection": "PDF page 50, section 8.23"
+            },
+            {
+              "text": "This grass-selective reference does not cover broadleaf weeds or sedges. Weed-specific growth limits, coverage and spray-additive directions must be checked.",
+              "sourceSection": "PDF pages 11, 15-16, 28-32 and 50, sections 3.0, 4.4.5, 7 and 8.23"
+            }
+          ],
+          "labelRates": {
+            "rateText": "6 to 24 fl oz per acre (broadcast, directed, strip band or spot)",
+            "ingredientUnit": "lb ai",
+            "ingredientMinPerAcre": "0.094",
+            "ingredientMaxPerAcre": "0.375",
+            "ingredientBasis": "Calculated",
+            "rateNote": null,
+            "limitsText": "Up to 24 fl oz (0.375 lb ai) per application and 72 fl oz (1.125 lb ai) per year. At least 14 days between applications, at most 3.",
+            "harvestText": "50 days",
+            "entryText": "12 hours",
+            "patchAllowed": true,
+            "patchNote": null,
+            "source": "PDF p 50",
+            "crossChecks": [
+              "Oregon State University wine grape guide (2026)",
+              "PNW Weed Management Handbook, vineyard section"
+            ]
+          },
+          "reviewedDataSha256": "3f18f59fbb1ced4b06aa5b046188e907045feace7ee57bce5966efd926d55b01"
+        }
+      ],
+      "reviewedProductSha256": "7883b8a597d382ee602f66787e8d07ecad6005c8d38111fd318892f185aa2079"
+    },
+    {
+      "id": "goal_2xl_92894_2",
+      "activeIngredientKey": "oxyfluorfen",
+      "name": "Goal 2XL",
+      "epaRegistration": "92894-2",
+      "ingredient": "Oxyfluorfen 22.3%",
+      "formulation": "Emulsifiable concentrate, 2 lb active ingredient / gal",
+      "weedGroup": "Broadleaf",
+      "labelAcceptedOn": "2021-02-04",
+      "labelUrl": "https://www3.epa.gov/pesticides/chem_search/ppls/092894-00002-20210204.pdf",
+      "productUrl": "https://nufarm.com/uscrop/product/goal-2xl/",
+      "currency": "ReferenceSnapshot",
+      "uses": [
+        {
+          "type": "DormantGrapeWeeds",
+          "title": "Grapes: dormant weed control",
+          "labelSection": "Dormant treefruit / nut / vine crops (PDF pages 67-69)",
+          "minimumEstablishedYears": 3,
+          "preharvestDays": null,
+          "labelStates": [],
+          "purpose": "BeforeAndAfterEmergence",
+          "restrictedEntryHours": 24,
+          "scenarioRules": [
+            {
+              "id": "dormant-growing-conflict",
+              "field": "VineStage",
+              "operator": "In",
+              "values": [
+                "BudbreakToFlowering",
+                "FloweringToFruitSet",
+                "FruitDevelopment"
+              ],
+              "effect": "Conflict",
+              "message": "This dormant-use reference does not cover the current growing stage.",
+              "sourceSection": "PDF page 68, crop-specific restrictions"
+            },
+            {
+              "id": "dormant-buds",
+              "field": "VineStage",
+              "operator": "In",
+              "values": [
+                "BeforeBudbreak"
+              ],
+              "effect": "Check",
+              "message": "Confirm buds have not swollen; before budbreak alone is not enough.",
+              "sourceSection": "PDF page 68, crop-specific restrictions"
+            },
+            {
+              "id": "dormant-harvest",
+              "field": "VineStage",
+              "operator": "In",
+              "values": [
+                "AfterHarvest"
+              ],
+              "effect": "Check",
+              "message": "Confirm final harvest is complete and actual bud / fruit status; after harvest alone is not enough.",
+              "sourceSection": "PDF page 68, crop-specific restrictions"
+            },
+            {
+              "id": "dormant-unknown",
+              "field": "VineStage",
+              "operator": "In",
+              "values": [
+                "Unknown"
+              ],
+              "effect": "Check",
+              "message": "Confirm bud development and final-harvest status for this use.",
+              "sourceSection": "PDF page 68, crop-specific restrictions"
+            },
+            {
+              "id": "dormant-young",
+              "field": "VineAge",
+              "operator": "In",
+              "values": [
+                "FirstYear",
+                "TwoYears"
+              ],
+              "effect": "Check",
+              "message": "Vines under 3 years require the label's trellis-wire exception (at least 3 ft above soil); not confirmed.",
+              "sourceSection": "PDF page 68, grape establishment restriction"
+            },
+            {
+              "id": "dormant-california-calendar",
+              "field": "State",
+              "operator": "In",
+              "values": [
+                "CA",
+                "AZ"
+              ],
+              "effect": "Check",
+              "message": "Check the label's regional calendar limits, including the earlier Coachella Valley date.",
+              "sourceSection": "PDF page 68, California and Arizona calendar limits"
+            },
+            {
+              "id": "dormant-species",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "Match weed species and size to the applicable regional weed table; broadleaf detection alone is insufficient.",
+              "sourceSection": "PDF pages 68-69, regional weed lists"
+            }
+          ],
+          "applicationNotes": [
+            {
+              "text": "The dormant reference has separate soil/preemergence and emerged-seedling directions. Direct the spray toward soil and vine bases; protect desirable vine tissue.",
+              "sourceSection": "PDF pages 67-68, dormant application directions"
+            },
+            {
+              "text": "California calendar precautions identify February 15, or February 1 in Coachella Valley. Review these alongside bud development, fruit presence and final-harvest restrictions.",
+              "sourceSection": "PDF page 68, regional calendar restrictions"
+            },
+            {
+              "text": "Check trellising, seedling size, treated-band versus broadcast limits and application history. Do not substitute the non-dormant section for this use.",
+              "sourceSection": "PDF pages 67-69, dormant use directions and restrictions"
+            }
+          ],
+          "labelRates": {
+            "rateText": "Dormant: 2 to 6 pt per acre broadcast after weeds emerge (2 to 8 pt banded); 5 to 6 pt broadcast before weeds emerge (5 to 8 pt banded).",
+            "ingredientUnit": "lb ai",
+            "ingredientMinPerAcre": "0.50",
+            "ingredientMaxPerAcre": "1.50",
+            "ingredientBasis": "Calculated",
+            "rateNote": null,
+            "limitsText": "Per season: up to 6 pt broadcast or 8 pt banded. The interval between applications was not stated on the label pages read. Amounts use the broadcast rates.",
+            "harvestText": "Not stated on the reviewed label for dormant use",
+            "entryText": "24 hours",
+            "patchAllowed": true,
+            "patchNote": null,
+            "source": "PDF pp 67-70",
+            "crossChecks": [
+              "Oregon State University wine grape guide (2026)",
+              "PNW Weed Management Handbook, vineyard section"
+            ]
+          },
+          "reviewedDataSha256": "f48b375edda8ead6aacb32191b33db9ea9d6b3e9905727370f9cd3a27b8cf73a"
+        },
+        {
+          "type": "CaliforniaNonDormantGrapeWeeds",
+          "title": "California grapes: non-dormant weed control",
+          "labelSection": "Non-dormant grapes (California only, PDF pages 70-71)",
+          "minimumEstablishedYears": 3,
+          "preharvestDays": 14,
+          "labelStates": [
+            "CA"
+          ],
+          "purpose": "BeforeAndAfterEmergence",
+          "restrictedEntryHours": 24,
+          "scenarioRules": [
+            {
+              "id": "nondormant-before-bloom",
+              "field": "VineStage",
+              "operator": "In",
+              "values": [
+                "BeforeBudbreak",
+                "BudbreakToFlowering"
+              ],
+              "effect": "Conflict",
+              "message": "This non-dormant weed-control use cannot start before bloom is complete.",
+              "sourceSection": "PDF page 70, non-dormant grape restrictions"
+            },
+            {
+              "id": "nondormant-flowering",
+              "field": "VineStage",
+              "operator": "In",
+              "values": [
+                "FloweringToFruitSet"
+              ],
+              "effect": "Check",
+              "message": "Confirm bloom is fully complete; this answer can still include flowering.",
+              "sourceSection": "PDF page 70, non-dormant grape restrictions"
+            },
+            {
+              "id": "nondormant-unknown-stage",
+              "field": "VineStage",
+              "operator": "In",
+              "values": [
+                "AfterHarvest",
+                "Unknown"
+              ],
+              "effect": "Check",
+              "message": "Confirm the vine stage fits the non-dormant, post-bloom use.",
+              "sourceSection": "PDF page 70, non-dormant grape timing"
+            },
+            {
+              "id": "nondormant-young",
+              "field": "VineAge",
+              "operator": "In",
+              "values": [
+                "FirstYear",
+                "TwoYears"
+              ],
+              "effect": "Check",
+              "message": "Vines under 3 years require the label's trellis-wire or grow-tube exception; not confirmed.",
+              "sourceSection": "PDF page 70, grape establishment restriction"
+            },
+            {
+              "id": "nondormant-grape-type",
+              "field": "GrapeType",
+              "operator": "In",
+              "values": [
+                "Unknown"
+              ],
+              "effect": "Check",
+              "message": "Wine or raisin grapes only; grape type has not been confirmed.",
+              "sourceSection": "PDF page 70, non-dormant crop scope"
+            },
+            {
+              "id": "nondormant-species-history",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "Confirm listed weed species, weed size and cumulative dormant plus non-dormant application history.",
+              "sourceSection": "PDF pages 70-71, weed table and combined seasonal limits"
+            },
+            {
+              "id": "nondormant-table-juice",
+              "field": "GrapeType",
+              "operator": "In",
+              "values": [
+                "Table",
+                "Juice"
+              ],
+              "effect": "Conflict",
+              "message": "The reviewed non-dormant use is for wine and raisin grapes only.",
+              "sourceSection": "PDF page 70, non-dormant crop scope"
+            }
+          ],
+          "applicationNotes": [
+            {
+              "text": "This California-only weed-control pattern is for wine or raisin grapes after bloom. Ground-directed sprays target soil and vine bases; other label methods have separate conditions.",
+              "sourceSection": "PDF page 70, non-dormant grape directions"
+            },
+            {
+              "text": "Shield desirable foliage and fruit from spray and drift. Confirm protection for vines under three years and follow the combined seasonal-use limit.",
+              "sourceSection": "PDF page 70, precautions and crop-specific restrictions"
+            },
+            {
+              "text": "The Oregon/Washington sucker-control section is a different use, not permission for this non-dormant weed-control pattern.",
+              "sourceSection": "PDF pages 70-71, separately scoped grape uses"
+            }
+          ],
+          "labelRates": {
+            "rateText": "California wine and raisin grapes only. Before weeds emerge: 2 pt per acre. After weeds emerge: 1 to 2 pt.",
+            "ingredientUnit": "lb ai",
+            "ingredientMinPerAcre": "0.25",
+            "ingredientMaxPerAcre": "0.50",
+            "ingredientBasis": "Calculated",
+            "rateNote": null,
+            "limitsText": "Up to 6 pt per season. The interval between applications was not stated on the label pages read.",
+            "harvestText": "14 days",
+            "entryText": "24 hours",
+            "patchAllowed": true,
+            "patchNote": null,
+            "source": "PDF pp 67-70",
+            "crossChecks": []
+          },
+          "reviewedDataSha256": "097d8808956e4ce74fafca31c2082267bf181505418973da1131601ba27ba600"
+        }
+      ],
+      "reviewedProductSha256": "34a56015853b81de1f28b92e224235b6af333dc42fdc7cc640cc38c79ec87e14"
+    },
+    {
+      "id": "liberty_280_sl_7969_448_20260826",
+      "activeIngredientKey": "glufosinate",
+      "name": "Liberty 280 SL",
+      "epaRegistration": "7969-448",
+      "ingredient": "Glufosinate-ammonium 24.5%",
+      "formulation": "Water-soluble foliar formulation, 2.34 lb active ingredient / US gal",
+      "weedGroup": "GrassAndBroadleaf",
+      "labelAcceptedOn": "2026-08-26",
+      "labelUrl": "https://www3.epa.gov/pesticides/chem_search/ppls/007969-00448-20260826.pdf",
+      "productUrl": "https://agriculture.basf.us/crop-protection/products/herbicides/liberty.html",
+      "currency": "ReferenceSnapshot",
+      "uses": [
+        {
+          "type": "DirectedGrapeWeeds",
+          "title": "Grapes: directed emerged-weed control",
+          "labelSection": "PDF pages 24-26, perennial fruit / nut / berry crop directions; worker entry on PDF page 5",
+          "minimumEstablishedYears": null,
+          "preharvestDays": 14,
+          "labelStates": [],
+          "purpose": "EmergedWeeds",
+          "restrictedEntryHours": 12,
+          "scenarioRules": [
+            {
+              "id": "liberty-species",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "Confirm listed weed species, weed size and growing conditions; monocot/dicot groups do not establish control.",
+              "sourceSection": "PDF pages 24-26, weed-control timing and crop directions"
+            },
+            {
+              "id": "liberty-trunk-protection",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "Confirm mature, callused brown trunk bark or the specified nonporous protection. Age alone does not verify trunk safety.",
+              "sourceSection": "PDF pages 25-26, trunk protection and restrictions"
+            },
+            {
+              "id": "liberty-california-container",
+              "field": "State",
+              "operator": "In",
+              "values": [
+                "CA"
+              ],
+              "effect": "Check",
+              "message": "Confirm the California-accepted container label includes this grape use. The federal master allows optional California use exclusions.",
+              "sourceSection": "PDF page 33, optional state-specific labeling statement"
+            },
+            {
+              "id": "liberty-version",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "Match Liberty 280 SL and this label revision to the container; do not substitute a Rely, Liberty ULTRA or other glufosinate label.",
+              "sourceSection": "PDF pages 1 and 3, accepted product identity"
+            },
+            {
+              "id": "liberty-market-label-review",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Review",
+              "message": "The grape use in this federal master was not found in the compared marketed-product specimen. This summary is not permission to apply: the exact container label must include the grape use. Another product sharing this registration is not a substitute.",
+              "sourceSection": "EPA August 26, 2026 master, PDF pages 25-26; CDMS Liberty 280 SL specimen NVA 2024-04-0594-0298, https://www.cdms.net/ldat/ldG9N006.pdf (compared October 20, 2026); Rely 280 is a separate marketed label"
+            },
+            {
+              "id": "liberty-history",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "Review application history, per-application and annual limits, and method-specific restrictions before use.",
+              "sourceSection": "PDF pages 25-26, grape application table and restrictions"
+            },
+            {
+              "id": "liberty-weed-size",
+              "field": "WeedHeight",
+              "operator": "In",
+              "values": [
+                "Over6"
+              ],
+              "effect": "Check",
+              "message": "Weeds over 6 in: the reviewed label's rate table starts at 64 fl oz per acre.",
+              "sourceSection": "PDF pages 24-26, weed-control timing and crop directions"
+            },
+            {
+              "id": "liberty-ny-long-island",
+              "field": "State",
+              "operator": "In",
+              "values": [
+                "NY"
+              ],
+              "effect": "Check",
+              "message": "The reviewed product's New York registration prohibits sale and use in Nassau and Suffolk counties (Long Island). County has not been checked.",
+              "sourceSection": "State registry check 2026-11-08 (see docs/STATE_REGISTRATION_CHECK_20261108.md)"
+            }
+          ],
+          "applicationNotes": [
+            {
+              "text": "This federal snapshot lists grapes under perennial fruit crops for directed postemergence weed treatment. It is not proof of state registration or permission on a particular container.",
+              "sourceSection": "PDF pages 24-26, perennial crop directions"
+            },
+            {
+              "text": "Keep spray and drift off green bark, shoots and foliage. Trunks need mature callused bark or the label's specified protective covering; never direct the treatment onto trunks.",
+              "sourceSection": "PDF pages 25-26, crop protection"
+            },
+            {
+              "text": "Ground-directed, band and spot methods have separate conditions. Aerial application and chemigation are prohibited for this use. No mixture or dose is supplied here.",
+              "sourceSection": "PDF pages 25-26, application methods and restrictions"
+            }
+          ],
+          "labelRates": {
+            "rateText": "48 to 82 fl oz per acre (broadcast, directed). The label table sets the rate by weed size and type.",
+            "ingredientUnit": "lb ai",
+            "ingredientMinPerAcre": "0.878",
+            "ingredientMaxPerAcre": "1.50",
+            "ingredientBasis": "Calculated",
+            "rateNote": "The specific rate depends on weed species, weed size and other label conditions.",
+            "limitsText": "Up to 82 fl oz (1.50 lb ai) per application and 246 fl oz (4.50 lb ai) per year. At most 3 applications a year at the top rate. The minimum interval for grape was not found on the label pages read.",
+            "harvestText": "14 days",
+            "entryText": "12 hours",
+            "patchAllowed": true,
+            "patchNote": null,
+            "source": "PDF pp 25-26",
+            "crossChecks": [
+              "Oregon State University wine grape guide (2026)"
+            ]
+          },
+          "reviewedDataSha256": "3781b68fd2b35b6f9d1589ff026a1a3d3148c8e53068642f1ffc781c97270fcf"
+        }
+      ],
+      "reviewedProductSha256": "f45ada4b3c36b4cdd67933f6f6f346004fcdf16085dcfd82c4367b3310906666"
+    },
+    {
+      "id": "alion_264_1106_20250519",
+      "activeIngredientKey": "indaziflam",
+      "name": "Alion",
+      "epaRegistration": "264-1106",
+      "ingredient": "Indaziflam 19.05%",
+      "formulation": "Suspension concentrate, 1.67 lb active ingredient / US gal",
+      "weedGroup": "GrassAndBroadleaf",
+      "labelAcceptedOn": "2025-05-19",
+      "labelUrl": "https://www3.epa.gov/pesticides/chem_search/ppls/000264-01106-20250519.pdf",
+      "productUrl": "https://www.cropscience.bayer.us/crop-protection/herbicide/alion-herbicide",
+      "currency": "ReferenceSnapshot",
+      "uses": [
+        {
+          "type": "ResidualGrapeWeeds",
+          "title": "Grapes: established-vine residual prevention",
+          "labelSection": "PDF pages 7 and 18, established grape use; reset/replant provisions on PDF pages 24-25; worker entry on PDF page 6",
+          "minimumEstablishedYears": 3,
+          "preharvestDays": 14,
+          "labelStates": [],
+          "purpose": "BeforeEmergence",
+          "restrictedEntryHours": 12,
+          "scenarioRules": [
+            {
+              "id": "alion-young-standard-use",
+              "field": "VineAge",
+              "operator": "In",
+              "values": [
+                "FirstYear",
+                "TwoYears"
+              ],
+              "effect": "Conflict",
+              "message": "This standard established-vine use requires at least 3 years after planting/transplanting. Separate reset/replant exceptions are not assessed here.",
+              "sourceSection": "PDF pages 7 and 18, crop establishment; PDF pages 24-25, separate reset/replant provisions"
+            },
+            {
+              "id": "alion-establishment-vigor",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "Confirm establishment time, normal growth, good vigor and any young replacement vines; the age answer alone is insufficient.",
+              "sourceSection": "PDF pages 7 and 18, crop-specific use directions"
+            },
+            {
+              "id": "alion-excluded-states",
+              "field": "State",
+              "operator": "In",
+              "values": [
+                "FL",
+                "GA"
+              ],
+              "effect": "Conflict",
+              "message": "The reviewed grape use excludes Florida and Georgia.",
+              "sourceSection": "PDF page 18, grape use restrictions"
+            },
+            {
+              "id": "alion-preemergence-only",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "This is prevention of new weeds, not control of the weeds already detected. No tank-mix partner is selected by the app.",
+              "sourceSection": "PDF pages 6 and 9, preemergence scope and emerged weeds"
+            },
+            {
+              "id": "alion-soil-roots",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "Confirm soil is not sand, gravel is below 20%, and at least 6 inches of soil separates the surface from the main roots.",
+              "sourceSection": "PDF page 18, grape soil and root-protection restrictions"
+            },
+            {
+              "id": "alion-application-history",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "Check soil, water, application-method, previous-treatment and seasonal-use restrictions against the exact container label.",
+              "sourceSection": "PDF pages 7-10 and 18, use directions and restrictions"
+            },
+            {
+              "id": "alion-stony-soil",
+              "field": "Soil",
+              "operator": "In",
+              "values": [
+                "Stony"
+              ],
+              "effect": "Conflict",
+              "message": "The reviewed label excludes soil with 20% or more gravel.",
+              "sourceSection": "PDF page 18, grape soil and root-protection restrictions"
+            },
+            {
+              "id": "alion-sand-soil",
+              "field": "Soil",
+              "operator": "In",
+              "values": [
+                "Sandy"
+              ],
+              "effect": "Check",
+              "message": "The reviewed label excludes sand. Confirm your soil is not sand.",
+              "sourceSection": "PDF page 18, grape soil and root-protection restrictions"
+            },
+            {
+              "id": "alion-ny-long-island",
+              "field": "State",
+              "operator": "In",
+              "values": [
+                "NY"
+              ],
+              "effect": "Check",
+              "message": "The reviewed product's New York registration prohibits sale and use in Nassau and Suffolk counties (Long Island). County has not been checked.",
+              "sourceSection": "State registry check 2026-11-08 (see docs/STATE_REGISTRATION_CHECK_20261108.md)"
+            },
+            {
+              "id": "alion-ny-restricted",
+              "field": "State",
+              "operator": "In",
+              "values": [
+                "NY"
+              ],
+              "effect": "Check",
+              "message": "New York classifies the registered product as restricted use. Check purchase and applicator requirements before relying on this option.",
+              "sourceSection": "State registry check 2026-11-08 (see docs/STATE_REGISTRATION_CHECK_20261108.md)"
+            }
+          ],
+          "applicationNotes": [
+            {
+              "text": "Residual preemergence treatment targets germinating listed weeds in established grape plantings. It does not remove existing weeds identified in the video.",
+              "sourceSection": "PDF pages 6, 9 and 18, product scope and grape directions"
+            },
+            {
+              "text": "The standard grape pattern requires at least three years after planting/transplanting with normal growth and good vigor. Reset/replant provisions are separate and are not verified here.",
+              "sourceSection": "PDF pages 7, 18 and 24-25, 2025 label"
+            },
+            {
+              "text": "Soil and root-depth eligibility, crop vigor, protection from crop contact, environmental safeguards and application history remain required. A detection result cannot verify those conditions.",
+              "sourceSection": "PDF pages 7-10 and 18, precautions and grape restrictions"
+            }
+          ],
+          "labelRates": {
+            "rateText": "3.5 to 5.0 fl oz per acre. Vines at least 3 years after planting.",
+            "ingredientUnit": "lb ai",
+            "ingredientMinPerAcre": "0.045",
+            "ingredientMaxPerAcre": "0.065",
+            "ingredientBasis": "Label",
+            "rateNote": null,
+            "limitsText": "Up to 5.0 fl oz (0.065 lb ai) per year, or per any 12 months. At least 90 days between applications.",
+            "harvestText": "14 days",
+            "entryText": "12 hours",
+            "patchAllowed": false,
+            "patchNote": "The label does not allow spot spraying around desired plants, so only a whole-strip amount is shown.",
+            "source": "PDF pp 6-7, 18",
+            "crossChecks": [
+              "Oregon State University wine grape guide (2026)",
+              "PNW Weed Management Handbook, vineyard section"
+            ]
+          },
+          "reviewedDataSha256": "29e0ed944134f3139e972f902ebb1a0c58c90a34a6ea250cbd26e13d10b7ab08"
+        }
+      ],
+      "reviewedProductSha256": "e40c6ecaff84c4819e3f0aab83e9b4254762ed46ee6386ffbbc82d29c18a00f9"
+    },
+    {
+      "id": "poast_7969_58",
+      "activeIngredientKey": "sethoxydim",
+      "name": "Poast",
+      "epaRegistration": "7969-58",
+      "ingredient": "Sethoxydim 18.0%",
+      "formulation": "Emulsifiable concentrate, 1.5 lb active ingredient / gal",
+      "weedGroup": "Grass",
+      "labelAcceptedOn": "2020-12-03",
+      "labelUrl": "https://www3.epa.gov/pesticides/chem_search/ppls/007969-00058-20201203.pdf",
+      "productUrl": "https://agriculture.basf.us/",
+      "currency": "ReferenceSnapshot",
+      "uses": [
+        {
+          "type": "GrapeGrassControl",
+          "title": "Grapes: emerged grass control",
+          "labelSection": "PDF page 24, Grape; pages 9-17, grass tables and application instructions",
+          "minimumEstablishedYears": null,
+          "preharvestDays": 50,
+          "restrictedEntryHours": 12,
+          "labelStates": [],
+          "purpose": "EmergedWeeds",
+          "scenarioRules": [
+            {
+              "id": "poast-species",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "Confirm a listed grass species, weed size and active growth. This reference does not control broadleaf weeds or sedges.",
+              "sourceSection": "PDF pages 9-17, use information and grass tables"
+            },
+            {
+              "id": "poast-history",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "Check previous applications, required additives and grape-specific annual limits. Do not graze or feed treated vineyard vegetation; the label's pomace/raisin-waste exception is separate.",
+              "sourceSection": "PDF pages 12-17 and 24, Grape"
+            }
+          ],
+          "applicationNotes": [
+            {
+              "text": "Foliar grass-control reference. The grape section permits ground application, not aerial application; follow the species-specific timing and additive directions.",
+              "sourceSection": "PDF pages 9-17 and 24"
+            }
+          ],
+          "labelRates": {
+            "rateText": "Up to 2.5 pt per acre. The label table sets the rate by grass species and height, for example 1.5 pt for western annual grasses. Ground application only.",
+            "ingredientUnit": "lb ai",
+            "ingredientMinPerAcre": null,
+            "ingredientMaxPerAcre": "0.47",
+            "ingredientBasis": "Calculated",
+            "rateNote": "The specific rate depends on weed species, weed size and other label conditions.",
+            "limitsText": "Up to 2.5 pt per application and 5.0 pt per year. At least 14 days between applications.",
+            "harvestText": "50 days",
+            "entryText": "12 hours",
+            "patchAllowed": true,
+            "patchNote": null,
+            "source": "PDF pp 13, 24",
+            "crossChecks": [
+              "Oregon State University wine grape guide (2026)",
+              "PNW Weed Management Handbook, vineyard section"
+            ]
+          },
+          "reviewedDataSha256": "0963eed5cab2cbaed8d71b0e3260ce668214ea9200266f377afc2b790ef09b13"
+        }
+      ],
+      "reviewedProductSha256": "8c4364aff4081485805cb375074bfdfcc2ec69dd0f00fd2849d228182385c871"
+    },
+    {
+      "id": "select_max_59639_132",
+      "activeIngredientKey": "clethodim",
+      "name": "Select Max",
+      "epaRegistration": "59639-132",
+      "ingredient": "Clethodim 12.6%",
+      "formulation": "V-10137 1 EC master reference; emulsifiable concentrate, 0.97 lb active ingredient / gal",
+      "weedGroup": "Grass",
+      "labelAcceptedOn": "2026-04-06",
+      "labelUrl": "https://www3.epa.gov/pesticides/chem_search/ppls/059639-00132-20260406.pdf",
+      "productUrl": "https://www.valent.com/products/select-max-herbicide-with-inside-technology",
+      "currency": "ReferenceSnapshot",
+      "uses": [
+        {
+          "type": "GrapeGrassControl",
+          "title": "Nonbearing grapes only: grass control",
+          "labelSection": "PDF page 74, Non-Bearing Fruit and Nut Crops",
+          "minimumEstablishedYears": null,
+          "preharvestDays": null,
+          "restrictedEntryHours": 24,
+          "labelStates": [],
+          "purpose": "EmergedWeeds",
+          "scenarioRules": [
+            {
+              "id": "clethodim-bearing",
+              "field": "Harvest",
+              "operator": "In",
+              "values": [
+                "Yes"
+              ],
+              "effect": "Conflict",
+              "message": "Harvest is expected: this reference is nonbearing-only and requires no fruit for at least one year after application. The harvest date has not been checked; do not infer eligibility.",
+              "sourceSection": "PDF page 74, nonbearing definition"
+            },
+            {
+              "id": "clethodim-nonbearing",
+              "field": "Harvest",
+              "operator": "In",
+              "values": [
+                "No",
+                "Unknown"
+              ],
+              "effect": "Check",
+              "message": "No harvest this season, or an unknown harvest plan, does not confirm at least one fruit-free year after application. Confirm the label-defined nonbearing status.",
+              "sourceSection": "PDF page 74, nonbearing definition"
+            },
+            {
+              "id": "clethodim-fruit-present",
+              "field": "VineStage",
+              "operator": "In",
+              "values": [
+                "FruitDevelopment"
+              ],
+              "effect": "Conflict",
+              "message": "The selected fruit-development stage conflicts with this nonbearing-only reference.",
+              "sourceSection": "PDF page 74, nonbearing definition"
+            },
+            {
+              "id": "clethodim-identity-species",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "Confirm the exact Select Max container directions, grass species and additives. This nonbearing section requires at least 14 days between applications and no more than 4 applications per acre per year; annual quantity limits also apply. Shared registration does not make brands interchangeable.",
+              "sourceSection": "PDF pages 3, 7-9 and 74, V-10137 1 EC master label; nonbearing application interval and annual limits on PDF page 74"
+            },
+            {
+              "id": "clethodim-ny-restricted",
+              "field": "State",
+              "operator": "In",
+              "values": [
+                "NY"
+              ],
+              "effect": "Check",
+              "message": "New York classifies the registered product as restricted use. Check purchase and applicator requirements before relying on this option.",
+              "sourceSection": "State registry check 2026-11-08 (see docs/STATE_REGISTRATION_CHECK_20261108.md)"
+            },
+            {
+              "id": "clethodim-ny-long-island-rate",
+              "field": "State",
+              "operator": "In",
+              "values": [
+                "NY"
+              ],
+              "effect": "Check",
+              "message": "On Long Island the New York registration limits use to 32 fl oz (0.25 lb ai) per acre per season.",
+              "sourceSection": "State registry check 2026-11-08 (see docs/STATE_REGISTRATION_CHECK_20261108.md)"
+            }
+          ],
+          "applicationNotes": [
+            {
+              "text": "Directed grass treatment at the plant base, not over the top. The reviewed nonbearing section excludes plants grown for rootstock and requires at least one fruit-free year; this is not an ordinary short harvest interval.",
+              "sourceSection": "PDF page 74"
+            }
+          ],
+          "labelRates": {
+            "rateText": "9 to 16 fl oz per acre. Non-bearing vines only.",
+            "ingredientUnit": "lb ai",
+            "ingredientMinPerAcre": "0.068",
+            "ingredientMaxPerAcre": "0.121",
+            "ingredientBasis": "Label",
+            "rateNote": null,
+            "limitsText": "Up to 16 fl oz per application and 64 fl oz (0.485 lb ai) per year. At least 14 days between applications, at most 4.",
+            "harvestText": "Not stated on the reviewed label (non-bearing vines only)",
+            "entryText": "24 hours",
+            "patchAllowed": true,
+            "patchNote": null,
+            "source": "PDF p 74",
+            "crossChecks": [
+              "Oregon State University wine grape guide (2026)",
+              "PNW Weed Management Handbook, vineyard section"
+            ]
+          },
+          "reviewedDataSha256": "b4f956ebdf16bb72c3cfe86e1f34e490a2e2d5e61fa3938019eea3faa76d099e"
+        }
+      ],
+      "reviewedProductSha256": "ba673c9ad5c65e432400886e8246e7a68868f3cd94714ba60138e1cf25795421"
+    },
+    {
+      "id": "shark_ew_279_3242",
+      "activeIngredientKey": "carfentrazone-ethyl",
+      "name": "Shark EW",
+      "epaRegistration": "279-3242",
+      "ingredient": "Carfentrazone-ethyl 21.3%",
+      "formulation": "AIM EW master reference, 1.9 lb active ingredient / gal",
+      "weedGroup": "Broadleaf",
+      "labelAcceptedOn": "2025-09-12",
+      "labelUrl": "https://www3.epa.gov/pesticides/chem_search/ppls/000279-03242-20250912.pdf",
+      "productUrl": "https://ag.fmc.com/us/en",
+      "currency": "ReferenceSnapshot",
+      "uses": [
+        {
+          "type": "DirectedGrapeWeeds",
+          "title": "Grapes: directed broadleaf control",
+          "labelSection": "PDF pages 40-41, small vine climbing fruit subgroup 13-07F",
+          "minimumEstablishedYears": null,
+          "preharvestDays": 3,
+          "restrictedEntryHours": 12,
+          "labelStates": [],
+          "purpose": "EmergedWeeds",
+          "scenarioRules": [
+            {
+              "id": "shark-young",
+              "field": "VineAge",
+              "operator": "In",
+              "values": [
+                "FirstYear",
+                "Mixed",
+                "Unknown"
+              ],
+              "effect": "Check",
+              "message": "Do not use on seedling or newly transplanted vines. Confirm transplant status, including replacements; year class alone does not verify establishment.",
+              "sourceSection": "PDF page 41, application precautions"
+            },
+            {
+              "id": "shark-crop-contact",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "Prevent spray contact with desirable fruit, green stems, leaves and blooms. Confirm listed broadleaf species, coverage and the exact container label. The reviewed grape use requires at least 14 days between applications; include preplant treatments when checking seasonal limits.",
+              "sourceSection": "PDF pages 40-41; AIM EW master, EPA-listed Shark EW alternate brand"
+            },
+            {
+              "id": "carfentrazone-state-registration",
+              "field": "State",
+              "operator": "In",
+              "values": [
+                "MI",
+                "NY",
+                "OR",
+                "PA",
+                "WA"
+              ],
+              "effect": "Review",
+              "message": "The reviewed label's product was not found in this state's product registry. Other carfentrazone products may be registered here. Check your own product's label: its rate per acre of product will differ.",
+              "sourceSection": "State registry checks 2026-11-08 and 2026-11-09 (see docs/STATE_REGISTRATION_CHECK_20261108.md)"
+            }
+          ],
+          "applicationNotes": [
+            {
+              "text": "Ground-only directed or hooded treatment in row middles or strips for emerged listed weeds. It does not provide residual prevention by itself. Sucker management is a separate use, not inferred from weed detections.",
+              "sourceSection": "PDF pages 40-41"
+            }
+          ],
+          "labelRates": {
+            "rateText": "Up to 2.0 fl oz per acre, set by weed species in the label table. Directed or hooded.",
+            "ingredientUnit": "lb ai",
+            "ingredientMinPerAcre": null,
+            "ingredientMaxPerAcre": "0.031",
+            "ingredientBasis": "Label",
+            "rateNote": "The specific rate depends on weed species, weed size and other label conditions.",
+            "limitsText": "Up to 2.0 fl oz per application and 7.9 fl oz (0.124 lb ai) per season. At least 14 days between applications.",
+            "harvestText": "3 days",
+            "entryText": "12 hours",
+            "patchAllowed": true,
+            "patchNote": null,
+            "source": "PDF pp 40-41",
+            "crossChecks": [
+              "Oregon State University wine grape guide (2026)",
+              "PNW Weed Management Handbook, vineyard section"
+            ]
+          },
+          "reviewedDataSha256": "c3881001e9da7afa65917fa1531694bc2a22364b5ff5629f3874acd076dfc0c0"
+        }
+      ],
+      "reviewedProductSha256": "584590aef98cb059a54c662c95d7c4ca8f44b5e3a09acb5774aa573621067e57"
+    },
+    {
+      "id": "weedar64_71368_1",
+      "activeIngredientKey": "2,4-D",
+      "name": "Weedar 64",
+      "epaRegistration": "71368-1",
+      "ingredient": "2,4-D dimethylamine salt 46.8%",
+      "formulation": "Amine liquid, 3.8 lb acid equivalent / gal",
+      "weedGroup": "Broadleaf",
+      "labelAcceptedOn": "2021-01-26",
+      "labelUrl": "https://www3.epa.gov/pesticides/chem_search/ppls/071368-00001-20210126.pdf",
+      "productUrl": "https://nufarm.com/uscrop/",
+      "currency": "ReferenceSnapshot",
+      "uses": [
+        {
+          "type": "DirectedGrapeWeeds",
+          "title": "CA / OR / WA: established-grape broadleaf reference",
+          "labelSection": "PDF page 12, Grape Vineyards; pages 4-6, drift restrictions",
+          "minimumEstablishedYears": 3,
+          "preharvestDays": 100,
+          "restrictedEntryHours": 48,
+          "labelStates": [
+            "CA",
+            "OR",
+            "WA"
+          ],
+          "purpose": "EmergedWeeds",
+          "scenarioRules": [
+            {
+              "id": "weedar-young",
+              "field": "VineAge",
+              "operator": "In",
+              "values": [
+                "FirstYear",
+                "TwoYears"
+              ],
+              "effect": "Conflict",
+              "message": "This grape reference requires vines established for at least three years.",
+              "sourceSection": "PDF page 12, Grape Vineyards"
+            },
+            {
+              "id": "weedar-before-bloom",
+              "field": "VineStage",
+              "operator": "In",
+              "values": [
+                "BudbreakToFlowering"
+              ],
+              "effect": "Conflict",
+              "message": "This reference is for the dormant season or after shatter following bloom, not the selected budbreak-to-flowering stage.",
+              "sourceSection": "PDF page 12, application timing"
+            },
+            {
+              "id": "weedar-timing",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "Confirm actual dormancy or completion of shatter after bloom, shoots not reaching the ground, and listed weed stage. Broad stage choices cannot establish those conditions.",
+              "sourceSection": "PDF page 12, application timing"
+            },
+            {
+              "id": "weedar-drift",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "Grapes are extremely sensitive to 2,4-D. Confirm hooded equipment, coarse droplets, drift/weather and local restrictions, and the one-application-per-crop-cycle limit. Do not substitute a different 2,4-D formulation.",
+              "sourceSection": "PDF pages 4-6 and 12"
+            },
+            {
+              "id": "weedar-market-label-review",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Review",
+              "message": "The compared marketed-product specimen has no grape-use directions, although the federal master includes them. This grape reference cannot establish permission for your container. Confirm a current label specifically covering vineyard use before relying on these conditions.",
+              "sourceSection": "EPA January 26, 2021 master, PDF page 12, Grape Vineyards; CDMS Weedar 64 RV012621 [12]A, https://www.cdms.net/ldat/ld08K005.pdf (compared October 20, 2026)"
+            }
+          ],
+          "applicationNotes": [
+            {
+              "text": "Narrow established-vine reference for listed broadleaf weeds, not a general broadleaf recommendation. The label limits this grape use to California, Oregon and Washington; no local authorization is inferred.",
+              "sourceSection": "PDF page 12"
+            }
+          ],
+          "reviewedDataSha256": "138de300f344187e5636f133c4afe2152ed1114faf410c4a39e39f27bab5d40b"
+        }
+      ],
+      "reviewedProductSha256": "dea494f3dfbc3114571d77434014452d68c46ba404e4a5a607f9823cecd16866"
+    },
+    {
+      "id": "powermax3_524_659",
+      "activeIngredientKey": "glyphosate",
+      "name": "Roundup PowerMAX 3",
+      "epaRegistration": "524-659",
+      "ingredient": "Glyphosate potassium salt 51.2%",
+      "formulation": "MON 301108 master snapshot, 4.8 lb glyphosate acid equivalent / gal",
+      "weedGroup": "GrassAndBroadleaf",
+      "labelAcceptedOn": "2024-12-13",
+      "labelUrl": "https://www3.epa.gov/pesticides/chem_search/ppls/000524-00659-20241213.pdf",
+      "productUrl": "https://www.cropscience.bayer.us/",
+      "currency": "ReferenceSnapshot",
+      "uses": [
+        {
+          "type": "DirectedGrapeWeeds",
+          "title": "Grapes: directed emerged-weed reference",
+          "labelSection": "PDF pages 46-50, sections 10.0 and 10.1",
+          "minimumEstablishedYears": null,
+          "preharvestDays": 14,
+          "restrictedEntryHours": 4,
+          "labelStates": [],
+          "purpose": "EmergedWeeds",
+          "scenarioRules": [
+            {
+              "id": "glyphosate-identity",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "This is the EPA 524-659 snapshot. The EPA listing records subsequent registration transfers; verify the actual container registration and current directions rather than carrying this snapshot across products.",
+              "sourceSection": "EPA PPLS 524-659 transfer history; PDF pages 1-3"
+            },
+            {
+              "id": "glyphosate-crop-contact",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "Protect desirable shoots, canes, foliage and bark from contact or drift. Confirm vine protection, application equipment, weed species/resistance and application history.",
+              "sourceSection": "PDF pages 46-50, sections 10.0 and 10.1"
+            },
+            {
+              "id": "glyphosate-ca-revision-review",
+              "field": "State",
+              "operator": "In",
+              "values": [
+                "CA"
+              ],
+              "effect": "Review",
+              "message": "California acceptance of the exact label revision needs confirmation. The compared newer specimen was listed as pending California; a federal label or an older accepted revision does not establish acceptance of a newer one.",
+              "sourceSection": "CDMS Roundup PowerMAX 3 listing: 241213E 06/25 (Pending CA,NY), https://www.cdms.net/ldat/ld0RF012.pdf; listing checked October 20, 2026. This is a revision check, not a state-registration determination."
+            }
+          ],
+          "applicationNotes": [
+            {
+              "text": "Systemic postemergence reference, not residual weed prevention. Exact timing, method and resistance requirements must be checked; detected monocot/dicot classes do not establish susceptibility.",
+              "sourceSection": "PDF pages 14-16 and 46-50"
+            }
+          ],
+          "labelRates": {
+            "rateText": "10 fl oz to 3.125 qt per acre. The label sets the rate by annual or perennial weeds.",
+            "ingredientUnit": "lb ae",
+            "ingredientMinPerAcre": "0.375",
+            "ingredientMaxPerAcre": "3.75",
+            "ingredientBasis": "Calculated",
+            "rateNote": "The specific rate depends on weed species, weed size and other label conditions.",
+            "limitsText": "Up to 6.75 qt (8 lb ae) per year. At least 14 days between applications.",
+            "harvestText": "14 days",
+            "entryText": "4 hours",
+            "patchAllowed": true,
+            "patchNote": null,
+            "source": "PDF pp 47, 50",
+            "crossChecks": [
+              "Oregon State University wine grape guide (2026): harvest and re-entry intervals only"
+            ]
+          },
+          "reviewedDataSha256": "f3e72244b813f6d43f27ca232de6b164eb58c1a9472ab945a0eaa1d79bdf7659"
+        }
+      ],
+      "reviewedProductSha256": "b8bd20d430b01b182223b06ca5b1892dd961233fc6e36d50425d60f56f80f836"
+    },
+    {
+      "id": "gramoxone3lb_100_1652",
+      "activeIngredientKey": "paraquat",
+      "name": "Gramoxone 3LB",
+      "epaRegistration": "100-1652",
+      "ingredient": "Paraquat dichloride 43.9%",
+      "formulation": "Soluble concentrate, 3.0 lb paraquat cation / gal; not Gramoxone SL 2.0",
+      "weedGroup": "GrassAndBroadleaf",
+      "labelAcceptedOn": "2022-08-24",
+      "labelUrl": "https://www3.epa.gov/pesticides/chem_search/ppls/000100-01652-20220824.pdf",
+      "productUrl": "https://www.syngenta-us.com/",
+      "currency": "ReferenceSnapshot",
+      "uses": [
+        {
+          "type": "DirectedGrapeWeeds",
+          "title": "Grapes: restricted-use directed reference",
+          "labelSection": "PDF page 61, section 8.17; pages 10-20, safety and product restrictions",
+          "minimumEstablishedYears": null,
+          "preharvestDays": null,
+          "restrictedEntryHours": 48,
+          "labelStates": [],
+          "purpose": "EmergedWeeds",
+          "scenarioRules": [
+            {
+              "id": "paraquat-certification",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "RESTRICTED USE: only appropriately certified applicators who meet the label's paraquat-specific training and handling requirements may use this product. Certification, training, packaging and PPE have not been verified.",
+              "sourceSection": "PDF pages 10-20, front-panel restriction and sections 2 and 6.1"
+            },
+            {
+              "id": "paraquat-crop-contact",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "Confirm listed weeds, crop shielding/wraps, application history and worker protection. Do not contact desirable green stems, fruit or foliage; do not graze or feed treated cover crops.",
+              "sourceSection": "PDF page 61, section 8.17"
+            },
+            {
+              "id": "paraquat-harvest",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "The reviewed grape section says harvest at normal crop maturity. This is not encoded as a zero-day harvest interval or permission for immediate entry; the 48-hour REI and other restrictions still apply.",
+              "sourceSection": "PDF pages 14 and 61, agricultural use requirements and section 8.17"
+            },
+            {
+              "id": "paraquat-state-registration",
+              "field": "State",
+              "operator": "In",
+              "values": [
+                "CA"
+              ],
+              "effect": "Review",
+              "message": "The reviewed label's product is inactive in this state's product registry (since 2026-04-01). Another paraquat product may be registered. Check your own product's label: its rate per acre of product will differ.",
+              "sourceSection": "State registry check 2026-11-08 (see docs/STATE_REGISTRATION_CHECK_20261108.md)"
+            }
+          ],
+          "applicationNotes": [
+            {
+              "text": "High-hazard contact-herbicide reference for directed grape applications only. The separate California dormant aerial use is not assessed here. The formulation and safety requirements must not be borrowed from the old SL 2.0 matrix entry.",
+              "sourceSection": "PDF pages 10-20, 61 and 127"
+            }
+          ],
+          "labelRates": {
+            "rateText": "1.7 to 2.7 pt per acre, directed spray. Suckers no more than 8 in.",
+            "ingredientUnit": "lb cation",
+            "ingredientMinPerAcre": "0.64",
+            "ingredientMaxPerAcre": "1.01",
+            "ingredientBasis": "Calculated",
+            "rateNote": null,
+            "limitsText": "Up to 2.7 pt per application and 13.3 pt per year, no more than 5.0 lb cation per year. At least 7 days between applications, at most 5.",
+            "harvestText": "Harvest at normal crop maturity; the label gives no day count",
+            "entryText": "48 hours",
+            "patchAllowed": true,
+            "patchNote": null,
+            "source": "PDF p 61",
+            "crossChecks": [
+              "PNW Weed Management Handbook, vineyard section: rate only (the Oregon State guide lists a 24-hour re-entry interval)"
+            ]
+          },
+          "reviewedDataSha256": "82c23157719c884e1375e64225cb88bce96e070592a434be3865048ea218a5b4"
+        }
+      ],
+      "reviewedProductSha256": "c4345f3ce428b5857ef9316a1b0ce8cb98eed9243429810dec4341960ad1757a"
+    },
+    {
+      "id": "surflan_as_70506_43",
+      "activeIngredientKey": "oryzalin",
+      "name": "Surflan A.S.",
+      "epaRegistration": "70506-43",
+      "ingredient": "Oryzalin 40.4%",
+      "formulation": "Aqueous suspension, 4 lb active ingredient / gal",
+      "weedGroup": "GrassAndBroadleaf",
+      "labelAcceptedOn": "2014-05-21",
+      "labelUrl": "https://www3.epa.gov/pesticides/chem_search/ppls/070506-00043-20140521.pdf",
+      "productUrl": "https://www.upl-ltd.com/us",
+      "currency": "ReferenceSnapshot",
+      "uses": [
+        {
+          "type": "ResidualGrapeWeeds",
+          "title": "Grapes: residual weed prevention",
+          "labelSection": "PDF pages 7-12, general restrictions and tree/vine crop use",
+          "minimumEstablishedYears": null,
+          "preharvestDays": null,
+          "restrictedEntryHours": 24,
+          "labelStates": [],
+          "purpose": "BeforeEmergence",
+          "scenarioRules": [
+            {
+              "id": "surflan-preemergence",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "This reference prevents listed weeds germinating from seed; it does not control weeds already detected, or established rhizome/root growth.",
+              "sourceSection": "PDF pages 7 and 11"
+            },
+            {
+              "id": "surflan-soil-water",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "Confirm soil organic matter, settled transplant soil, activation water and application history. The label excludes soils with more than 5% organic matter; no soil or irrigation suitability is inferred.",
+              "sourceSection": "PDF pages 7-8 and 11-12"
+            },
+            {
+              "id": "surflan-harvest",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "No numeric grape harvest interval is encoded for this snapshot. Check the exact container's harvest, worker-entry and use requirements; missing data is not a zero-day interval.",
+              "sourceSection": "PDF pages 7-12, crop-specific use directions"
+            },
+            {
+              "id": "surflan-current-specimen-review",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Review",
+              "message": "A current matching marketed-product specimen was not located in this comparison. This historical reference is not verified for your product. Confirm the current container, registration and grape directions; absence from the search does not mean the ingredient is prohibited.",
+              "sourceSection": "EPA May 21, 2014 snapshot; CDMS Advanced Search, herbicide product list filtered by Surflan, no match on October 20, 2026, https://www.cdms.net/Label-Database/Advanced-Search"
+            },
+            {
+              "id": "oryzalin-state-registration",
+              "field": "State",
+              "operator": "In",
+              "values": [
+                "WA"
+              ],
+              "effect": "Review",
+              "message": "The reviewed label's product was not found in this state's product registry. Other oryzalin products may be registered here. Check your own product's label: its rate per acre of product will differ.",
+              "sourceSection": "State registry check 2026-11-08 (see docs/STATE_REGISTRATION_CHECK_20261108.md)"
+            }
+          ],
+          "applicationNotes": [
+            {
+              "text": "Bearing/nonbearing grape soil-surface prevention reference. Existing weeds must be controlled separately; confirm the permitted application/activation method rather than assuming every irrigation system is suitable.",
+              "sourceSection": "PDF pages 10-12 and 14-16"
+            }
+          ],
+          "labelRates": {
+            "rateText": "2, 4 or 6 qt per acre, by how long control should last (2 to 4 months, 6 to 8 months, 8 to 12 months).",
+            "ingredientUnit": "lb ai",
+            "ingredientMinPerAcre": "2.0",
+            "ingredientMaxPerAcre": "6.0",
+            "ingredientBasis": "Calculated",
+            "rateNote": null,
+            "limitsText": "Up to 12 qt (12 lb ai) per year. At least 2.5 months between applications. A single-application maximum was not found on the label pages read.",
+            "harvestText": "Not stated on the reviewed label",
+            "entryText": "24 hours",
+            "patchAllowed": true,
+            "patchNote": null,
+            "source": "PDF pp 6, 11",
+            "crossChecks": []
+          },
+          "reviewedDataSha256": "a658d012d4786eae9e4c5b3d120e9e84f9c453e61b3445c2da178e77c29ab11c"
+        }
+      ],
+      "unregisteredStates": [
+        "NY",
+        "OR",
+        "PA"
+      ],
+      "reviewedProductSha256": "3e187371f6f9c5ac314873764a19cb3db43bfd1bf4931de4c91954b43e1447ea"
+    },
+    {
+      "id": "prowl_h2o_241_418",
+      "activeIngredientKey": "pendimethalin",
+      "name": "Prowl H2O",
+      "epaRegistration": "241-418",
+      "ingredient": "Pendimethalin 38.7%",
+      "formulation": "Aqueous capsule suspension, 3.8 lb active ingredient / gal",
+      "weedGroup": "GrassAndBroadleaf",
+      "labelAcceptedOn": "2024-09-25",
+      "labelUrl": "https://www3.epa.gov/pesticides/chem_search/ppls/000241-00418-20240925.pdf",
+      "productUrl": "https://agriculture.basf.us/",
+      "currency": "ReferenceSnapshot",
+      "uses": [
+        {
+          "type": "ResidualGrapeWeeds",
+          "title": "Grapes: residual weed prevention",
+          "labelSection": "PDF page 21, Bearing and Nonbearing Grape",
+          "minimumEstablishedYears": null,
+          "preharvestDays": 21,
+          "restrictedEntryHours": 24,
+          "labelStates": [],
+          "purpose": "BeforeEmergence",
+          "scenarioRules": [
+            {
+              "id": "prowl-preemergence",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "Apply before germination of listed weeds; this is not control of weeds already detected. Confirm activation and permitted irrigation/equipment. The reviewed grape use requires at least 30 days between sequential applications; annual quantity limits also apply.",
+              "sourceSection": "PDF pages 7-15 and 21"
+            },
+            {
+              "id": "prowl-new-transplants",
+              "field": "VineAge",
+              "operator": "In",
+              "values": [
+                "FirstYear",
+                "Mixed",
+                "Unknown"
+              ],
+              "effect": "Check",
+              "message": "For new transplants, soil must be settled with no cracks. Prevent root contact with treated soil and spray contact with buds/leaves; age alone does not verify this.",
+              "sourceSection": "PDF page 21, nonbearing grape directions"
+            },
+            {
+              "id": "prowl-method",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "Do not apply over vines with leaves, buds or fruit, or by air. The later 2026 Navajo Nation onion supplement does not change this reviewed grape reference.",
+              "sourceSection": "PDF page 21; EPA August 19, 2026 onion-only supplemental notice"
+            },
+            {
+              "id": "prowl-ca-revision",
+              "field": "State",
+              "operator": "In",
+              "values": [
+                "CA"
+              ],
+              "effect": "Check",
+              "message": "Check the California-specific container revision. Separate California and national specimens were listed; their revision dates cannot be used interchangeably as proof of local acceptance.",
+              "sourceSection": "CDMS Prowl H2O listing: NVA 2024-04-0195-0343 (CA) and NVA 2025-04-0195-0070, checked October 20, 2026, https://www.cdms.net/Label-Database/Advanced-Search; grape directions independently checked in EPA September 25, 2024 snapshot, PDF page 21"
+            }
+          ],
+          "applicationNotes": [
+            {
+              "text": "The reviewed grape section has separate bearing and nonbearing directions. It is not limited by the expired supplemental harvest reduction cited in the old matrix; use the current exact container directions.",
+              "sourceSection": "PDF page 21"
+            }
+          ],
+          "labelRates": {
+            "rateText": "2.1 to 6.3 qt per acre, by weed program and infestation.",
+            "ingredientUnit": "lb ai",
+            "ingredientMinPerAcre": "2.0",
+            "ingredientMaxPerAcre": "6.0",
+            "ingredientBasis": "Calculated",
+            "rateNote": null,
+            "limitsText": "Up to 6.3 qt per year. Single or sequential applications at least 30 days apart.",
+            "harvestText": "21 days",
+            "entryText": "24 hours",
+            "patchAllowed": true,
+            "patchNote": null,
+            "source": "PDF p 21",
+            "crossChecks": [
+              "PNW Weed Management Handbook, vineyard section"
+            ]
+          },
+          "reviewedDataSha256": "393eeef4ff422e45f2d8123c7376dd210843a197ecf28be388d42f329de1e501"
+        }
+      ],
+      "reviewedProductSha256": "91e3b60fae75b57ee0c14b1f9946470a5c88ddda743b245fe357eff51d33f628"
+    },
+    {
+      "id": "trellis_sc_62719_659",
+      "activeIngredientKey": "isoxaben",
+      "name": "Trellis SC",
+      "epaRegistration": "62719-659",
+      "ingredient": "Isoxaben 40.0%",
+      "formulation": "Suspension concentrate, 4.16 lb active ingredient / gal",
+      "weedGroup": "Broadleaf",
+      "labelAcceptedOn": "2020-05-18",
+      "labelUrl": "https://www3.epa.gov/pesticides/chem_search/ppls/062719-00659-20200518.pdf",
+      "productUrl": "https://www.corteva.us/",
+      "currency": "ReferenceSnapshot",
+      "uses": [
+        {
+          "type": "ResidualGrapeWeeds",
+          "title": "Grapes: bearing-vine broadleaf prevention reference",
+          "labelSection": "PDF page 22, small fruit vine climbing subgroup 13-07F; pages 11-12, general directions",
+          "minimumEstablishedYears": null,
+          "preharvestDays": 60,
+          "restrictedEntryHours": 12,
+          "labelStates": [],
+          "purpose": "BeforeEmergence",
+          "scenarioRules": [
+            {
+              "id": "trellis-preemergence",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "This is prevention of listed broadleaf weeds before germination, not control of established weeds or rhizome/root regrowth.",
+              "sourceSection": "PDF page 11, product information"
+            },
+            {
+              "id": "trellis-planting-water",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "Confirm soil has settled after transplanting, no cracks remain, activation water is available and previous applications meet crop-year limits. Do not apply by air or through irrigation systems.",
+              "sourceSection": "PDF pages 11-12 and 22"
+            },
+            {
+              "id": "trellis-nonbearing",
+              "field": "Harvest",
+              "operator": "In",
+              "values": [
+                "No",
+                "Unknown"
+              ],
+              "effect": "Check",
+              "message": "Separate nonbearing directions require at least one fruit-free year and exclude commercial production nurseries. No harvest this season does not establish those conditions; this assessed pattern is the bearing-grape section.",
+              "sourceSection": "PDF page 19, nonbearing small fruit; page 22, bearing small fruit"
+            }
+          ],
+          "applicationNotes": [
+            {
+              "text": "Ground-banded soil treatment on each side of the vine row. Confirm the exact bearing/nonbearing pattern, incorporation/activation directions and crop protections on the container label.",
+              "sourceSection": "PDF pages 19 and 22"
+            }
+          ],
+          "labelRates": {
+            "rateText": "16 to 31 fl oz per acre, banded on each side of the vine rows.",
+            "ingredientUnit": "lb ai",
+            "ingredientMinPerAcre": "0.52",
+            "ingredientMaxPerAcre": "1.00",
+            "ingredientBasis": "Calculated",
+            "rateNote": null,
+            "limitsText": "Up to 31 fl oz (1.00 lb ai) per crop year, at most 2 applications. The minimum interval between applications was not found on the label pages read.",
+            "harvestText": "60 days",
+            "entryText": "12 hours",
+            "patchAllowed": true,
+            "patchNote": null,
+            "source": "PDF p 22",
+            "crossChecks": [
+              "Oregon State University wine grape guide (2026)",
+              "PNW Weed Management Handbook, vineyard section"
+            ]
+          },
+          "reviewedDataSha256": "b224591662ba033b7420641433de21278ec0e6bd73621eac8007930b844eef83"
+        }
+      ],
+      "unregisteredStates": [
+        "NY"
+      ],
+      "reviewedProductSha256": "f17b797e75150cdcc4a1402491df5775b66c8b3e3642077c1f68b82f91d99371"
+    },
+    {
+      "id": "chateau_sw_59639_99",
+      "activeIngredientKey": "flumioxazin",
+      "name": "Chateau SW",
+      "epaRegistration": "59639-99",
+      "ingredient": "Flumioxazin 51.0%",
+      "formulation": "Valor master-label dry-granule reference; not Chateau EZ liquid",
+      "weedGroup": "GrassAndBroadleaf",
+      "labelAcceptedOn": "2026-09-17",
+      "labelUrl": "https://www3.epa.gov/pesticides/chem_search/ppls/059639-00099-20260917.pdf",
+      "productUrl": "https://www.valent.com/",
+      "currency": "ReferenceSnapshot",
+      "uses": [
+        {
+          "type": "ResidualGrapeWeeds",
+          "title": "Grapes: residual prevention reference",
+          "labelSection": "PDF pages 66-69, grape restrictions and application directions",
+          "minimumEstablishedYears": null,
+          "preharvestDays": 60,
+          "restrictedEntryHours": 12,
+          "labelStates": [],
+          "purpose": "BeforeEmergence",
+          "scenarioRules": [
+            {
+              "id": "chateau-young",
+              "field": "VineAge",
+              "operator": "In",
+              "values": [
+                "FirstYear",
+                "Mixed",
+                "Unknown"
+              ],
+              "effect": "Check",
+              "message": "Grapes established less than two years require the label's trellis-height or nonporous protection condition. Confirm young replacements and root depth; this is not a blanket young-vine approval.",
+              "sourceSection": "PDF page 68, grape precautions"
+            },
+            {
+              "id": "chateau-grape-type",
+              "field": "GrapeType",
+              "operator": "In",
+              "values": [
+                "Unknown"
+              ],
+              "effect": "Check",
+              "message": "Confirm grape type. Table grapes have a final-harvest-to-budbreak window; juice, raisin and wine grapes require shielding during the stated growing-season window. These types were not asked.",
+              "sourceSection": "PDF page 68, juice/raisin/wine and table-grape precautions"
+            },
+            {
+              "id": "chateau-soil-dust",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "Confirm soil texture, activation, crop-contact/dust protection, nearby sensitive crops and application history. Do not mow treated areas between budbreak and final harvest.",
+              "sourceSection": "PDF pages 66-69, restrictions and precautions"
+            },
+            {
+              "id": "chateau-identity",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "This is the Valor master snapshot for EPA 59639-99, which lists Chateau SW as an alternate brand. Confirm the actual Chateau SW container directions; do not substitute a liquid formulation.",
+              "sourceSection": "PDF pages 1-3; EPA PPLS alternate-brand listing"
+            },
+            {
+              "id": "chateau-table-window",
+              "field": "GrapeType",
+              "operator": "In",
+              "values": [
+                "Table"
+              ],
+              "effect": "Check",
+              "message": "Table grapes: the reviewed label allows use only from final harvest to bud break.",
+              "sourceSection": "PDF page 68, juice/raisin/wine and table-grape precautions"
+            },
+            {
+              "id": "chateau-shielded",
+              "field": "GrapeType",
+              "operator": "In",
+              "values": [
+                "Wine",
+                "Raisin",
+                "Juice"
+              ],
+              "effect": "Check",
+              "message": "Wine, raisin and juice grapes: after bud break, use only with shielded equipment.",
+              "sourceSection": "PDF page 68, juice/raisin/wine and table-grape precautions"
+            }
+          ],
+          "applicationNotes": [
+            {
+              "text": "This assessed pattern is residual prevention, not an automatic treatment of the detected weeds. Grapes must be trellised, staked or free-standing; protect foliage and green bark and check special own-rooted planting precautions.",
+              "sourceSection": "PDF pages 68-69"
+            }
+          ],
+          "labelRates": {
+            "rateText": "6 to 12 oz per acre, before or after weeds emerge.",
+            "ingredientUnit": "lb ai",
+            "ingredientMinPerAcre": "0.191",
+            "ingredientMaxPerAcre": "0.383",
+            "ingredientBasis": "Label",
+            "rateNote": null,
+            "limitsText": "Up to 12 oz per application and 24 oz (0.765 lb ai) per year. At least 30 days between applications.",
+            "harvestText": "60 days",
+            "entryText": "12 hours",
+            "patchAllowed": true,
+            "patchNote": null,
+            "source": "PDF pp 66-69",
+            "crossChecks": [
+              "Oregon State University wine grape guide (2026)",
+              "PNW Weed Management Handbook, vineyard section"
+            ]
+          },
+          "reviewedDataSha256": "48d799241e7d21834fe940d703f7fc8a2de4d1068e52ccc8a7911ccb7e1e116f"
+        }
+      ],
+      "reviewedProductSha256": "d3ba4ea2dc556953845b0b21f2be8ea399c214148e5ce344a1e986db38842aa8"
+    },
+    {
+      "id": "princep4l_100_526",
+      "activeIngredientKey": "simazine",
+      "name": "Princep 4L",
+      "epaRegistration": "100-526",
+      "ingredient": "Simazine 41.9%",
+      "formulation": "Liquid suspension, 4 lb active ingredient / gal",
+      "weedGroup": "GrassAndBroadleaf",
+      "labelAcceptedOn": "2022-12-22",
+      "labelUrl": "https://www3.epa.gov/pesticides/chem_search/ppls/000100-00526-20221222.pdf",
+      "productUrl": "https://www.syngenta-us.com/",
+      "currency": "ReferenceSnapshot",
+      "uses": [
+        {
+          "type": "ResidualGrapeWeeds",
+          "title": "Established grapes: residual prevention",
+          "labelSection": "PDF pages 23-24, GRAPES",
+          "minimumEstablishedYears": 3,
+          "preharvestDays": null,
+          "restrictedEntryHours": 12,
+          "labelStates": [],
+          "purpose": "BeforeEmergence",
+          "scenarioRules": [
+            {
+              "id": "simazine-young",
+              "field": "VineAge",
+              "operator": "In",
+              "values": [
+                "FirstYear",
+                "TwoYears"
+              ],
+              "effect": "Conflict",
+              "message": "The grape precautions require at least 36 months of establishment. Younger vines conflict with this reference.",
+              "sourceSection": "PDF page 24, crop injury precautions"
+            },
+            {
+              "id": "simazine-growing",
+              "field": "VineStage",
+              "operator": "In",
+              "values": [
+                "FloweringToFruitSet",
+                "FruitDevelopment"
+              ],
+              "effect": "Conflict",
+              "message": "The reviewed grape use window is after harvest through early spring, not the selected flowering/fruit-development stage.",
+              "sourceSection": "PDF page 23, application timing"
+            },
+            {
+              "id": "simazine-timing-soil",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "Confirm actual seasonal timing, soil texture, irrigation and groundwater/local restrictions. Avoid sand, sandy loam and loamy sand; verify the one-application-per-calendar-year limit.",
+              "sourceSection": "PDF pages 23-24"
+            },
+            {
+              "id": "simazine-harvest",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "No numeric grape harvest interval is encoded. The seasonal window, worker-entry interval and exact container requirements still apply; this is not zero-day permission.",
+              "sourceSection": "PDF pages 10 and 23-24"
+            },
+            {
+              "id": "simazine-sandy-soil",
+              "field": "Soil",
+              "operator": "In",
+              "values": [
+                "Sandy"
+              ],
+              "effect": "Conflict",
+              "message": "The reviewed label says to avoid sand, loamy sand and sandy loam soils.",
+              "sourceSection": "PDF pages 23-24"
+            },
+            {
+              "id": "simazine-ny-long-island",
+              "field": "State",
+              "operator": "In",
+              "values": [
+                "NY"
+              ],
+              "effect": "Check",
+              "message": "The reviewed product's New York registration prohibits sale and use in Nassau and Suffolk counties (Long Island). County has not been checked.",
+              "sourceSection": "State registry check 2026-11-08 (see docs/STATE_REGISTRATION_CHECK_20261108.md)"
+            },
+            {
+              "id": "simazine-ny-restricted",
+              "field": "State",
+              "operator": "In",
+              "values": [
+                "NY"
+              ],
+              "effect": "Check",
+              "message": "New York classifies the registered product as restricted use. Check purchase and applicator requirements before relying on this option.",
+              "sourceSection": "State registry check 2026-11-08 (see docs/STATE_REGISTRATION_CHECK_20261108.md)"
+            }
+          ],
+          "applicationNotes": [
+            {
+              "text": "Soil-directed residual reference for listed weeds, not an automatic emerged-weed treatment. Avoid fruit, foliage, stems and trunk contact; mechanically pressurized handguns are restricted to spot treatments.",
+              "sourceSection": "PDF pages 23-24"
+            }
+          ],
+          "labelRates": {
+            "rateText": "2 to 4 qt per acre, after harvest through early spring. Vines established 36 months or more.",
+            "ingredientUnit": "lb ai",
+            "ingredientMinPerAcre": "2.0",
+            "ingredientMaxPerAcre": "4.0",
+            "ingredientBasis": "Label",
+            "rateNote": null,
+            "limitsText": "Up to 4 qt (4 lb ai) per calendar year, one application a year.",
+            "harvestText": "Not stated on the reviewed label",
+            "entryText": "12 hours",
+            "patchAllowed": true,
+            "patchNote": null,
+            "source": "PDF pp 23-24",
+            "crossChecks": [
+              "Oregon State University wine grape guide (2026)",
+              "PNW Weed Management Handbook, vineyard section"
+            ]
+          },
+          "reviewedDataSha256": "a265d98b1af0786744942056875345ea6b2266922af7e1459da5b66dc4a26948"
+        }
+      ],
+      "reviewedProductSha256": "adeb470f0e2e9f53c4fc05a9ef39e6645f706fdf16ce76d49dc7739a23036fb2"
+    },
+    {
+      "id": "matrix_sg_352_768",
+      "activeIngredientKey": "rimsulfuron",
+      "name": "Matrix SG",
+      "epaRegistration": "352-768",
+      "ingredient": "Rimsulfuron 25.0%",
+      "formulation": "Water-soluble granule; not the Matrix FNV formulation",
+      "weedGroup": "GrassAndBroadleaf",
+      "labelAcceptedOn": "2023-01-24",
+      "labelUrl": "https://www3.epa.gov/pesticides/chem_search/ppls/000352-00768-20230124.pdf",
+      "productUrl": "https://www.corteva.us/",
+      "currency": "ReferenceSnapshot",
+      "uses": [
+        {
+          "type": "DirectedGrapeWeeds",
+          "title": "Established grapes: pre- and early postemergence reference",
+          "labelSection": "PDF page 14, small vine climbing fruit table; pages 22-24, crop directions",
+          "minimumEstablishedYears": 1,
+          "preharvestDays": 14,
+          "restrictedEntryHours": 4,
+          "labelStates": [],
+          "purpose": "BeforeAndAfterEmergence",
+          "scenarioRules": [
+            {
+              "id": "matrix-first-season",
+              "field": "VineAge",
+              "operator": "In",
+              "values": [
+                "FirstYear"
+              ],
+              "effect": "Conflict",
+              "message": "This reference requires at least one full completed growing season. A first-year planting does not satisfy that requirement.",
+              "sourceSection": "PDF page 22, crop establishment"
+            },
+            {
+              "id": "matrix-vigor",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "Confirm one full growing season and good crop health/vigor, listed weed species and stage, activation water, application history and required additives. Current year class is not a planting-date check.",
+              "sourceSection": "PDF pages 22-24"
+            },
+            {
+              "id": "matrix-pattern",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "Confirm broadcast versus banded treatment and their different application limits/intervals. The separate pomegranate/tropical-fruit supplement bundled in this PDF is not used to assess grapes.",
+              "sourceSection": "PDF pages 14 and 22-24; separate supplement PDF pages 52-58"
+            }
+          ],
+          "applicationNotes": [
+            {
+              "text": "Uniform orchard/vineyard floor or directed band reference for listed weeds. Residual activation and early postemergence requirements differ; mono/dicot detection does not confirm efficacy or resistance status.",
+              "sourceSection": "PDF pages 22-25"
+            }
+          ],
+          "labelRates": {
+            "rateText": "4 oz per acre in one broadcast application, or 2 banded applications at a 50% band or less. Vines established one full season.",
+            "ingredientUnit": "lb ai",
+            "ingredientMinPerAcre": "0.0625",
+            "ingredientMaxPerAcre": "0.0625",
+            "ingredientBasis": "Label",
+            "rateNote": null,
+            "limitsText": "4 oz (0.0625 lb ai) per year. At least 30 days between banded applications.",
+            "harvestText": "14 days",
+            "entryText": "4 hours",
+            "patchAllowed": true,
+            "patchNote": null,
+            "source": "PDF pp 14, 22",
+            "crossChecks": [
+              "PNW Weed Management Handbook, vineyard section"
+            ]
+          },
+          "reviewedDataSha256": "26b2045602b9df21b03d096913f04e0549ca781922da5acf8c0d1694bd912941"
+        }
+      ],
+      "reviewedProductSha256": "aceb5e379f440c166affd9f6c8f3a58145ee4a15456c74694c9585ab48e77b59"
+    },
+    {
+      "id": "devrinol50df_70506_36",
+      "activeIngredientKey": "napropamide",
+      "name": "Devrinol 50-DF",
+      "epaRegistration": "70506-36",
+      "ingredient": "Napropamide 50.0%",
+      "formulation": "Dry flowable selective herbicide; not an ornamental-only formulation",
+      "weedGroup": "GrassAndBroadleaf",
+      "labelAcceptedOn": "2024-04-02",
+      "labelUrl": "https://www3.epa.gov/pesticides/chem_search/ppls/070506-00036-20240402.pdf",
+      "productUrl": "https://www.upl-ltd.com/us",
+      "currency": "ReferenceSnapshot",
+      "uses": [
+        {
+          "type": "ResidualGrapeWeeds",
+          "title": "Grapes: residual weed prevention",
+          "labelSection": "PDF page 21, tree nut and vine crops; pages 7-8, incorporation/activation",
+          "minimumEstablishedYears": null,
+          "preharvestDays": 70,
+          "restrictedEntryHours": 24,
+          "labelStates": [],
+          "purpose": "BeforeEmergence",
+          "scenarioRules": [
+            {
+              "id": "devrinol-preemergence",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "Use requires a weed-free soil surface. This reference prevents listed weeds; it is not control of weeds already detected.",
+              "sourceSection": "PDF page 21, Grapes"
+            },
+            {
+              "id": "devrinol-activation",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "Confirm the incorporation/activation method and deadline for the actual region and season, crop protection and previous applications. The reviewed grape section permits at most one application per year.",
+              "sourceSection": "PDF pages 7-8 and 21"
+            }
+          ],
+          "applicationNotes": [
+            {
+              "text": "Newly planted and established grape soil-treatment reference. The reviewed 2024 product label specifies a 70-day grape harvest interval, not the 35-day value in the historical matrix; do not transfer intervals between formulations or revisions.",
+              "sourceSection": "PDF page 21, Grapes"
+            }
+          ],
+          "labelRates": {
+            "rateText": "8 lb of product per acre (4 lb ai), to a weed-free soil surface.",
+            "ingredientUnit": "lb ai",
+            "ingredientMinPerAcre": "4.0",
+            "ingredientMaxPerAcre": "4.0",
+            "ingredientBasis": "Label",
+            "rateNote": null,
+            "limitsText": "8 lb per application, per crop cycle and per year. One application a year.",
+            "harvestText": "70 days",
+            "entryText": "24 hours",
+            "patchAllowed": true,
+            "patchNote": null,
+            "source": "PDF p 21",
+            "crossChecks": [
+              "Oregon State University wine grape guide (2026)",
+              "PNW Weed Management Handbook, vineyard section"
+            ]
+          },
+          "reviewedDataSha256": "7a3689bf159dc5e329a39601cf355613d480c0e2cb2a0b73b74010a1846c3951"
+        }
+      ],
+      "reviewedProductSha256": "dafae3f256c1ac0d78e67c5bdb4b44ef2c05ac9b9f38eb9358eaeb8bd17d495e"
+    },
+    {
+      "id": "isk_flazasulfuron_71512_18",
+      "activeIngredientKey": "flazasulfuron",
+      "name": "ISK Flazasulfuron Herbicide",
+      "epaRegistration": "71512-18",
+      "ingredient": "Flazasulfuron 25.0%",
+      "formulation": "Water-dispersible granule parent-label reference; Mission distributor label not verified",
+      "weedGroup": "GrassAndBroadleaf",
+      "labelAcceptedOn": "2026-07-27",
+      "labelUrl": "https://www3.epa.gov/pesticides/chem_search/ppls/071512-00018-20260727.pdf",
+      "productUrl": "https://www.iskbc.com/",
+      "currency": "ReferenceSnapshot",
+      "uses": [
+        {
+          "type": "DirectedGrapeWeeds",
+          "title": "Grapes: third-planted-season and older reference",
+          "labelSection": "PDF pages 16-17, GRAPE; pages 11-13, weed tables",
+          "minimumEstablishedYears": null,
+          "preharvestDays": 75,
+          "restrictedEntryHours": 12,
+          "labelStates": [],
+          "purpose": "BeforeAndAfterEmergence",
+          "scenarioRules": [
+            {
+              "id": "flazasulfuron-first-year",
+              "field": "VineAge",
+              "operator": "In",
+              "values": [
+                "FirstYear"
+              ],
+              "effect": "Conflict",
+              "message": "This reference is for third-year planted vines and older, not first-year vines.",
+              "sourceSection": "PDF page 16, grape establishment restriction"
+            },
+            {
+              "id": "flazasulfuron-two-years",
+              "field": "VineAge",
+              "operator": "In",
+              "values": [
+                "TwoYears",
+                "Mixed",
+                "Unknown"
+              ],
+              "effect": "Check",
+              "message": "Confirm the planted growing season, not just completed age in years. Third-planted-season vines require a protective sleeve; younger replacements are not covered by mature-vine answers.",
+              "sourceSection": "PDF page 16, grape establishment and sleeve restrictions"
+            },
+            {
+              "id": "flazasulfuron-soil",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "Do not use where roots are exposed or on stony soils. Postemergence targets must be under 4 inches tall and grasses not yet tillering. The reviewed grape use requires at least 90 days between treatments and no more than 2 applications per year; annual quantity limits also apply.",
+              "sourceSection": "PDF pages 16-17"
+            },
+            {
+              "id": "flazasulfuron-identity",
+              "field": "Always",
+              "operator": "In",
+              "values": [],
+              "effect": "Check",
+              "message": "This reference is the ISK parent label, not confirmation of a Mission distributor container, its registration or its directions. Verify the exact product before considering use.",
+              "sourceSection": "PDF pages 1-2, EPA 71512-18 identity"
+            },
+            {
+              "id": "flazasulfuron-stony-soil",
+              "field": "Soil",
+              "operator": "In",
+              "values": [
+                "Stony"
+              ],
+              "effect": "Conflict",
+              "message": "The reviewed label excludes stony soil.",
+              "sourceSection": "PDF pages 16-17"
+            },
+            {
+              "id": "flazasulfuron-sleeve",
+              "field": "Sleeve",
+              "operator": "In",
+              "values": [
+                "No"
+              ],
+              "effect": "Conflict",
+              "message": "Third-year vines need a protective sleeve under the reviewed label.",
+              "sourceSection": "PDF pages 16-17"
+            },
+            {
+              "id": "flazasulfuron-weed-size",
+              "field": "WeedHeight",
+              "operator": "In",
+              "values": [
+                "ThreeToSix",
+                "Over6"
+              ],
+              "effect": "Check",
+              "message": "Postemergence targets must be under 4 inches tall. Your answer says some weeds may be taller.",
+              "sourceSection": "PDF pages 16-17"
+            },
+            {
+              "id": "flazasulfuron-ny-conditions",
+              "field": "State",
+              "operator": "In",
+              "values": [
+                "NY"
+              ],
+              "effect": "Check",
+              "message": "New York's registration adds conditions: no aerial application and no application within 100 ft of water bodies.",
+              "sourceSection": "State registry check 2026-11-08 (see docs/STATE_REGISTRATION_CHECK_20261108.md)"
+            }
+          ],
+          "applicationNotes": [
+            {
+              "text": "Directed soil/below-vine reference with separate preemergence and early postemergence directions for listed weeds. The grape section, not the preceding olive bloom restriction, controls these checks.",
+              "sourceSection": "PDF pages 16-17"
+            }
+          ],
+          "labelRates": {
+            "rateText": "2.14 to 2.85 oz per acre. Third planted season and older.",
+            "ingredientUnit": "lb ai",
+            "ingredientMinPerAcre": "0.033",
+            "ingredientMaxPerAcre": "0.045",
+            "ingredientBasis": "Label",
+            "rateNote": null,
+            "limitsText": "Up to 2.85 oz per application and 5.7 oz (0.09 lb ai) per year. At least 90 days between applications, at most 2.",
+            "harvestText": "75 days",
+            "entryText": "12 hours",
+            "patchAllowed": true,
+            "patchNote": null,
+            "source": "PDF pp 16-17",
+            "crossChecks": [
+              "Oregon State University wine grape guide (2026)",
+              "PNW Weed Management Handbook, vineyard section"
+            ]
+          },
+          "reviewedDataSha256": "85bc8853c07709fc2eaa652532f3f62ee21b96dd1c111f494576b4324b66da44"
+        }
+      ],
+      "unregisteredStates": [
+        "ID"
+      ],
+      "reviewedProductSha256": "fc0573e5df657ac6c3c456b9c5a9c2f87535fff13a2303a0df64f4fb5409d42e"
+    }
+  ],
+  "ingredientCoverage": [
+    {
+      "activeIngredient": "fluazifop-P-butyl",
+      "productIds": [
+        "fusilade_dx_100_1070"
+      ]
+    },
+    {
+      "activeIngredient": "sethoxydim",
+      "productIds": [
+        "poast_7969_58"
+      ]
+    },
+    {
+      "activeIngredient": "clethodim",
+      "productIds": [
+        "select_max_59639_132"
+      ]
+    },
+    {
+      "activeIngredient": "carfentrazone-ethyl",
+      "productIds": [
+        "shark_ew_279_3242"
+      ]
+    },
+    {
+      "activeIngredient": "2,4-D",
+      "productIds": [
+        "weedar64_71368_1"
+      ]
+    },
+    {
+      "activeIngredient": "oxyfluorfen",
+      "productIds": [
+        "goal_2xl_92894_2"
+      ]
+    },
+    {
+      "activeIngredient": "glyphosate",
+      "productIds": [
+        "powermax3_524_659"
+      ]
+    },
+    {
+      "activeIngredient": "glufosinate",
+      "productIds": [
+        "liberty_280_sl_7969_448_20260826"
+      ]
+    },
+    {
+      "activeIngredient": "paraquat",
+      "productIds": [
+        "gramoxone3lb_100_1652"
+      ]
+    },
+    {
+      "activeIngredient": "oryzalin",
+      "productIds": [
+        "surflan_as_70506_43"
+      ]
+    },
+    {
+      "activeIngredient": "pendimethalin",
+      "productIds": [
+        "prowl_h2o_241_418"
+      ]
+    },
+    {
+      "activeIngredient": "isoxaben",
+      "productIds": [
+        "trellis_sc_62719_659"
+      ]
+    },
+    {
+      "activeIngredient": "flumioxazin",
+      "productIds": [
+        "chateau_sw_59639_99"
+      ]
+    },
+    {
+      "activeIngredient": "indaziflam",
+      "productIds": [
+        "alion_264_1106_20250519"
+      ]
+    },
+    {
+      "activeIngredient": "simazine",
+      "productIds": [
+        "princep4l_100_526"
+      ]
+    },
+    {
+      "activeIngredient": "rimsulfuron",
+      "productIds": [
+        "matrix_sg_352_768"
+      ]
+    },
+    {
+      "activeIngredient": "napropamide",
+      "productIds": [
+        "devrinol50df_70506_36"
+      ]
+    },
+    {
+      "activeIngredient": "flazasulfuron",
+      "productIds": [
+        "isk_flazasulfuron_71512_18"
+      ]
+    }
+  ],
+  "reviewedCatalogSha256": "ecb3c32af49e94658f467a33b44e311a50d7e4ceeb4a4813443b52e94ab03815"
+}

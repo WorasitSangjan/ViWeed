@@ -1,0 +1,460 @@
+{
+  "annotatedVideo": "scan_20261013_223046.mp4",
+  "frames": [
+    {
+      "frame": 152,
+      "timeUs": 50265000,
+      "detections": [
+        {
+          "id": 41,
+          "new": false,
+          "class": 0,
+          "confidence": 0.5837633,
+          "x": 480.07776,
+          "y": 1028.9194,
+          "width": 237.45679,
+          "height": 382.49536
+        },
+        {
+          "id": 42,
+          "new": true,
+          "class": 0,
+          "confidence": 0.20249355,
+          "x": 190.17993,
+          "y": 879.77795,
+          "width": 130.01196,
+          "height": 122.48389
+        }
+      ]
+    },
+    {
+      "frame": 153,
+      "timeUs": 50598000,
+      "detections": []
+    },
+    {
+      "frame": 154,
+      "timeUs": 50931000,
+      "detections": [
+        {
+          "id": 43,
+          "new": true,
+          "class": 0,
+          "confidence": 0.44072095,
+          "x": 446.37268,
+          "y": 273.5088,
+          "width": 108.73047,
+          "height": 172.27808
+        }
+      ]
+    },
+    {
+      "frame": 155,
+      "timeUs": 51263000,
+      "detections": [
+        {
+          "id": 44,
+          "new": true,
+          "class": 0,
+          "confidence": 0.70511264,
+          "x": 519.06104,
+          "y": 1378.173,
+          "width": 414.48535,
+          "height": 316.78247
+        }
+      ]
+    },
+    {
+      "frame": 156,
+      "timeUs": 51596000,
+      "detections": [
+        {
+          "id": 45,
+          "new": true,
+          "class": 0,
+          "confidence": 0.6913356,
+          "x": 596.52673,
+          "y": 786.1182,
+          "width": 549.9944,
+          "height": 627.713
+        },
+        {
+          "id": 46,
+          "new": true,
+          "class": 0,
+          "confidence": 0.1000103,
+          "x": 676.14185,
+          "y": 1450.4753,
+          "width": 149.81647,
+          "height": 137.93213
+        }
+      ]
+    },
+    {
+      "frame": 157,
+      "timeUs": 51929000,
+      "detections": []
+    },
+    {
+      "frame": 158,
+      "timeUs": 52262000,
+      "detections": [
+        {
+          "id": 47,
+          "new": true,
+          "class": 0,
+          "confidence": 0.4415172,
+          "x": 645.60254,
+          "y": 821.6137,
+          "width": 793.6397,
+          "height": 451.4933
+        },
+        {
+          "id": 46,
+          "new": false,
+          "class": 0,
+          "confidence": 0.34329584,
+          "x": 602.156,
+          "y": 1252.2773,
+          "width": 148.63403,
+          "height": 289.1328
+        }
+      ]
+    },
+    {
+      "frame": 159,
+      "timeUs": 52595000,
+      "detections": []
+    },
+    {
+      "frame": 160,
+      "timeUs": 52928000,
+      "detections": []
+    },
+    {
+      "frame": 203,
+      "timeUs": 67242000,
+      "detections": [
+        {
+          "id": 62,
+          "new": true,
+          "class": 0,
+          "confidence": 0.82617193,
+          "x": 414.51227,
+          "y": 628.70325,
+          "width": 773.62854,
+          "height": 621.28564
+        }
+      ]
+    },
+    {
+      "frame": 204,
+      "timeUs": 67575000,
+      "detections": [
+        {
+          "id": 62,
+          "new": false,
+          "class": 0,
+          "confidence": 0.8053818,
+          "x": 756.55615,
+          "y": 647.91144,
+          "width": 646.8877,
+          "height": 664.7462
+        }
+      ]
+    },
+    {
+      "frame": 205,
+      "timeUs": 67907000,
+      "detections": []
+    },
+    {
+      "frame": 206,
+      "timeUs": 68240000,
+      "detections": [
+        {
+          "id": 63,
+          "new": true,
+          "class": 0,
+          "confidence": 0.8242905,
+          "x": 357.6073,
+          "y": 1630.6833,
+          "width": 641.37573,
+          "height": 577.1787
+        }
+      ]
+    },
+    {
+      "frame": 207,
+      "timeUs": 68573000,
+      "detections": [
+        {
+          "id": 64,
+          "new": true,
+          "class": 0,
+          "confidence": 0.43658167,
+          "x": 426.14355,
+          "y": 1182.2908,
+          "width": 567.7129,
+          "height": 950.4531
+        }
+      ]
+    },
+    {
+      "frame": 208,
+      "timeUs": 68906000,
+      "detections": []
+    },
+    {
+      "frame": 209,
+      "timeUs": 69239000,
+      "detections": [
+        {
+          "id": 65,
+          "new": true,
+          "class": 0,
+          "confidence": 0.76719624,
+          "x": 509.56122,
+          "y": 1654.0854,
+          "width": 535.3956,
+          "height": 478.72266
+        },
+        {
+          "id": 64,
+          "new": false,
+          "class": 0,
+          "confidence": 0.6273771,
+          "x": 681.52637,
+          "y": 917.7977,
+          "width": 492.44482,
+          "height": 366.98462
+        }
+      ]
+    },
+    {
+      "frame": 210,
+      "timeUs": 69572000,
+      "detections": [
+        {
+          "id": 66,
+          "new": true,
+          "class": 0,
+          "confidence": 0.26186147,
+          "x": 1032.109,
+          "y": 1558.0361,
+          "width": 95.78198,
+          "height": 272.323
+        },
+        {
+          "id": 67,
+          "new": true,
+          "class": 0,
+          "confidence": 0.15141688,
+          "x": 70.53595,
+          "y": 524.33203,
+          "width": 107.65808,
+          "height": 142.07153
+        }
+      ]
+    },
+    {
+      "frame": 211,
+      "timeUs": 69905000,
+      "detections": [
+        {
+          "id": 68,
+          "new": true,
+          "class": 0,
+          "confidence": 0.28214788,
+          "x": 332.1974,
+          "y": 596.35034,
+          "width": 664.3948,
+          "height": 287.03333
+        }
+      ]
+    },
+    {
+      "frame": 216,
+      "timeUs": 71569000,
+      "detections": [
+        {
+          "id": 70,
+          "new": false,
+          "class": 0,
+          "confidence": 0.5702928,
+          "x": 871.71155,
+          "y": 1199.2473,
+          "width": 416.5769,
+          "height": 497.06403
+        }
+      ]
+    },
+    {
+      "frame": 217,
+      "timeUs": 71902000,
+      "detections": []
+    },
+    {
+      "frame": 218,
+      "timeUs": 72235000,
+      "detections": [
+        {
+          "id": 72,
+          "new": true,
+          "class": 0,
+          "confidence": 0.7223492,
+          "x": 513.3436,
+          "y": 872.702,
+          "width": 242.2063,
+          "height": 205.51794
+        }
+      ]
+    },
+    {
+      "frame": 219,
+      "timeUs": 72568000,
+      "detections": []
+    },
+    {
+      "frame": 220,
+      "timeUs": 72901000,
+      "detections": [
+        {
+          "id": 72,
+          "new": false,
+          "class": 0,
+          "confidence": 0.4269488,
+          "x": 589.183,
+          "y": 1023.0795,
+          "width": 233.86768,
+          "height": 183.89368
+        }
+      ]
+    },
+    {
+      "frame": 221,
+      "timeUs": 73233000,
+      "detections": [
+        {
+          "id": 73,
+          "new": true,
+          "class": 0,
+          "confidence": 0.16975425,
+          "x": 179.3479,
+          "y": 610.1676,
+          "width": 198.86536,
+          "height": 276.83914
+        }
+      ]
+    },
+    {
+      "frame": 222,
+      "timeUs": 73566000,
+      "detections": [
+        {
+          "id": 74,
+          "new": true,
+          "class": 0,
+          "confidence": 0.88394684,
+          "x": 620.5641,
+          "y": 648.69666,
+          "width": 494.9419,
+          "height": 458.82983
+        }
+      ]
+    },
+    {
+      "frame": 223,
+      "timeUs": 73899000,
+      "detections": [
+        {
+          "id": 73,
+          "new": false,
+          "class": 0,
+          "confidence": 0.593913,
+          "x": 246.82837,
+          "y": 421.64243,
+          "width": 164.93579,
+          "height": 148.74396
+        }
+      ]
+    },
+    {
+      "frame": 224,
+      "timeUs": 74232000,
+      "detections": [
+        {
+          "id": 73,
+          "new": false,
+          "class": 0,
+          "confidence": 0.10967696,
+          "x": 753.02856,
+          "y": 444.29962,
+          "width": 156.78467,
+          "height": 138.03918
+        }
+      ]
+    },
+    {
+      "frame": 225,
+      "timeUs": 74565000,
+      "detections": []
+    },
+    {
+      "frame": 226,
+      "timeUs": 74898000,
+      "detections": []
+    }
+  ],
+  "userReviewed": [
+    {
+      "previousFrame": 156,
+      "previousId": 46,
+      "currentFrame": 158,
+      "currentId": 46,
+      "sameWeed": false
+    },
+    {
+      "previousFrame": 207,
+      "previousId": 64,
+      "currentFrame": 209,
+      "currentId": 64,
+      "sameWeed": false
+    },
+    {
+      "previousFrame": 218,
+      "previousId": 72,
+      "currentFrame": 220,
+      "currentId": 72,
+      "sameWeed": false
+    },
+    {
+      "previousFrame": 221,
+      "previousId": 73,
+      "currentFrame": 222,
+      "currentId": 74,
+      "sameWeed": true
+    },
+    {
+      "previousFrame": 221,
+      "previousId": 73,
+      "currentFrame": 223,
+      "currentId": 73,
+      "sameWeed": false
+    },
+    {
+      "previousFrame": 222,
+      "previousId": 74,
+      "currentFrame": 223,
+      "currentId": 73,
+      "sameWeed": false
+    },
+    {
+      "previousFrame": 223,
+      "previousId": 73,
+      "currentFrame": 224,
+      "currentId": 73,
+      "sameWeed": true
+    }
+  ]
+}

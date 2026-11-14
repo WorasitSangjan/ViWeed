@@ -1,0 +1,531 @@
+{
+  "analysisId": 1792045015240,
+  "sourceVideo": "import_20260831_231130.mp4",
+  "weedCount": 97,
+  "areaM2": 0.6328374157164093,
+  "cameraHeightMeters": "0.82",
+  "downwardTiltDegrees": "72",
+  "horizontalFovDegrees": "60.47",
+  "verticalFovDegrees": "47.22",
+  "fovSource": "Auto checked from this phone",
+  "frames": [
+    {
+      "frame": 1,
+      "timeUs": 0,
+      "width": 1080,
+      "height": 1920,
+      "image": "area_audit_1792045015240_1.jpg",
+      "measurements": [
+        {
+          "trackId": 1,
+          "box": {
+            "id": 1,
+            "new": true,
+            "class": 0,
+            "confidence": 0.46759528,
+            "x": 761.8721,
+            "y": 393.04626,
+            "width": 284.99268,
+            "height": 345.68542
+          },
+          "boxPixels": 98956,
+          "assignedGreenPixels": 13556,
+          "standaloneGreenPixels": 13556,
+          "assignedGreenFraction": 0.1369901774526052,
+          "sampleAreaM2": 0.005372123600227425,
+          "areaFailure": null
+        },
+        {
+          "trackId": 2,
+          "box": {
+            "id": 2,
+            "new": true,
+            "class": 0,
+            "confidence": 0.102304384,
+            "x": 989.88965,
+            "y": 1080.5708,
+            "width": 180.2207,
+            "height": 355.84955
+          },
+          "boxPixels": 64617,
+          "assignedGreenPixels": 20274,
+          "standaloneGreenPixels": 20274,
+          "assignedGreenFraction": 0.31375644180324064,
+          "sampleAreaM2": 0.005338357696086019,
+          "areaFailure": null
+        }
+      ]
+    },
+    {
+      "frame": 104,
+      "timeUs": 20572000,
+      "width": 1080,
+      "height": 1920,
+      "image": "area_audit_1792045015240_104.jpg",
+      "measurements": [
+        {
+          "trackId": 16,
+          "box": {
+            "id": 16,
+            "new": false,
+            "class": 0,
+            "confidence": 0.62619454,
+            "x": 472.66406,
+            "y": 250.81146,
+            "width": 125.77466,
+            "height": 140.91394
+          },
+          "boxPixels": 18034,
+          "assignedGreenPixels": 1363,
+          "standaloneGreenPixels": 1363,
+          "assignedGreenFraction": 0.07557946101807697,
+          "sampleAreaM2": 6.079527708081389E-4,
+          "areaFailure": null
+        }
+      ]
+    },
+    {
+      "frame": 208,
+      "timeUs": 41344000,
+      "width": 1080,
+      "height": 1920,
+      "image": "area_audit_1792045015240_208.jpg",
+      "measurements": []
+    },
+    {
+      "frame": 312,
+      "timeUs": 62115000,
+      "width": 1080,
+      "height": 1920,
+      "image": "area_audit_1792045015240_312.jpg",
+      "measurements": [
+        {
+          "trackId": 81,
+          "box": {
+            "id": 81,
+            "new": true,
+            "class": 0,
+            "confidence": 0.2490309,
+            "x": 468.31824,
+            "y": 687.8885,
+            "width": 87.777466,
+            "height": 87.970825
+          },
+          "boxPixels": 7921,
+          "assignedGreenPixels": 2165,
+          "standaloneGreenPixels": 2165,
+          "assignedGreenFraction": 0.2733240752430249,
+          "sampleAreaM2": 7.34419539274465E-4,
+          "areaFailure": null
+        }
+      ]
+    },
+    {
+      "frame": 416,
+      "timeUs": 82887000,
+      "width": 1080,
+      "height": 1920,
+      "image": "area_audit_1792045015240_416.jpg",
+      "measurements": []
+    }
+  ],
+  "fullBoxComparison": {
+    "diagnosticOnly": true,
+    "trackCount": 97,
+    "tracksWithoutBoxArea": 0,
+    "sumOfPerTrackBoxProjectionsM2": 2.562201407918642,
+    "sampleFailures": {},
+    "tracks": [
+      {
+        "trackId": 1,
+        "boxProjectionM2": 0.02215642206164194
+      },
+      {
+        "trackId": 2,
+        "boxProjectionM2": 0.01862404731365854
+      },
+      {
+        "trackId": 3,
+        "boxProjectionM2": 0.004601449607743806
+      },
+      {
+        "trackId": 4,
+        "boxProjectionM2": 0.007661031342067628
+      },
+      {
+        "trackId": 5,
+        "boxProjectionM2": 0.06648632401429061
+      },
+      {
+        "trackId": 6,
+        "boxProjectionM2": 0.006613912737773691
+      },
+      {
+        "trackId": 7,
+        "boxProjectionM2": 9.222522027565619E-4
+      },
+      {
+        "trackId": 8,
+        "boxProjectionM2": 0.0076456614358521085
+      },
+      {
+        "trackId": 9,
+        "boxProjectionM2": 0.008956578952715193
+      },
+      {
+        "trackId": 10,
+        "boxProjectionM2": 0.02341032684224274
+      },
+      {
+        "trackId": 11,
+        "boxProjectionM2": 0.005383056065233259
+      },
+      {
+        "trackId": 12,
+        "boxProjectionM2": 0.011153170451922201
+      },
+      {
+        "trackId": 13,
+        "boxProjectionM2": 0.018360010449186073
+      },
+      {
+        "trackId": 14,
+        "boxProjectionM2": 0.13144416546713064
+      },
+      {
+        "trackId": 15,
+        "boxProjectionM2": 0.009928660886882608
+      },
+      {
+        "trackId": 16,
+        "boxProjectionM2": 0.00833569987309559
+      },
+      {
+        "trackId": 17,
+        "boxProjectionM2": 0.0264389831444073
+      },
+      {
+        "trackId": 18,
+        "boxProjectionM2": 0.006615743883955347
+      },
+      {
+        "trackId": 19,
+        "boxProjectionM2": 0.015776667882233582
+      },
+      {
+        "trackId": 20,
+        "boxProjectionM2": 0.024197886817475502
+      },
+      {
+        "trackId": 21,
+        "boxProjectionM2": 0.0072159443726296365
+      },
+      {
+        "trackId": 22,
+        "boxProjectionM2": 0.014793499859279956
+      },
+      {
+        "trackId": 23,
+        "boxProjectionM2": 0.009947493348100423
+      },
+      {
+        "trackId": 24,
+        "boxProjectionM2": 0.004580446288991051
+      },
+      {
+        "trackId": 25,
+        "boxProjectionM2": 0.0050674828768446974
+      },
+      {
+        "trackId": 26,
+        "boxProjectionM2": 0.006400495506321482
+      },
+      {
+        "trackId": 27,
+        "boxProjectionM2": 0.003775755428914417
+      },
+      {
+        "trackId": 28,
+        "boxProjectionM2": 0.05600151991857382
+      },
+      {
+        "trackId": 29,
+        "boxProjectionM2": 0.030348851162298573
+      },
+      {
+        "trackId": 30,
+        "boxProjectionM2": 0.002418778222815785
+      },
+      {
+        "trackId": 31,
+        "boxProjectionM2": 0.037196804239539444
+      },
+      {
+        "trackId": 32,
+        "boxProjectionM2": 0.0988830207993972
+      },
+      {
+        "trackId": 33,
+        "boxProjectionM2": 0.005914259418995405
+      },
+      {
+        "trackId": 34,
+        "boxProjectionM2": 0.010434100206423866
+      },
+      {
+        "trackId": 35,
+        "boxProjectionM2": 0.005151777529215026
+      },
+      {
+        "trackId": 36,
+        "boxProjectionM2": 0.004355460116480084
+      },
+      {
+        "trackId": 37,
+        "boxProjectionM2": 0.006040263019036903
+      },
+      {
+        "trackId": 38,
+        "boxProjectionM2": 0.007730569556309083
+      },
+      {
+        "trackId": 39,
+        "boxProjectionM2": 0.010471819177565185
+      },
+      {
+        "trackId": 40,
+        "boxProjectionM2": 0.0303548465660832
+      },
+      {
+        "trackId": 41,
+        "boxProjectionM2": 0.011680277595749205
+      },
+      {
+        "trackId": 42,
+        "boxProjectionM2": 0.004505720535010689
+      },
+      {
+        "trackId": 43,
+        "boxProjectionM2": 0.01206289342721081
+      },
+      {
+        "trackId": 44,
+        "boxProjectionM2": 0.015164439100733658
+      },
+      {
+        "trackId": 45,
+        "boxProjectionM2": 0.022585378577743606
+      },
+      {
+        "trackId": 46,
+        "boxProjectionM2": 0.009999614481251163
+      },
+      {
+        "trackId": 47,
+        "boxProjectionM2": 0.002009515502327215
+      },
+      {
+        "trackId": 48,
+        "boxProjectionM2": 0.012661486429437454
+      },
+      {
+        "trackId": 49,
+        "boxProjectionM2": 0.00749455443255208
+      },
+      {
+        "trackId": 50,
+        "boxProjectionM2": 0.017613872799813843
+      },
+      {
+        "trackId": 51,
+        "boxProjectionM2": 0.045445765319090684
+      },
+      {
+        "trackId": 52,
+        "boxProjectionM2": 0.012695973653951715
+      },
+      {
+        "trackId": 53,
+        "boxProjectionM2": 0.010167234786895418
+      },
+      {
+        "trackId": 54,
+        "boxProjectionM2": 0.0028252756870969656
+      },
+      {
+        "trackId": 55,
+        "boxProjectionM2": 0.026104037289177713
+      },
+      {
+        "trackId": 56,
+        "boxProjectionM2": 0.004855242680596933
+      },
+      {
+        "trackId": 57,
+        "boxProjectionM2": 0.008413006456639324
+      },
+      {
+        "trackId": 58,
+        "boxProjectionM2": 0.0284000232799202
+      },
+      {
+        "trackId": 59,
+        "boxProjectionM2": 0.12412730241887962
+      },
+      {
+        "trackId": 60,
+        "boxProjectionM2": 0.09229376275840422
+      },
+      {
+        "trackId": 61,
+        "boxProjectionM2": 0.017491595305651614
+      },
+      {
+        "trackId": 62,
+        "boxProjectionM2": 0.010348262386668814
+      },
+      {
+        "trackId": 63,
+        "boxProjectionM2": 0.0037696552897089177
+      },
+      {
+        "trackId": 64,
+        "boxProjectionM2": 0.102382741550895
+      },
+      {
+        "trackId": 65,
+        "boxProjectionM2": 0.03458316170609346
+      },
+      {
+        "trackId": 66,
+        "boxProjectionM2": 0.019387681409813687
+      },
+      {
+        "trackId": 67,
+        "boxProjectionM2": 0.006925573296700296
+      },
+      {
+        "trackId": 68,
+        "boxProjectionM2": 0.0063273845525044945
+      },
+      {
+        "trackId": 69,
+        "boxProjectionM2": 0.014116602190812007
+      },
+      {
+        "trackId": 70,
+        "boxProjectionM2": 0.018375680345142763
+      },
+      {
+        "trackId": 71,
+        "boxProjectionM2": 0.003941720637202404
+      },
+      {
+        "trackId": 72,
+        "boxProjectionM2": 0.003711819599514029
+      },
+      {
+        "trackId": 73,
+        "boxProjectionM2": 0.03898774658197712
+      },
+      {
+        "trackId": 74,
+        "boxProjectionM2": 0.04945977798447482
+      },
+      {
+        "trackId": 75,
+        "boxProjectionM2": 0.0047233069058698115
+      },
+      {
+        "trackId": 76,
+        "boxProjectionM2": 0.005217236310934165
+      },
+      {
+        "trackId": 77,
+        "boxProjectionM2": 0.0043306465415540426
+      },
+      {
+        "trackId": 78,
+        "boxProjectionM2": 0.004605015135586796
+      },
+      {
+        "trackId": 79,
+        "boxProjectionM2": 0.07329992762624735
+      },
+      {
+        "trackId": 80,
+        "boxProjectionM2": 0.0032528624401937903
+      },
+      {
+        "trackId": 81,
+        "boxProjectionM2": 0.00269399180625249
+      },
+      {
+        "trackId": 82,
+        "boxProjectionM2": 0.03612415402590824
+      },
+      {
+        "trackId": 83,
+        "boxProjectionM2": 0.1779922243248941
+      },
+      {
+        "trackId": 84,
+        "boxProjectionM2": 0.07995100296227976
+      },
+      {
+        "trackId": 85,
+        "boxProjectionM2": 0.0633519129979914
+      },
+      {
+        "trackId": 86,
+        "boxProjectionM2": 0.04688566514711024
+      },
+      {
+        "trackId": 87,
+        "boxProjectionM2": 0.03215854076595144
+      },
+      {
+        "trackId": 88,
+        "boxProjectionM2": 0.050191214122988145
+      },
+      {
+        "trackId": 89,
+        "boxProjectionM2": 0.05486739277944641
+      },
+      {
+        "trackId": 90,
+        "boxProjectionM2": 0.014836728857368985
+      },
+      {
+        "trackId": 91,
+        "boxProjectionM2": 0.059995879744365654
+      },
+      {
+        "trackId": 92,
+        "boxProjectionM2": 0.1030552035052171
+      },
+      {
+        "trackId": 93,
+        "boxProjectionM2": 0.014956586672073946
+      },
+      {
+        "trackId": 94,
+        "boxProjectionM2": 0.0073878109378405655
+      },
+      {
+        "trackId": 95,
+        "boxProjectionM2": 0.08048852090701308
+      },
+      {
+        "trackId": 96,
+        "boxProjectionM2": 0.009372128235944781
+      },
+      {
+        "trackId": 97,
+        "boxProjectionM2": 0.04975343606988769
+      }
+    ],
+    "warning": "Includes soil, gaps and non-weed material inside boxes. Not a corrected weed-area result, a physical upper bound, or independent calibration validation. Do not substitute it into recommendations or volume."
+  },
+  "scope": "Five sampled source frames using frame-extraction decoder plus full recorded-box projection comparison. Not full green-area accumulation replay or ground-truth area validation. No records changed."
+}

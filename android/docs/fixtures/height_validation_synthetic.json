@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "dataKind": "synthetic",
+  "videoId": "synthetic-geometry-not-a-vineyard-video",
+  "frameWidth": 1000,
+  "frameHeight": 1000,
+  "metadata": {
+    "cameraHeightMeters": "1",
+    "tiltDegrees": "45",
+    "horizontalFovDegrees": "90",
+    "verticalFovDegrees": "90",
+    "fovSource": "Manual input"
+  },
+  "observations": [
+    {"trackId": 1, "timestampMillis": 0, "top": [500, 400], "base": [500, 500], "box": [400, 400, 600, 500]},
+    {"trackId": 1, "timestampMillis": 200, "top": [500, 400], "base": [500, 500], "box": [400, 400, 600, 500]},
+    {"trackId": 2, "timestampMillis": 400, "box": [0, 200, 100, 500]}
+  ],
+  "measurements": [
+    {"trackId": 1, "heightMeters": 0.3333333333333333},
+    {"trackId": 2, "heightMeters": 0.2}
+  ]
+}

@@ -1,0 +1,1493 @@
+{
+  "reviews": [
+    {
+      "previousFrame": 156,
+      "previousId": 46,
+      "currentFrame": 158,
+      "currentId": 46,
+      "sameWeed": false,
+      "beforeId": 6,
+      "afterId": 6,
+      "passed": false
+    },
+    {
+      "previousFrame": 207,
+      "previousId": 64,
+      "currentFrame": 209,
+      "currentId": 64,
+      "sameWeed": false,
+      "beforeId": 3,
+      "afterId": 3,
+      "passed": false
+    },
+    {
+      "previousFrame": 218,
+      "previousId": 72,
+      "currentFrame": 220,
+      "currentId": 72,
+      "sameWeed": false,
+      "beforeId": 1,
+      "afterId": 2,
+      "passed": true
+    },
+    {
+      "previousFrame": 221,
+      "previousId": 73,
+      "currentFrame": 222,
+      "currentId": 74,
+      "sameWeed": true,
+      "beforeId": 3,
+      "afterId": 4,
+      "passed": false
+    },
+    {
+      "previousFrame": 221,
+      "previousId": 73,
+      "currentFrame": 223,
+      "currentId": 73,
+      "sameWeed": false,
+      "beforeId": 3,
+      "afterId": 3,
+      "passed": false
+    }
+  ],
+  "records": [
+    {
+      "frame": 152,
+      "timeUs": 50265000,
+      "steps": [
+        {
+          "timeUs": 50265000,
+          "points": 0,
+          "globalReliable": false
+        }
+      ],
+      "motion": [],
+      "assigned": [
+        {
+          "originalId": 41,
+          "assignedId": 1,
+          "new": true
+        },
+        {
+          "originalId": 42,
+          "assignedId": 2,
+          "new": true
+        }
+      ]
+    },
+    {
+      "frame": 153,
+      "timeUs": 50598000,
+      "steps": [
+        {
+          "timeUs": 50348250,
+          "points": 310,
+          "globalReliable": true
+        },
+        {
+          "timeUs": 50431500,
+          "points": 353,
+          "globalReliable": true
+        },
+        {
+          "timeUs": 50514750,
+          "points": 258,
+          "globalReliable": true
+        },
+        {
+          "timeUs": 50598000,
+          "points": 217,
+          "globalReliable": true
+        }
+      ],
+      "motion": [
+        {
+          "id": 1,
+          "connected": true,
+          "x": 934.3894,
+          "y": 1041.4913,
+          "width": 237.45679,
+          "height": 382.49536
+        },
+        {
+          "id": 2,
+          "connected": true,
+          "x": 659.59467,
+          "y": 893.8957,
+          "width": 130.01196,
+          "height": 122.48389
+        }
+      ],
+      "assigned": []
+    },
+    {
+      "frame": 154,
+      "timeUs": 50931000,
+      "steps": [
+        {
+          "timeUs": 50681250,
+          "points": 314,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 50764500,
+          "points": 339,
+          "globalReliable": true
+        },
+        {
+          "timeUs": 50847750,
+          "points": 373,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 50931000,
+          "points": 262,
+          "globalReliable": false
+        }
+      ],
+      "motion": [
+        {
+          "id": 2,
+          "connected": false,
+          "x": 933.3386,
+          "y": 914.90515,
+          "width": 130.01196,
+          "height": 122.48389
+        }
+      ],
+      "assigned": [
+        {
+          "originalId": 43,
+          "assignedId": 3,
+          "new": true
+        }
+      ]
+    },
+    {
+      "frame": 155,
+      "timeUs": 51263000,
+      "steps": [
+        {
+          "timeUs": 51014000,
+          "points": 298,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 51097000,
+          "points": 273,
+          "globalReliable": true
+        },
+        {
+          "timeUs": 51180000,
+          "points": 268,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 51263000,
+          "points": 301,
+          "globalReliable": false
+        }
+      ],
+      "motion": [
+        {
+          "id": 2,
+          "connected": false,
+          "x": 933.3386,
+          "y": 914.90515,
+          "width": 130.01196,
+          "height": 122.48389
+        },
+        {
+          "id": 3,
+          "connected": false,
+          "x": 660.2458,
+          "y": 271.8798,
+          "width": 115.767914,
+          "height": 177.43723
+        }
+      ],
+      "assigned": [
+        {
+          "originalId": 44,
+          "assignedId": 4,
+          "new": true
+        }
+      ]
+    },
+    {
+      "frame": 156,
+      "timeUs": 51596000,
+      "steps": [
+        {
+          "timeUs": 51346250,
+          "points": 233,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 51429500,
+          "points": 374,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 51512750,
+          "points": 216,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 51596000,
+          "points": 165,
+          "globalReliable": true
+        }
+      ],
+      "motion": [
+        {
+          "id": 2,
+          "connected": false,
+          "x": 933.3386,
+          "y": 914.90515,
+          "width": 130.01196,
+          "height": 122.48389
+        },
+        {
+          "id": 3,
+          "connected": false,
+          "x": 660.2458,
+          "y": 271.8798,
+          "width": 115.767914,
+          "height": 177.43723
+        },
+        {
+          "id": 4,
+          "connected": true,
+          "x": 1195.1626,
+          "y": 1369.1896,
+          "width": 414.48535,
+          "height": 316.78247
+        }
+      ],
+      "assigned": [
+        {
+          "originalId": 45,
+          "assignedId": 5,
+          "new": true
+        },
+        {
+          "originalId": 46,
+          "assignedId": 6,
+          "new": true
+        }
+      ]
+    },
+    {
+      "frame": 157,
+      "timeUs": 51929000,
+      "steps": [
+        {
+          "timeUs": 51679250,
+          "points": 67,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 51762500,
+          "points": 39,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 51845750,
+          "points": 229,
+          "globalReliable": true
+        },
+        {
+          "timeUs": 51929000,
+          "points": 215,
+          "globalReliable": false
+        }
+      ],
+      "motion": [
+        {
+          "id": 2,
+          "connected": false,
+          "x": 933.3386,
+          "y": 914.90515,
+          "width": 130.01196,
+          "height": 122.48389
+        },
+        {
+          "id": 3,
+          "connected": false,
+          "x": 660.2458,
+          "y": 271.8798,
+          "width": 115.767914,
+          "height": 177.43723
+        },
+        {
+          "id": 4,
+          "connected": false,
+          "x": 1195.1626,
+          "y": 1369.1896,
+          "width": 414.48535,
+          "height": 316.78247
+        },
+        {
+          "id": 5,
+          "connected": true,
+          "x": 1264.7385,
+          "y": 812.3378,
+          "width": 549.9944,
+          "height": 627.713
+        },
+        {
+          "id": 6,
+          "connected": false,
+          "x": 857.1885,
+          "y": 1451.5488,
+          "width": 149.81647,
+          "height": 137.93213
+        }
+      ],
+      "assigned": []
+    },
+    {
+      "frame": 158,
+      "timeUs": 52262000,
+      "steps": [
+        {
+          "timeUs": 52012250,
+          "points": 209,
+          "globalReliable": true
+        },
+        {
+          "timeUs": 52095500,
+          "points": 189,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 52178750,
+          "points": 113,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 52262000,
+          "points": 128,
+          "globalReliable": false
+        }
+      ],
+      "motion": [
+        {
+          "id": 2,
+          "connected": false,
+          "x": 933.3386,
+          "y": 914.90515,
+          "width": 130.01196,
+          "height": 122.48389
+        },
+        {
+          "id": 3,
+          "connected": false,
+          "x": 660.2458,
+          "y": 271.8798,
+          "width": 115.767914,
+          "height": 177.43723
+        },
+        {
+          "id": 4,
+          "connected": false,
+          "x": 1195.1626,
+          "y": 1369.1896,
+          "width": 414.48535,
+          "height": 316.78247
+        },
+        {
+          "id": 6,
+          "connected": false,
+          "x": 857.1885,
+          "y": 1451.5488,
+          "width": 149.81647,
+          "height": 137.93213
+        }
+      ],
+      "assigned": [
+        {
+          "originalId": 47,
+          "assignedId": 7,
+          "new": true
+        },
+        {
+          "originalId": 46,
+          "assignedId": 6,
+          "new": false
+        }
+      ]
+    },
+    {
+      "frame": 159,
+      "timeUs": 52595000,
+      "steps": [
+        {
+          "timeUs": 52345250,
+          "points": 170,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 52428500,
+          "points": 95,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 52511750,
+          "points": 110,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 52595000,
+          "points": 204,
+          "globalReliable": true
+        }
+      ],
+      "motion": [
+        {
+          "id": 2,
+          "connected": false,
+          "x": 933.3386,
+          "y": 914.90515,
+          "width": 130.01196,
+          "height": 122.48389
+        },
+        {
+          "id": 3,
+          "connected": false,
+          "x": 660.2458,
+          "y": 271.8798,
+          "width": 115.767914,
+          "height": 177.43723
+        },
+        {
+          "id": 4,
+          "connected": false,
+          "x": 1195.1626,
+          "y": 1369.1896,
+          "width": 414.48535,
+          "height": 316.78247
+        },
+        {
+          "id": 6,
+          "connected": false,
+          "x": 602.156,
+          "y": 1252.2773,
+          "width": 148.63403,
+          "height": 289.1328
+        },
+        {
+          "id": 7,
+          "connected": true,
+          "x": 1282.3027,
+          "y": 834.6792,
+          "width": 793.6397,
+          "height": 451.4933
+        }
+      ],
+      "assigned": []
+    },
+    {
+      "frame": 160,
+      "timeUs": 52928000,
+      "steps": [
+        {
+          "timeUs": 52678250,
+          "points": 136,
+          "globalReliable": true
+        },
+        {
+          "timeUs": 52761500,
+          "points": 45,
+          "globalReliable": true
+        },
+        {
+          "timeUs": 52844750,
+          "points": 0,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 52928000,
+          "points": 0,
+          "globalReliable": false
+        }
+      ],
+      "motion": [
+        {
+          "id": 2,
+          "connected": false,
+          "x": 933.3386,
+          "y": 914.90515,
+          "width": 130.01196,
+          "height": 122.48389
+        },
+        {
+          "id": 3,
+          "connected": false,
+          "x": 660.2458,
+          "y": 271.8798,
+          "width": 115.767914,
+          "height": 177.43723
+        },
+        {
+          "id": 4,
+          "connected": false,
+          "x": 1195.1626,
+          "y": 1369.1896,
+          "width": 414.48535,
+          "height": 316.78247
+        },
+        {
+          "id": 6,
+          "connected": false,
+          "x": 602.156,
+          "y": 1252.2773,
+          "width": 148.63403,
+          "height": 289.1328
+        }
+      ],
+      "assigned": []
+    },
+    {
+      "frame": 203,
+      "timeUs": 67242000,
+      "steps": [
+        {
+          "timeUs": 67242000,
+          "points": 0,
+          "globalReliable": false
+        }
+      ],
+      "motion": [],
+      "assigned": [
+        {
+          "originalId": 62,
+          "assignedId": 1,
+          "new": true
+        }
+      ]
+    },
+    {
+      "frame": 204,
+      "timeUs": 67575000,
+      "steps": [
+        {
+          "timeUs": 67325250,
+          "points": 140,
+          "globalReliable": true
+        },
+        {
+          "timeUs": 67408500,
+          "points": 207,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 67491750,
+          "points": 195,
+          "globalReliable": true
+        },
+        {
+          "timeUs": 67575000,
+          "points": 124,
+          "globalReliable": true
+        }
+      ],
+      "motion": [
+        {
+          "id": 1,
+          "connected": true,
+          "x": 1038.4977,
+          "y": 656.90314,
+          "width": 773.62854,
+          "height": 621.28564
+        }
+      ],
+      "assigned": [
+        {
+          "originalId": 62,
+          "assignedId": 1,
+          "new": false
+        }
+      ]
+    },
+    {
+      "frame": 205,
+      "timeUs": 67907000,
+      "steps": [
+        {
+          "timeUs": 67658000,
+          "points": 108,
+          "globalReliable": true
+        },
+        {
+          "timeUs": 67741000,
+          "points": 51,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 67824000,
+          "points": 150,
+          "globalReliable": true
+        },
+        {
+          "timeUs": 67907000,
+          "points": 66,
+          "globalReliable": true
+        }
+      ],
+      "motion": [
+        {
+          "id": 1,
+          "connected": false,
+          "x": 909.55817,
+          "y": 654.05475,
+          "width": 646.8877,
+          "height": 664.7462
+        }
+      ],
+      "assigned": []
+    },
+    {
+      "frame": 206,
+      "timeUs": 68240000,
+      "steps": [
+        {
+          "timeUs": 67990250,
+          "points": 100,
+          "globalReliable": true
+        },
+        {
+          "timeUs": 68073500,
+          "points": 150,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 68156750,
+          "points": 215,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 68240000,
+          "points": 122,
+          "globalReliable": false
+        }
+      ],
+      "motion": [
+        {
+          "id": 1,
+          "connected": false,
+          "x": 909.55817,
+          "y": 654.05475,
+          "width": 646.8877,
+          "height": 664.7462
+        }
+      ],
+      "assigned": [
+        {
+          "originalId": 63,
+          "assignedId": 2,
+          "new": true
+        }
+      ]
+    },
+    {
+      "frame": 207,
+      "timeUs": 68573000,
+      "steps": [
+        {
+          "timeUs": 68323250,
+          "points": 261,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 68406500,
+          "points": 258,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 68489750,
+          "points": 249,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 68573000,
+          "points": 206,
+          "globalReliable": false
+        }
+      ],
+      "motion": [
+        {
+          "id": 1,
+          "connected": false,
+          "x": 909.55817,
+          "y": 654.05475,
+          "width": 646.8877,
+          "height": 664.7462
+        },
+        {
+          "id": 2,
+          "connected": true,
+          "x": 1086.3328,
+          "y": 1595.0299,
+          "width": 641.37573,
+          "height": 577.1787
+        }
+      ],
+      "assigned": [
+        {
+          "originalId": 64,
+          "assignedId": 3,
+          "new": true
+        }
+      ]
+    },
+    {
+      "frame": 208,
+      "timeUs": 68906000,
+      "steps": [
+        {
+          "timeUs": 68656250,
+          "points": 135,
+          "globalReliable": true
+        },
+        {
+          "timeUs": 68739500,
+          "points": 190,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 68822750,
+          "points": 66,
+          "globalReliable": true
+        },
+        {
+          "timeUs": 68906000,
+          "points": 135,
+          "globalReliable": true
+        }
+      ],
+      "motion": [
+        {
+          "id": 1,
+          "connected": false,
+          "x": 909.55817,
+          "y": 654.05475,
+          "width": 646.8877,
+          "height": 664.7462
+        },
+        {
+          "id": 3,
+          "connected": true,
+          "x": 1113.1233,
+          "y": 1221.9102,
+          "width": 567.7129,
+          "height": 950.4531
+        }
+      ],
+      "assigned": []
+    },
+    {
+      "frame": 209,
+      "timeUs": 69239000,
+      "steps": [
+        {
+          "timeUs": 68989250,
+          "points": 169,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 69072500,
+          "points": 194,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 69155750,
+          "points": 261,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 69239000,
+          "points": 128,
+          "globalReliable": false
+        }
+      ],
+      "motion": [
+        {
+          "id": 1,
+          "connected": false,
+          "x": 909.55817,
+          "y": 654.05475,
+          "width": 646.8877,
+          "height": 664.7462
+        },
+        {
+          "id": 3,
+          "connected": false,
+          "x": 1274.0913,
+          "y": 1233.3398,
+          "width": 567.7129,
+          "height": 950.4531
+        }
+      ],
+      "assigned": [
+        {
+          "originalId": 65,
+          "assignedId": 4,
+          "new": true
+        },
+        {
+          "originalId": 64,
+          "assignedId": 3,
+          "new": false
+        }
+      ]
+    },
+    {
+      "frame": 210,
+      "timeUs": 69572000,
+      "steps": [
+        {
+          "timeUs": 69322250,
+          "points": 162,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 69405500,
+          "points": 187,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 69488750,
+          "points": 134,
+          "globalReliable": true
+        },
+        {
+          "timeUs": 69572000,
+          "points": 187,
+          "globalReliable": true
+        }
+      ],
+      "motion": [
+        {
+          "id": 1,
+          "connected": false,
+          "x": 909.55817,
+          "y": 654.05475,
+          "width": 646.8877,
+          "height": 664.7462
+        },
+        {
+          "id": 3,
+          "connected": true,
+          "x": 1263.5448,
+          "y": 927.3354,
+          "width": 492.44482,
+          "height": 366.98462
+        },
+        {
+          "id": 4,
+          "connected": true,
+          "x": 1213.645,
+          "y": 1600.9608,
+          "width": 523.29877,
+          "height": 470.34094
+        }
+      ],
+      "assigned": [
+        {
+          "originalId": 66,
+          "assignedId": 5,
+          "new": true
+        },
+        {
+          "originalId": 67,
+          "assignedId": 6,
+          "new": true
+        }
+      ]
+    },
+    {
+      "frame": 211,
+      "timeUs": 69905000,
+      "steps": [
+        {
+          "timeUs": 69655250,
+          "points": 76,
+          "globalReliable": true
+        },
+        {
+          "timeUs": 69738500,
+          "points": 86,
+          "globalReliable": true
+        },
+        {
+          "timeUs": 69821750,
+          "points": 87,
+          "globalReliable": true
+        },
+        {
+          "timeUs": 69905000,
+          "points": 199,
+          "globalReliable": false
+        }
+      ],
+      "motion": [
+        {
+          "id": 1,
+          "connected": false,
+          "x": 909.55817,
+          "y": 654.05475,
+          "width": 646.8877,
+          "height": 664.7462
+        },
+        {
+          "id": 6,
+          "connected": false,
+          "x": 504.47046,
+          "y": 584.4491,
+          "width": 119.09346,
+          "height": 148.78967
+        }
+      ],
+      "assigned": [
+        {
+          "originalId": 68,
+          "assignedId": 7,
+          "new": true
+        }
+      ]
+    },
+    {
+      "frame": 216,
+      "timeUs": 71569000,
+      "steps": [
+        {
+          "timeUs": 71569000,
+          "points": 0,
+          "globalReliable": false
+        }
+      ],
+      "motion": [],
+      "assigned": [
+        {
+          "originalId": 70,
+          "assignedId": 1,
+          "new": true
+        }
+      ]
+    },
+    {
+      "frame": 217,
+      "timeUs": 71902000,
+      "steps": [
+        {
+          "timeUs": 71652250,
+          "points": 99,
+          "globalReliable": true
+        },
+        {
+          "timeUs": 71735500,
+          "points": 111,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 71818750,
+          "points": 81,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 71902000,
+          "points": 84,
+          "globalReliable": true
+        }
+      ],
+      "motion": [
+        {
+          "id": 1,
+          "connected": false,
+          "x": 1197.4983,
+          "y": 1199.1964,
+          "width": 416.5769,
+          "height": 497.06403
+        }
+      ],
+      "assigned": []
+    },
+    {
+      "frame": 218,
+      "timeUs": 72235000,
+      "steps": [
+        {
+          "timeUs": 71985250,
+          "points": 125,
+          "globalReliable": true
+        },
+        {
+          "timeUs": 72068500,
+          "points": 44,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 72151750,
+          "points": 128,
+          "globalReliable": true
+        },
+        {
+          "timeUs": 72235000,
+          "points": 78,
+          "globalReliable": true
+        }
+      ],
+      "motion": [
+        {
+          "id": 1,
+          "connected": false,
+          "x": 1197.4983,
+          "y": 1199.1964,
+          "width": 416.5769,
+          "height": 497.06403
+        }
+      ],
+      "assigned": [
+        {
+          "originalId": 72,
+          "assignedId": 1,
+          "new": false
+        }
+      ]
+    },
+    {
+      "frame": 219,
+      "timeUs": 72568000,
+      "steps": [
+        {
+          "timeUs": 72318250,
+          "points": 69,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 72401500,
+          "points": 113,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 72484750,
+          "points": 78,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 72568000,
+          "points": 110,
+          "globalReliable": false
+        }
+      ],
+      "motion": [
+        {
+          "id": 1,
+          "connected": false,
+          "x": 811.6566,
+          "y": 875.8046,
+          "width": 242.2063,
+          "height": 205.51794
+        }
+      ],
+      "assigned": []
+    },
+    {
+      "frame": 220,
+      "timeUs": 72901000,
+      "steps": [
+        {
+          "timeUs": 72651250,
+          "points": 89,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 72734500,
+          "points": 39,
+          "globalReliable": true
+        },
+        {
+          "timeUs": 72817750,
+          "points": 93,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 72901000,
+          "points": 87,
+          "globalReliable": false
+        }
+      ],
+      "motion": [
+        {
+          "id": 1,
+          "connected": false,
+          "x": 811.6566,
+          "y": 875.8046,
+          "width": 242.2063,
+          "height": 205.51794
+        }
+      ],
+      "assigned": [
+        {
+          "originalId": 72,
+          "assignedId": 2,
+          "new": true
+        }
+      ]
+    },
+    {
+      "frame": 221,
+      "timeUs": 73233000,
+      "steps": [
+        {
+          "timeUs": 72984000,
+          "points": 80,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 73067000,
+          "points": 73,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 73150000,
+          "points": 80,
+          "globalReliable": true
+        },
+        {
+          "timeUs": 73233000,
+          "points": 115,
+          "globalReliable": false
+        }
+      ],
+      "motion": [
+        {
+          "id": 1,
+          "connected": false,
+          "x": 811.6566,
+          "y": 875.8046,
+          "width": 242.2063,
+          "height": 205.51794
+        },
+        {
+          "id": 2,
+          "connected": false,
+          "x": 589.183,
+          "y": 1023.0795,
+          "width": 233.86768,
+          "height": 183.89368
+        }
+      ],
+      "assigned": [
+        {
+          "originalId": 73,
+          "assignedId": 3,
+          "new": true
+        }
+      ]
+    },
+    {
+      "frame": 222,
+      "timeUs": 73566000,
+      "steps": [
+        {
+          "timeUs": 73316250,
+          "points": 99,
+          "globalReliable": true
+        },
+        {
+          "timeUs": 73399500,
+          "points": 106,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 73482750,
+          "points": 31,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 73566000,
+          "points": 229,
+          "globalReliable": false
+        }
+      ],
+      "motion": [
+        {
+          "id": 1,
+          "connected": false,
+          "x": 811.6566,
+          "y": 875.8046,
+          "width": 242.2063,
+          "height": 205.51794
+        },
+        {
+          "id": 2,
+          "connected": false,
+          "x": 589.183,
+          "y": 1023.0795,
+          "width": 233.86768,
+          "height": 183.89368
+        },
+        {
+          "id": 3,
+          "connected": false,
+          "x": 320.60168,
+          "y": 648.1023,
+          "width": 207.09186,
+          "height": 278.49374
+        }
+      ],
+      "assigned": [
+        {
+          "originalId": 74,
+          "assignedId": 4,
+          "new": true
+        }
+      ]
+    },
+    {
+      "frame": 223,
+      "timeUs": 73899000,
+      "steps": [
+        {
+          "timeUs": 73649250,
+          "points": 173,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 73732500,
+          "points": 237,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 73815750,
+          "points": 155,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 73899000,
+          "points": 136,
+          "globalReliable": false
+        }
+      ],
+      "motion": [
+        {
+          "id": 1,
+          "connected": false,
+          "x": 811.6566,
+          "y": 875.8046,
+          "width": 242.2063,
+          "height": 205.51794
+        },
+        {
+          "id": 2,
+          "connected": false,
+          "x": 589.183,
+          "y": 1023.0795,
+          "width": 233.86768,
+          "height": 183.89368
+        },
+        {
+          "id": 3,
+          "connected": false,
+          "x": 320.60168,
+          "y": 648.1023,
+          "width": 207.09186,
+          "height": 278.49374
+        },
+        {
+          "id": 4,
+          "connected": false,
+          "x": 1033.6985,
+          "y": 663.1383,
+          "width": 494.9419,
+          "height": 458.82983
+        }
+      ],
+      "assigned": [
+        {
+          "originalId": 73,
+          "assignedId": 3,
+          "new": false
+        }
+      ]
+    },
+    {
+      "frame": 224,
+      "timeUs": 74232000,
+      "steps": [
+        {
+          "timeUs": 73982250,
+          "points": 187,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 74065500,
+          "points": 157,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 74148750,
+          "points": 249,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 74232000,
+          "points": 161,
+          "globalReliable": false
+        }
+      ],
+      "motion": [
+        {
+          "id": 1,
+          "connected": false,
+          "x": 811.6566,
+          "y": 875.8046,
+          "width": 242.2063,
+          "height": 205.51794
+        },
+        {
+          "id": 2,
+          "connected": false,
+          "x": 589.183,
+          "y": 1023.0795,
+          "width": 233.86768,
+          "height": 183.89368
+        },
+        {
+          "id": 3,
+          "connected": true,
+          "x": 749.6261,
+          "y": 450.6426,
+          "width": 164.93579,
+          "height": 148.74396
+        },
+        {
+          "id": 4,
+          "connected": false,
+          "x": 1033.6985,
+          "y": 663.1383,
+          "width": 494.9419,
+          "height": 458.82983
+        }
+      ],
+      "assigned": [
+        {
+          "originalId": 73,
+          "assignedId": 3,
+          "new": false
+        }
+      ]
+    },
+    {
+      "frame": 225,
+      "timeUs": 74565000,
+      "steps": [
+        {
+          "timeUs": 74315250,
+          "points": 121,
+          "globalReliable": true
+        },
+        {
+          "timeUs": 74398500,
+          "points": 192,
+          "globalReliable": false
+        },
+        {
+          "timeUs": 74481750,
+          "points": 105,
+          "globalReliable": true
+        },
+        {
+          "timeUs": 74565000,
+          "points": 124,
+          "globalReliable": true
+        }
+      ],
+      "motion": [
+        {
+          "id": 1,
+          "connected": false,
+          "x": 811.6566,
+          "y": 875.8046,
+          "width": 242.2063,
+          "height": 205.51794
+        },
+        {
+          "id": 2,
+          "connected": false,
+          "x": 589.183,
+          "y": 1023.0795,
+          "width": 233.86768,
+          "height": 183.89368
+        },
+        {
+          "id": 4,
+          "connected": false,
+          "x": 1033.6985,
+          "y": 663.1383,
+          "width": 494.9419,
+          "height": 458.82983
+        }
+      ],
+      "assigned": []
+    },
+    {
+      "frame": 226,
+      "timeUs": 74898000,
+      "steps": [
+        {
+          "timeUs": 74648250,
+          "points": 25,
+          "globalReliable": true
+        },
+        {
+          "timeUs": 74731500,
+          "points": 172,
+          "globalReliable": true
+        },
+        {
+          "timeUs": 74814750,
+          "points": 168,
+          "globalReliable": true
+        },
+        {
+          "timeUs": 74898000,
+          "points": 333,
+          "globalReliable": true
+        }
+      ],
+      "motion": [
+        {
+          "id": 1,
+          "connected": false,
+          "x": 811.6566,
+          "y": 875.8046,
+          "width": 242.2063,
+          "height": 205.51794
+        },
+        {
+          "id": 2,
+          "connected": false,
+          "x": 589.183,
+          "y": 1023.0795,
+          "width": 233.86768,
+          "height": 183.89368
+        },
+        {
+          "id": 4,
+          "connected": false,
+          "x": 1033.6985,
+          "y": 663.1383,
+          "width": 494.9419,
+          "height": 458.82983
+        }
+      ],
+      "assigned": []
+    }
+  ],
+  "elapsedMs": 12730.630255
+}

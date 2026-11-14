@@ -1,0 +1,16 @@
+{
+  "test": "wrapper matches official metric infer_image on same source frame",
+  "passed": true,
+  "device": "mps",
+  "sourceCommit": "a561b849ebae10a6f5ef49e26c83cbbcd36c71bf",
+  "checkpointSha256": "9203e538d35255c90dda4b7fedb47ff33fe725497bcca3b1e53b3a65ee63f0cb",
+  "modelInputShape": [
+    1,
+    3,
+    924,
+    518
+  ],
+  "maxAbsoluteDifferenceMeters": 0.0,
+  "validatedForProduction": false,
+  "scope": "Implementation parity, not physical depth accuracy."
+}

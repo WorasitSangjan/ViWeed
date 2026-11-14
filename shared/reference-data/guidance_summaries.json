@@ -1,0 +1,337 @@
+{
+  "sourceDatabaseVersion": 21,
+  "note": "Presentation summaries matched to exact saved text. Unknown text is displayed without summarizing; original wording remains available.",
+  "entries": [
+    {
+      "id": "scenarioYoungActive",
+      "sourceText": "Young vines with active growth: review under-vine competition while protecting green bark and shoots from spray contact. Age alone does not confirm establishment or label exceptions.",
+      "bullets": [
+        "Check weed competition under young vines. Keep spray off green bark and shoots.",
+        "Check establishment requirements and label exceptions; vine age alone is not enough."
+      ]
+    },
+    {
+      "id": "scenarioFruitDevelopment",
+      "sourceText": "Fruit development: protect fruit and green vine tissue. Check grape type and growing-season restrictions; active growth is not a dormant-use window.",
+      "bullets": [
+        "Protect fruit and green vine tissue.",
+        "Check grape type and growing-season restrictions. Active growth is not a dormant-use window."
+      ]
+    },
+    {
+      "id": "scenarioHarvestExpected",
+      "sourceText": "Harvest expected: compare the intended application date with the actual harvest date and the exact product's preharvest interval. A yes/no answer cannot verify that interval.",
+      "bullets": [
+        "Check the days between application and harvest against your product's required waiting period.",
+        "The harvest date is still needed; selecting Yes does not confirm this check."
+      ]
+    },
+    {
+      "id": "scenarioGrassChecks",
+      "sourceText": "Confirm the grass-type weed species and size, including whether it is annual or perennial. A monocot result does not establish sedge control or resistance status.",
+      "bullets": [
+        "Identify grass-type species, size and whether they are annual or perennial.",
+        "A monocot detection does not confirm sedge control or herbicide resistance."
+      ]
+    },
+    {
+      "id": "scenarioBroadleafChecks",
+      "sourceText": "Confirm broadleaf species and size, and whether regrowth is from perennial roots. A broadleaf count alone does not establish control by a particular ingredient.",
+      "bullets": [
+        "Identify broadleaf species and size. Check for regrowth from perennial roots.",
+        "Check that the ingredient controls those species; a dicot count alone cannot confirm this."
+      ]
+    },
+    {
+      "id": "scenarioMixedChecks",
+      "sourceText": "Check species and weed growth stage in both groups. A grass-only or broadleaf-only option leaves the other group unresolved; one broad-spectrum reference still needs species confirmation.",
+      "bullets": [
+        "Plan for both weed groups; a grass-only or broadleaf-only option does not address the other group.",
+        "Identify species and growth stage in both groups, even when reviewing a broad-spectrum option."
+      ]
+    },
+    {
+      "id": "scenarioNoWeeds",
+      "sourceText": "No counted weeds is not proof that control or prevention is needed. Review the video and field conditions; no ingredient is selected from an empty detection.",
+      "bullets": [
+        "Review the video and field before deciding whether control or prevention is needed.",
+        "No ingredient is selected when no weeds were counted."
+      ]
+    },
+    {
+      "id": "scenarioUnconfirmedWeeds",
+      "sourceText": "Weed groups are unconfirmed. Review or repeat detection before matching ingredient references; no species or control choice can be established from this result.",
+      "bullets": [
+        "Review or repeat detection before matching herbicide references.",
+        "This result cannot confirm weed species or a control choice."
+      ]
+    },
+    {
+      "id": "scenarioYoungVines",
+      "sourceText": "Young vines: check weeds close to the trunks; competition can affect establishment. Protect trunks and roots, including when checking label minimum ages.",
+      "bullets": [
+        "Check weeds near young vine trunks; competition can affect establishment.",
+        "Protect trunks and roots. Check the product label's minimum vine age."
+      ]
+    },
+    {
+      "id": "scenarioEstablishedVines",
+      "sourceText": "Check for young replacement vines and exposed green tissue even in an established row. A mature-row age does not verify every vine's protection or label eligibility.",
+      "bullets": [
+        "Check for young replacement vines and exposed green tissue.",
+        "An established row does not mean every vine meets the label requirements or is protected."
+      ]
+    },
+    {
+      "id": "scenarioMixedAges",
+      "sourceText": "Mixed ages: check the youngest and replacement vines separately. Do not apply mature-vine restrictions or protection assumptions to the whole row.",
+      "bullets": [
+        "Check the youngest and replacement vines separately.",
+        "Do not assume mature-vine requirements or protection apply to the whole row."
+      ]
+    },
+    {
+      "id": "scenarioUnknownAge",
+      "sourceText": "Vine age is unconfirmed. Check planting and transplant dates before considering an age-restricted use; no mature-vine eligibility is inferred.",
+      "bullets": [
+        "Confirm planting and transplant dates before reviewing an age-restricted use.",
+        "Unknown vine age does not confirm that mature-vine uses are allowed."
+      ]
+    },
+    {
+      "id": "scenarioBeforeBudbreak",
+      "sourceText": "Before budbreak: inspect actual bud development before considering dormant-only uses. Existing weeds still need an emerged-weed check; prevention-only references do not control them.",
+      "bullets": [
+        "Inspect the buds before considering a dormant-only use.",
+        "Check options for weeds already growing. Prevention-only references do not control them."
+      ]
+    },
+    {
+      "id": "scenarioBudbreakToFlowering",
+      "sourceText": "Budbreak to flowering: protect new shoots and leaves. Dormant-only uses conflict with active growth; a postbloom exception cannot be assumed before flowering finishes.",
+      "bullets": [
+        "Protect new shoots and leaves. Dormant-only uses do not fit active growth.",
+        "Do not assume a postbloom exception applies before flowering finishes."
+      ]
+    },
+    {
+      "id": "scenarioFloweringToFruitSet",
+      "sourceText": "Flowering to fruit set: protect blooms, leaves and developing fruit. This stage does not confirm that bloom or shatter is complete for a narrowly timed label use.",
+      "bullets": [
+        "Protect blooms, leaves and developing fruit.",
+        "Confirm that bloom or shatter has finished if the label requires it; this stage alone does not confirm the timing."
+      ]
+    },
+    {
+      "id": "scenarioAfterHarvest",
+      "sourceText": "After harvest is not proof of dormancy or bare vines. Inspect remaining leaves and green shoots, and confirm the exact label's seasonal window.",
+      "bullets": [
+        "After harvest does not mean vines are dormant or bare. Check remaining leaves and green shoots.",
+        "Confirm the seasonal application window on your product's label."
+      ]
+    },
+    {
+      "id": "scenarioUnknownStage",
+      "sourceText": "Growth stage is unconfirmed. Do not infer a dormant, postbloom or postharvest use window; inspect the vines before selecting a timed use.",
+      "bullets": [
+        "Inspect the vines to confirm their growth stage before selecting a time-specific use.",
+        "Do not assume dormant, postbloom or postharvest conditions."
+      ]
+    },
+    {
+      "id": "scenarioNoHarvest",
+      "sourceText": "No harvest this season does not prove nonbearing eligibility. Some labels require a full fruit-free year after application; check the exact definition and future harvest plans.",
+      "bullets": [
+        "No harvest this season does not automatically qualify vines for nonbearing-only uses.",
+        "Some labels require a full fruit-free year after application. Check the label definition and future harvest plans."
+      ]
+    },
+    {
+      "id": "scenarioUnknownHarvest",
+      "sourceText": "Harvest plans are unconfirmed. Keep harvest-interval and nonbearing-only uses unresolved until dates and bearing status are checked.",
+      "bullets": [
+        "Confirm harvest dates and whether the vines will bear fruit.",
+        "Harvest waiting periods and nonbearing-only requirements remain unconfirmed."
+      ]
+    },
+    {
+      "id": "scenarioCalifornia",
+      "sourceText": "California: check the exact product's current DPR registration and county restrictions. Restricted-material use may also need county permit and notice checks; these are not verified offline.",
+      "bullets": [
+        "Check your product's current California DPR registration and county restrictions.",
+        "Restricted materials may need county permits and notices. The offline app has not verified these checks."
+      ]
+    },
+    {
+      "id": "scenarioIdaho",
+      "sourceText": "Idaho: the catalog's reference products were found in Idaho's product registry on 2026-11-08, except those listed as not shown. Verify the exact product and its current Idaho registration with ISDA; special-local-needs labels and county rules are not checked offline.",
+      "bullets": [
+        "Most reference products were found in Idaho's product registry on 2026-11-08; any that were not are listed as not shown.",
+        "Check your product's current Idaho registration with ISDA. Special-local-needs labels and county rules have not been checked."
+      ]
+    },
+    {
+      "id": "scenarioMichigan",
+      "sourceText": "Michigan: the catalog's reference products were checked in MDARD's list of registered pesticides on 2026-11-09; any not registered there are listed as not shown. Verify the exact product and its current Michigan registration with MDARD.",
+      "bullets": [
+        "Reference products were checked in Michigan's list of registered pesticides on 2026-11-09; any not registered there are listed as not shown.",
+        "Check your product's current Michigan registration with MDARD."
+      ]
+    },
+    {
+      "id": "scenarioNewYork",
+      "sourceText": "New York: the catalog's reference products were checked in NYSDEC's product database on 2026-11-08; any not registered there are listed as not shown. Nassau and Suffolk counties (Long Island) have extra restrictions and some products are state restricted use. Verify the exact product with NYSDEC; special-local-needs labels are not checked offline.",
+      "bullets": [
+        "Reference products were checked in NYSDEC's product database on 2026-11-08; any not registered in New York are listed as not shown.",
+        "Nassau and Suffolk counties (Long Island) have extra restrictions, and some products are state restricted use. Check your product with NYSDEC."
+      ]
+    },
+    {
+      "id": "scenarioPennsylvania",
+      "sourceText": "Pennsylvania: the catalog's reference products were checked in the Department of Agriculture's product registration search (fiscal year 2026) on 2026-11-08; any not registered there are listed as not shown. Verify the exact product and its current registration; special-local-needs labels and county rules are not checked offline.",
+      "bullets": [
+        "Reference products were checked in Pennsylvania's product registration search on 2026-11-08; any not registered there are listed as not shown.",
+        "Check your product's current Pennsylvania registration. Special-local-needs labels and county rules have not been checked."
+      ]
+    },
+    {
+      "id": "scenarioOregon",
+      "sourceText": "Oregon: verify the exact product's current ODA registration, accepted label and any special-local-needs directions. An EPA reference alone is not an Oregon use check.",
+      "bullets": [
+        "Check your product's current Oregon ODA registration, accepted label and any special-local-needs directions.",
+        "An EPA label reference alone does not confirm an Oregon use."
+      ]
+    },
+    {
+      "id": "scenarioWashington",
+      "sourceText": "Washington: verify the exact product and current accepted label in WSDA's registration search, including any special-local-needs directions. State approval has not been checked offline.",
+      "bullets": [
+        "Check your product's current accepted label in Washington WSDA's registration search, including any special-local-needs directions.",
+        "The offline app has not verified state approval."
+      ]
+    },
+    {
+      "id": "scenarioUnknownState",
+      "sourceText": "State is missing or unrecognized. Add the vineyard state to your saved answers; no local registration or county requirement is inferred from the phone's location.",
+      "bullets": [
+        "Add the vineyard state in Edit answers so the app can select local checks.",
+        "The phone's location does not confirm local registration or county requirements."
+      ]
+    },
+    {
+      "id": "scenarioOutsideStates",
+      "sourceText": "This vineyard is outside the current CA/ID/MI/NY/OR/PA/WA reference scope. General checks are not a local ingredient or product assessment; consult the responsible state authority.",
+      "bullets": [
+        "Local references currently cover California, Idaho, Michigan, New York, Oregon, Pennsylvania and Washington only.",
+        "For another state, check with its responsible authority. General checks do not assess local ingredient or product use."
+      ]
+    },
+    {
+      "id": "scenarioMissingCountry",
+      "sourceText": "Add the vineyard country before using local herbicide references. A state name or phone GPS does not establish the applicable jurisdiction.",
+      "bullets": [
+        "Add the vineyard country in Edit answers before using local herbicide references.",
+        "A state name or the phone's GPS does not confirm which country's rules apply."
+      ]
+    },
+    {
+      "id": "scenarioOutsideUS",
+      "sourceText": "Outside the US reference scope: no local herbicide assessment is available. Do not carry US ingredient or product directions into another country's use decision.",
+      "bullets": [
+        "No local herbicide assessment is available outside the United States.",
+        "Do not use US ingredient or product directions to decide what is allowed in another country."
+      ]
+    },
+    {
+      "id": "regionScopeNote",
+      "sourceText": "This guidance is built from California, Oregon, and Pacific Northwest sources (UC IPM, the PNW Handbook, OSU Extension) and has not been verified for other regions or countries. Specific restrictions such as pre-harvest intervals, vine-age limits, and soil or groundwater rules are drawn from those sources and may not match your local regulations. Ingredient legality also varies by country: for example, paraquat is banned in the European Union and many other countries even though it is registered for use in the United States. Always confirm which active ingredients and products are legally registered and permitted in your own country and region before use.",
+      "bullets": [
+        "Sources cover California, Oregon and the Pacific Northwest: UC IPM, the PNW Handbook and OSU Extension.",
+        "This guidance has not been verified for other regions or countries.",
+        "Pre-harvest intervals, vine-age limits, soil and groundwater restrictions may differ locally.",
+        "An ingredient listed here may be banned or unregistered where you farm. Confirm local product and ingredient registration before use."
+      ]
+    },
+    {
+      "id": "densityAssessmentNote",
+      "sourceText": "Precision weed-management research uses a weed density or ground-cover threshold as the trigger for treatment, not the presence of any weed at all (the economic threshold concept). Ground cover here is compared against a reference range from that research that has not been validated locally. Weed density per square meter has no defensible numeric threshold for vineyards, so it is not classified. Use both as context alongside your own field judgment, not as an automatic treatment trigger.",
+      "bullets": [
+        "Weed presence alone does not establish a need for treatment.",
+        "The ground-cover reference range comes from external research and has not been validated locally.",
+        "This app has no validated vineyard weed-density threshold, so density is not classified.",
+        "Use counts and cover with field judgment, not as automatic treatment triggers."
+      ]
+    },
+    {
+      "id": "vineAgeCaveat",
+      "sourceText": "This range was not derived from vineyard data, let alone young-vine data. Weed competition severity in vineyards depends heavily on vine age: reviews report weeds reducing one-year-old vine dry mass by as much as 80% and node counts by around 28% (we could not trace these figures to primary papers), while a separate study in a mature vineyard found no significant yield impact even at high weed density. This app is currently scoped to young, establishing vineyards (roughly 0 to 5 years old), where weed competition is known to be most damaging, so treating before ground cover reaches the published 0.5% to 1.5% range may be reasonable rather than waiting for it, since that range reflects other crops and was not validated for young vines.",
+      "bullets": [
+        "The reference range comes from other crops, not vineyards or young-vine studies.",
+        "Weed competition can differ with vine age; findings from mature vines cannot be assumed to apply to young vines.",
+        "Some reported young-vine impact figures could not be traced to primary papers and should not be treated as validated.",
+        "The app's stated scope is young, establishing vineyards, roughly 0 to 5 years old.",
+        "The saved note discusses earlier attention for young vines, but the 0.5% to 1.5% range is not a validated threshold for them."
+      ]
+    },
+    {
+      "id": "multiTypeTreatmentNote",
+      "sourceText": "When both grass and broadleaf weeds are above the treatment threshold, there are three common approaches, not one default: (1) tank-mix a compatible grass-selective and broadleaf-selective product into a single pass, (2) use one broad-spectrum product instead (see the combined option below), or (3) apply each product in a separate pass. Tank-mixing carries real compatibility risk. Published row-crop research (peanut, soybean, cotton) documents that several broadleaf herbicides, including dicamba, imazapic, bentazon and 2,4-DB, antagonize and reduce grass control when tank-mixed with clethodim, one of the grass-selective candidates here. Those broadleaf products are not this app's vineyard candidates, and the same antagonism has not been shown for them, so read this as a caution by analogy, not a confirmed vineyard result. Mixing order can also cause physical incompatibility. This app cannot verify product-specific tank-mix compatibility. Check both product labels, follow the labeled mixing order, and jar-test a small batch before filling the tank.",
+      "bullets": [
+        "If both weed types warrant treatment, options include a compatible tank mix, a broad-spectrum product, or separate passes. There is no default choice.",
+        "Tank mixes can reduce weed control or cause physical incompatibility.",
+        "The cited antagonism evidence concerns other crops and broadleaf products, not this app's vineyard candidates; it is not a confirmed vineyard result for these options.",
+        "The app cannot verify product-specific tank-mix compatibility.",
+        "Check both product labels, follow the labelled mixing order, and jar-test a small batch before filling the tank."
+      ]
+    },
+    {
+      "id": "globalSafetyNote",
+      "sourceText": "Preliminary only. This is not a product or rate recommendation. Before choosing a product or rate, verify the current product label, crop and site, state registration, vine age, weed stage and species, PHI, REI, PPE, maximum seasonal use, and drift restrictions.",
+      "bullets": [
+        "Preliminary only: not a final product or application-rate recommendation.",
+        "Verify the current product label, crop and site, and state registration.",
+        "Confirm vine age, weed species and growth stage.",
+        "Check the pre-harvest interval (PHI), restricted-entry interval (REI), and required protective equipment (PPE).",
+        "Check maximum seasonal use and drift restrictions."
+      ]
+    },
+    {
+      "id": "carrierVolumeBasis",
+      "sourceText": "The area used here is the camera's view width times the row length you entered, which is usually wider than the strip you actually spray under the vines, so treat this as an upper estimate. It is a general coverage figure for directed under-vine sprays, applied across all categories in this database, and it is a carrier (water/solution) volume, not a chemical dose. Confirm against your sprayer calibration and the specific product label before use; sprayer output can be verified using the ISO 5682-2 and ISO 5682-3 test methods.",
+      "bullets": [
+        "Camera view width multiplied by entered row length may exceed the actual sprayed strip, so this can overestimate carrier volume.",
+        "This is a general under-vine coverage figure applied across database categories, not product-specific calibration.",
+        "It estimates water/solution volume, not a chemical dose.",
+        "Confirm the treated area, sprayer calibration and specific product label before use.",
+        "The saved note cites ISO 5682-2 and ISO 5682-3 as sprayer-output test methods."
+      ]
+    },
+    {
+      "id": "coverBelow",
+      "sourceText": "Precision-spraying research generally finds that treating very sparse weed cover does not reliably justify the herbicide cost. The cutoff used here is a reference figure from that row-crop literature, not a rule for this site or for young vines, so monitoring may be enough for older vines but is not assured for young ones (see the vine-age note).",
+      "bullets": [
+        "Cover is below the external reference range; the saved reasoning questions the cost benefit of treating very sparse cover.",
+        "The reference comes from other crops and is not a validated rule for this site or for young vines.",
+        "Monitoring may be enough for some older vines, but that is not assured for young vines."
+      ]
+    },
+    {
+      "id": "coverWithin",
+      "sourceText": "Ground cover falls inside the reference range where precision-spraying research treats weeds as worth targeting. This is a reasonable point to plan treatment, subject to the label, safety, and legal checks below.",
+      "bullets": [
+        "Cover falls within the external reference range used by the database.",
+        "This is context for reviewing treatment options, not a locally validated vineyard treatment trigger.",
+        "Any treatment decision still requires the product label, safety and legal checks."
+      ]
+    },
+    {
+      "id": "coverAbove",
+      "sourceText": "Ground cover is above the reference range from precision-spraying research. Treatment is likely warranted here; prioritize this area if you are managing multiple rows.",
+      "bullets": [
+        "Cover is above the external reference range used by the database.",
+        "The saved reasoning suggests prioritizing this area, but the range is not a validated vineyard treatment trigger.",
+        "Confirm field conditions, the current product label, safety and legal requirements before deciding whether to treat."
+      ]
+    }
+  ]
+}

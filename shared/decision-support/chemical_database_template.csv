@@ -1,0 +1,4 @@
+product_name,active_ingredient,weed_group,crop,region,rate_per_area,min_volume_cm3,max_volume_cm3,label_notes
+REPLACE_WITH_APPROVED_PRODUCT,REPLACE_WITH_ACTIVE_INGREDIENT,monocot,any,any,REPLACE_WITH_LABEL_RATE,0,999999,Use only verified local label and extension guidance.
+REPLACE_WITH_APPROVED_PRODUCT,REPLACE_WITH_ACTIVE_INGREDIENT,dicot,any,any,REPLACE_WITH_LABEL_RATE,0,999999,Use only verified local label and extension guidance.
+

@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-14",
+  "checks": [
+    {
+      "widthDp": 414,
+      "fontScale": 1.0,
+      "passed": true
+    },
+    {
+      "widthDp": 320,
+      "fontScale": 1.5,
+      "passed": true
+    }
+  ],
+  "scope": "Production technical-details section with isolated results; width/font simulations on Samsung SM-S928U1, no inference or history changes."
+}

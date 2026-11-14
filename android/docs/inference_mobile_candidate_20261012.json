@@ -1,0 +1,171 @@
+{
+  "device": "samsung SM-S928U1",
+  "sdk": 36,
+  "sourceVideo": "\/storage\/emulated\/0\/Android\/data\/com.paperweed.weedscanner\/files\/row_videos\/import_20261011_170713.mp4",
+  "confidenceThreshold": 0.1,
+  "timedRounds": 2,
+  "warmupRuns": 2,
+  "runs": [
+    {
+      "name": "current",
+      "thermalBefore": 0,
+      "initializationMs": 114.888177,
+      "status": "ok",
+      "inferenceMs": [
+        1157.662135,
+        1153.145364,
+        1152.999114,
+        1153.303802,
+        1154.253229,
+        1156.101771,
+        1169.793853,
+        1154.256458,
+        1153.704271,
+        1155.90625
+      ],
+      "meanMs": 1156.1126247,
+      "medianMs": 1154.2548434999999,
+      "p90Ms": 1157.662135,
+      "detectionsPerFrame": [
+        2,
+        2,
+        2,
+        7,
+        3
+      ],
+      "mismatchedFrames": 0,
+      "comparison": "Same count and classes; matched box IoU >= 0.99; confidence difference <= 0.005",
+      "thermalAfter": 0
+    },
+    {
+      "name": "mobile_cpu_1",
+      "thermalBefore": 0,
+      "initializationMs": 1107.358697,
+      "status": "ok",
+      "inferenceMs": [
+        1156.401666,
+        1152.187031,
+        1145.381666,
+        1147.208958,
+        1146.850573,
+        1149.298905,
+        1144.440208,
+        1148.772604,
+        1146.266198,
+        1147.001874
+      ],
+      "meanMs": 1148.3809683,
+      "medianMs": 1147.1054159999999,
+      "p90Ms": 1152.187031,
+      "detectionsPerFrame": [
+        2,
+        2,
+        2,
+        7,
+        3
+      ],
+      "mismatchedFrames": 0,
+      "comparison": "Same count and classes; matched box IoU >= 0.99; confidence difference <= 0.005",
+      "thermalAfter": 0
+    },
+    {
+      "name": "mobile_cpu_4",
+      "thermalBefore": 0,
+      "initializationMs": 1026.245104,
+      "status": "ok",
+      "inferenceMs": [
+        1142.025468,
+        1135.419375,
+        1138.413125,
+        1145.493958,
+        1142.342187,
+        1140.501822,
+        1138.549583,
+        1140.458385,
+        1145.104739,
+        1155.964427
+      ],
+      "meanMs": 1142.4273069000003,
+      "medianMs": 1141.263645,
+      "p90Ms": 1145.493958,
+      "detectionsPerFrame": [
+        2,
+        2,
+        2,
+        7,
+        3
+      ],
+      "mismatchedFrames": 0,
+      "comparison": "Same count and classes; matched box IoU >= 0.99; confidence difference <= 0.005",
+      "thermalAfter": 0
+    },
+    {
+      "name": "mobile_gpu",
+      "thermalBefore": 0,
+      "status": "failed",
+      "error": "IllegalArgumentException: Internal error: Failed to apply delegate: Can not open OpenCL library on this device - undefined symbol: clEnqueueReleaseEGLObjectsKHR\nFalling back to OpenGL\nTfLiteGpuDelegate Init: Batch size mismatch, expected 1 but got 32\nTfLiteGpuDelegate Prepare: delegate is not initialized\nNode number 486 (TfLiteGpuDelegateV2) failed to prepare.\nRestored original execution plan after delegate application failure.",
+      "thermalAfter": 0
+    },
+    {
+      "name": "current_repeat",
+      "thermalBefore": 0,
+      "initializationMs": 107.945625,
+      "status": "ok",
+      "inferenceMs": [
+        1154.194583,
+        1156.601405,
+        1154.257864,
+        1159.514479,
+        1158.728021,
+        1155.432916,
+        1155.541823,
+        1156.777291,
+        1153.629375,
+        1156.504427
+      ],
+      "meanMs": 1156.1182184000002,
+      "medianMs": 1156.0231250000002,
+      "p90Ms": 1158.728021,
+      "detectionsPerFrame": [
+        2,
+        2,
+        2,
+        7,
+        3
+      ],
+      "mismatchedFrames": 0,
+      "comparison": "Same count and classes; matched box IoU >= 0.99; confidence difference <= 0.005",
+      "thermalAfter": 0
+    }
+  ],
+  "modelSha256": "16c0d7c72b165fd870745b357ca6bb224ecd65fdd210ec50f04520fa7606778a",
+  "inputShape": [
+    1,
+    3,
+    960,
+    960
+  ],
+  "outputShape": [
+    1,
+    300,
+    6
+  ],
+  "sourceDurationMs": 97289,
+  "sourceFrameWidth": 1080,
+  "sourceFrameHeight": 1920,
+  "frameTimesUs": [
+    972000,
+    9728000,
+    24322000,
+    48644000,
+    72966000
+  ],
+  "decodeAndPreprocessMs": [
+    416.123177,
+    353.438177,
+    436.200989,
+    323.544011,
+    531.786615
+  ],
+  "candidateSha256": "5c8c317a8e7a0810add13f9108ac84971fdafbd0a3ccdf2adc829a69b9e7d150"
+}

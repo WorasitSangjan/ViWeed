@@ -1,0 +1,76 @@
+{
+  "reviews": [
+    {
+      "previousFrame": 156,
+      "previousId": 46,
+      "currentFrame": 158,
+      "currentId": 46,
+      "sameWeed": false,
+      "beforeId": 6,
+      "afterId": 8,
+      "passed": true
+    },
+    {
+      "previousFrame": 207,
+      "previousId": 64,
+      "currentFrame": 209,
+      "currentId": 64,
+      "sameWeed": false,
+      "beforeId": 3,
+      "afterId": 5,
+      "passed": true
+    },
+    {
+      "previousFrame": 218,
+      "previousId": 72,
+      "currentFrame": 220,
+      "currentId": 72,
+      "sameWeed": false,
+      "beforeId": 2,
+      "afterId": 3,
+      "passed": true
+    },
+    {
+      "previousFrame": 221,
+      "previousId": 73,
+      "currentFrame": 222,
+      "currentId": 74,
+      "sameWeed": true,
+      "beforeId": 4,
+      "afterId": 4,
+      "passed": true
+    },
+    {
+      "previousFrame": 221,
+      "previousId": 73,
+      "currentFrame": 223,
+      "currentId": 73,
+      "sameWeed": false,
+      "beforeId": 4,
+      "afterId": 5,
+      "passed": true
+    },
+    {
+      "previousFrame": 222,
+      "previousId": 74,
+      "currentFrame": 223,
+      "currentId": 73,
+      "sameWeed": false,
+      "beforeId": 4,
+      "afterId": 5,
+      "passed": true
+    },
+    {
+      "previousFrame": 223,
+      "previousId": 73,
+      "currentFrame": 224,
+      "currentId": 73,
+      "sameWeed": true,
+      "beforeId": 5,
+      "afterId": 5,
+      "passed": true
+    }
+  ],
+  "elapsedMs": 13827.019683,
+  "scope": "Seven existing fixed-timestamp reviewed relationships; not whole-video ground-truth counting accuracy. Full replay diagnostics retained locally under build/area_selection_20261017/."
+}

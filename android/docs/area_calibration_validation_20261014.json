@@ -1,0 +1,260 @@
+{
+  "date": "2026-10-14",
+  "checks": [
+    {
+      "test": "com.paperweed.weedscanner.AreaCalibrationPersistenceTest",
+      "tests": 3,
+      "passed": true
+    },
+    {
+      "test": "com.paperweed.weedscanner.AreaStatusDisplayTest#missingAreaIsRedWithVisibleReason",
+      "tests": 1,
+      "passed": true
+    },
+    {
+      "test": "com.paperweed.weedscanner.AreaStatusDisplayTest#zeroAreaIsGreenNotUnavailable",
+      "tests": 1,
+      "passed": true
+    },
+    {
+      "test": "com.paperweed.weedscanner.AreaStatusDisplayTest#allMissingInputsFitAtLargerTextSize",
+      "tests": 1,
+      "passed": true
+    },
+    {
+      "test": "com.paperweed.weedscanner.AreaStatusDisplayTest#reasonsRoundTripAndOldHistoryStillLoads",
+      "tests": 1,
+      "passed": true
+    },
+    {
+      "test": "com.paperweed.weedscanner.ml.VegetationAreaTest",
+      "tests": 1,
+      "passed": true
+    },
+    {
+      "test": "com.paperweed.weedscanner.ml.AreaPipelineValidationTest",
+      "tests": 1,
+      "passed": true
+    },
+    {
+      "test": "com.paperweed.weedscanner.ml.UserCountingReviewTest#replayReviewedIdentities",
+      "tests": 1,
+      "passed": true
+    }
+  ],
+  "pipeline": {
+    "cases": [
+      {
+        "name": "valid_synthetic_calibration",
+        "frames": 7,
+        "counts": [
+          7,
+          6,
+          1
+        ],
+        "areaM2": 0.16144161216134825,
+        "failures": [],
+        "elapsedMs": 5316.231873,
+        "stageMs": {
+          "decode": 826.632397,
+          "tracking": 660.1642179999999,
+          "preprocess": 120.340677,
+          "modelExecution": 525.125783,
+          "postprocess": 91.42499799999999,
+          "counting": 135.28927,
+          "export": 39.576512
+        }
+      },
+      {
+        "name": "negative_tilt",
+        "frames": 7,
+        "counts": [
+          7,
+          6,
+          1
+        ],
+        "areaM2": null,
+        "failures": [
+          "CameraTilt"
+        ],
+        "elapsedMs": 4178.638227,
+        "stageMs": {
+          "decode": 692.815939,
+          "tracking": 713.8035889999999,
+          "preprocess": 85.75682199999999,
+          "modelExecution": 512.586615,
+          "postprocess": 36.834478,
+          "counting": 3.640885,
+          "export": 39.84922099999999
+        }
+      },
+      {
+        "name": "missing_tilt",
+        "frames": 7,
+        "counts": [
+          7,
+          6,
+          1
+        ],
+        "areaM2": null,
+        "failures": [
+          "CameraTilt"
+        ],
+        "elapsedMs": 4195.951301,
+        "stageMs": {
+          "decode": 557.022031,
+          "tracking": 710.568853,
+          "preprocess": 83.80286600000001,
+          "modelExecution": 533.080884,
+          "postprocess": 38.82849,
+          "counting": 3.495835,
+          "export": 46.979842999999995
+        }
+      },
+      {
+        "name": "missing_fov",
+        "frames": 7,
+        "counts": [
+          7,
+          6,
+          1
+        ],
+        "areaM2": null,
+        "failures": [
+          "FieldOfView"
+        ],
+        "elapsedMs": 3973.371665,
+        "stageMs": {
+          "decode": 558.305625,
+          "tracking": 603.931874,
+          "preprocess": 82.69291600000001,
+          "modelExecution": 526.371251,
+          "postprocess": 33.109115,
+          "counting": 3.320936,
+          "export": 35.26474
+        }
+      },
+      {
+        "name": "missing_height",
+        "frames": 7,
+        "counts": [
+          7,
+          6,
+          1
+        ],
+        "areaM2": null,
+        "failures": [
+          "CameraHeight"
+        ],
+        "elapsedMs": 4001.865259,
+        "stageMs": {
+          "decode": 525.17526,
+          "tracking": 689.291091,
+          "preprocess": 83.105155,
+          "modelExecution": 536.354585,
+          "postprocess": 34.338072000000004,
+          "counting": 3.3543770000000004,
+          "export": 34.072082
+        }
+      },
+      {
+        "name": "unconfirmed_fov",
+        "frames": 7,
+        "counts": [
+          7,
+          6,
+          1
+        ],
+        "areaM2": null,
+        "failures": [
+          "FieldOfView"
+        ],
+        "elapsedMs": 4052.907707,
+        "stageMs": {
+          "decode": 551.8798449999999,
+          "tracking": 745.356978,
+          "preprocess": 83.622813,
+          "modelExecution": 518.19125,
+          "postprocess": 34.608228,
+          "counting": 3.386458,
+          "export": 34.301668
+        }
+      }
+    ],
+    "passed": true,
+    "note": "Synthetic calibration exercises implementation; not physical field accuracy."
+  },
+  "retained_counting_review": [
+    {
+      "previousFrame": 156,
+      "previousId": 46,
+      "currentFrame": 158,
+      "currentId": 46,
+      "sameWeed": false,
+      "beforeId": 6,
+      "afterId": 8,
+      "passed": true
+    },
+    {
+      "previousFrame": 207,
+      "previousId": 64,
+      "currentFrame": 209,
+      "currentId": 64,
+      "sameWeed": false,
+      "beforeId": 3,
+      "afterId": 5,
+      "passed": true
+    },
+    {
+      "previousFrame": 218,
+      "previousId": 72,
+      "currentFrame": 220,
+      "currentId": 72,
+      "sameWeed": false,
+      "beforeId": 2,
+      "afterId": 3,
+      "passed": true
+    },
+    {
+      "previousFrame": 221,
+      "previousId": 73,
+      "currentFrame": 222,
+      "currentId": 74,
+      "sameWeed": true,
+      "beforeId": 4,
+      "afterId": 4,
+      "passed": true
+    },
+    {
+      "previousFrame": 221,
+      "previousId": 73,
+      "currentFrame": 223,
+      "currentId": 73,
+      "sameWeed": false,
+      "beforeId": 4,
+      "afterId": 5,
+      "passed": true
+    },
+    {
+      "previousFrame": 222,
+      "previousId": 74,
+      "currentFrame": 223,
+      "currentId": 73,
+      "sameWeed": false,
+      "beforeId": 4,
+      "afterId": 5,
+      "passed": true
+    },
+    {
+      "previousFrame": 223,
+      "previousId": 73,
+      "currentFrame": 224,
+      "currentId": 73,
+      "sameWeed": true,
+      "beforeId": 5,
+      "afterId": 5,
+      "passed": true
+    }
+  ],
+  "note": "One Samsung device; synthetic area calibration, not physical field accuracy."
+}

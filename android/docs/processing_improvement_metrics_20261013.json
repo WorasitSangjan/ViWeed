@@ -1,0 +1,164 @@
+{
+  "recorded_project_date": "2026-10-13",
+  "device": "samsung SM-S928U1",
+  "android_sdk": 36,
+  "source_video": "import_20261011_170713.mp4",
+  "source_duration_seconds": 97.289,
+  "source_dimensions": [
+    1080,
+    1920
+  ],
+  "source_video_sha256": null,
+  "source_hash_note": "Not recorded in these reports; preserve and hash the source before publication.",
+  "confidence_threshold": 0.1,
+  "sampled_frames_per_pipeline_validation": 285,
+  "cases": [
+    {
+      "name": "24000000/Fast",
+      "sampled_frames": 9,
+      "cpu_seconds": 14.829628275,
+      "gpu_seconds": 8.309900465,
+      "gpu_pooled_seconds": 6.170441404,
+      "matching_outputs": {
+        "weedCount": 9,
+        "monocotCount": 8,
+        "dicotCount": 1,
+        "areaM2": 0.37685020045380024,
+        "volumeCm3": 49088
+      }
+    },
+    {
+      "name": "24000000/Standard",
+      "sampled_frames": 13,
+      "cpu_seconds": 22.048263794,
+      "gpu_seconds": 8.809156506999999,
+      "gpu_pooled_seconds": 5.838906404,
+      "matching_outputs": {
+        "weedCount": 16,
+        "monocotCount": 12,
+        "dicotCount": 4,
+        "areaM2": 0.5692956188254398,
+        "volumeCm3": 74559
+      }
+    },
+    {
+      "name": "24000000/High",
+      "sampled_frames": 22,
+      "cpu_seconds": 40.418273318,
+      "gpu_seconds": 12.354498484,
+      "gpu_pooled_seconds": 7.597123486,
+      "matching_outputs": {
+        "weedCount": 10,
+        "monocotCount": 5,
+        "dicotCount": 5,
+        "areaM2": 0.21251767274485964,
+        "volumeCm3": 28783
+      }
+    },
+    {
+      "name": "48000000/Fast",
+      "sampled_frames": 9,
+      "cpu_seconds": 19.418649159,
+      "gpu_seconds": 8.140897028,
+      "gpu_pooled_seconds": 6.19481255,
+      "matching_outputs": {
+        "weedCount": 23,
+        "monocotCount": 7,
+        "dicotCount": 16,
+        "areaM2": 0.545628666834659,
+        "volumeCm3": 78568
+      }
+    },
+    {
+      "name": "48000000/Standard",
+      "sampled_frames": 14,
+      "cpu_seconds": 30.933636030000002,
+      "gpu_seconds": 9.932629839999999,
+      "gpu_pooled_seconds": 7.177266091000001,
+      "matching_outputs": {
+        "weedCount": 33,
+        "monocotCount": 9,
+        "dicotCount": 24,
+        "areaM2": 1.0922509568756564,
+        "volumeCm3": 161310
+      }
+    },
+    {
+      "name": "48000000/High",
+      "sampled_frames": 23,
+      "cpu_seconds": 49.095419459999995,
+      "gpu_seconds": 12.950146401,
+      "gpu_pooled_seconds": 8.675567757000001,
+      "matching_outputs": {
+        "weedCount": 33,
+        "monocotCount": 8,
+        "dicotCount": 25,
+        "areaM2": 0.7557141037989324,
+        "volumeCm3": 109991
+      }
+    },
+    {
+      "name": "-1/Fast",
+      "sampled_frames": 195,
+      "cpu_seconds": 431.79606296000003,
+      "gpu_seconds": 122.051877818,
+      "gpu_pooled_seconds": 80.954190073,
+      "matching_outputs": {
+        "weedCount": 224,
+        "monocotCount": 107,
+        "dicotCount": 117,
+        "areaM2": 8.899538261201084,
+        "volumeCm3": 1215519
+      }
+    }
+  ],
+  "full_fast_comparisons": {
+    "cpu_to_gpu_speedup": 3.537807616560239,
+    "cpu_to_final_speedup": 5.333832165705447,
+    "cpu_to_final_elapsed_reduction_percent": 81.25175354354741,
+    "previous_gpu_to_final_elapsed_reduction_percent": 33.67231088921352,
+    "final_processing_seconds_per_source_second": 0.8321001354007134
+  },
+  "input_preparation": {
+    "original_mean_ms": 110.8135546,
+    "pooled_mean_ms": 11.78862765,
+    "speedup": 9.400038570223227,
+    "exact_byte_comparisons": 20
+  },
+  "final_full_fast_stage_seconds": {
+    "decode": 15.666206862,
+    "tracking": 37.51368556900001,
+    "preprocess": 3.2608181739999993,
+    "modelExecution": 14.438262021999998,
+    "postprocess": 1.4735954230000006,
+    "counting": 4.584919482000003,
+    "export": 1.138196185
+  },
+  "final_full_fast_unattributed_seconds": 2.8785063559999884,
+  "thermal_status_by_validation_suite": {
+    "cpu": [
+      0,
+      0
+    ],
+    "gpu": [
+      0,
+      2
+    ],
+    "gpu_pooled": [
+      0,
+      1
+    ]
+  },
+  "scope": "Historical single-device descriptive timings; parity is not ground-truth accuracy.",
+  "raw_report_sha256": {
+    "inference_benchmark_20261012.json": "6139a595316d72718e245c6fc3732adf56ab86fc12c7e8b05108c6462592d888",
+    "inference_mobile_candidate_20261012.json": "6054b7c5249949e913cf40902a58a594827f48afdd471465c2535cbb829dd4e1",
+    "shared_decoder_frames_20261012.json": "433f227f05369a635ebcad6ed86330f709b4e1b1b313a3f4cf58794c78752d05",
+    "shared_decoder_pipeline_20261012.json": "483448d80a13dd828958cb617c2646129088ad42c8067499b74b5d0dc8b047f1",
+    "compiled_runtime_benchmark_20261013.json": "221485fb1d7917e55abcb62e19fb81d440c175fab5c44bfd9da7da35d3c900dc",
+    "gpu_pipeline_baseline_20261013.json": "ee6b6621748252c7dc31fc95e199ec5e988ecfb64829030672e2b2800a80d770",
+    "gpu_pipeline_validation_20261013.json": "cd53fb996894bf850aff0d94804224e983e9fc74a1ed178fa8bdfaecc3b1d2d2",
+    "input_preprocessor_benchmark_20261013.json": "87940148da0b53004f1b878066b6abf7f3fc19dd75a580b5f018e2a18ca2f9aa",
+    "pooled_input_pipeline_validation_20261013.json": "2d89f2c390ed31d1c6445d20b0cee402e0d29c4010b868a07a94f4340e39a819"
+  }
+}

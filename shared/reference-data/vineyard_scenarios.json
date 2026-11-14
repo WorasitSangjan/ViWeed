@@ -1,0 +1,693 @@
+{
+  "schemaVersion": 1,
+  "version": "US-vineyard-scenarios-2026-10-20.1",
+  "reviewedOn": "2026-10-20",
+  "reviewAfter": "2027-01-18",
+  "reviewedCatalogSha256": "fc67c6e14940b556ceabe113ccbecafb81b587b12bc7093f78daf762025f7b50",
+  "inputChoices": {
+    "VineAge": [
+      "FirstYear",
+      "TwoYears",
+      "ThreeYears",
+      "FourYears",
+      "FiveOrMore",
+      "Mixed",
+      "Unknown"
+    ],
+    "VineStage": [
+      "BeforeBudbreak",
+      "BudbreakToFlowering",
+      "FloweringToFruitSet",
+      "FruitDevelopment",
+      "AfterHarvest",
+      "Unknown"
+    ],
+    "Harvest": [
+      "Yes",
+      "No",
+      "Unknown"
+    ],
+    "WeedProfile": [
+      "None",
+      "Grass",
+      "Broadleaf",
+      "Mixed",
+      "Unconfirmed"
+    ],
+    "Country": [
+      "US",
+      "Missing",
+      "Other"
+    ],
+    "Region": [
+      "CA",
+      "ID",
+      "MI",
+      "NY",
+      "OR",
+      "PA",
+      "WA",
+      "Unknown",
+      "OutsideScope"
+    ]
+  },
+  "sources": [
+    {
+      "id": "uc-vineyard",
+      "title": "UC IPM: Vineyard weed management",
+      "url": "https://ipm.ucanr.edu/agriculture/grape/integrated-weed-management/",
+      "section": "Management; Monitoring for Weeds; Weed Management in New Vineyards"
+    },
+    {
+      "id": "pnw-management",
+      "title": "PNW Extension: Vineyard vegetation management",
+      "url": "https://pnwhandbooks.org/weed/horticultural/orchards-vineyards/vegetation-management-orchard-vineyard-berry",
+      "section": "March 2026 revision: resistance; crop safety; soil-active and postemergence herbicides"
+    },
+    {
+      "id": "pnw-grape",
+      "title": "PNW Extension: Under-vine management",
+      "url": "https://pnwhandbooks.org/weed/horticultural/orchards-vineyards/vineyard-grape/weed-vegetation-management",
+      "section": "Site-specific management; under-vine control; establishment"
+    },
+    {
+      "id": "grass-label",
+      "title": "EPA: Grass-species and sedge limitations",
+      "url": "https://www3.epa.gov/pesticides/chem_search/ppls/007969-00058-20201203.pdf",
+      "section": "PDF page 8 and grass tables: annual/perennial grass scope; sedges and broadleaf weeds not controlled by this reference"
+    },
+    {
+      "id": "goal-label",
+      "title": "EPA: Reviewed oxyfluorfen label",
+      "url": "https://www3.epa.gov/pesticides/chem_search/ppls/092894-00002-20210204.pdf",
+      "section": "Grapes: dormant and California non-dormant weed-control directions; not a universal timing rule"
+    },
+    {
+      "id": "clethodim-label",
+      "title": "EPA: Reviewed nonbearing-grape label",
+      "url": "https://www3.epa.gov/pesticides/chem_search/ppls/059639-00132-20260406.pdf",
+      "section": "PDF page 74: nonbearing crops and one-year fruit-free restriction; exact container must match"
+    },
+    {
+      "id": "flumioxazin-label",
+      "title": "EPA: Reviewed grape-type restrictions",
+      "url": "https://www3.epa.gov/pesticides/chem_search/ppls/059639-00099-20260917.pdf",
+      "section": "PDF pages 66-69: grape types, growing-season shielding and young-vine protection"
+    },
+    {
+      "id": "ca-registration",
+      "title": "California DPR: Product and label search",
+      "url": "https://apps.cdpr.ca.gov/docs/label/m4.cfm",
+      "section": "Official product/label database; lookup is not performed by this offline catalog"
+    },
+    {
+      "id": "ca-permits",
+      "title": "California DPR: Restricted-material notices",
+      "url": "https://www.cdpr.ca.gov/cac-letter/statewide-notification-of-agricultural-use-of-restricted-materials/",
+      "section": "ENF 25-04, March 14, 2025: county notices for agricultural restricted-material applications"
+    },
+    {
+      "id": "or-registration",
+      "title": "Oregon ODA: Registered pesticide search",
+      "url": "https://www.oregon.gov/oda/pesticides/pesticide-product-information/pages/search-registered-pesticides.aspx",
+      "section": "Oregon product and Section 24(c) special-local-needs searches; July 24, 2026 restricted-use list"
+    },
+    {
+      "id": "wa-registration",
+      "title": "Washington WSDA: Product registrations",
+      "url": "https://agr.wa.gov/departments/pesticides-and-fertilizers/pesticides/pesticide-registration",
+      "section": "Official registration search includes current accepted labels and special-local-needs registrations"
+    },
+    {
+      "id": "epa-bulletins",
+      "title": "EPA: Endangered Species Protection Bulletins",
+      "url": "https://www.epa.gov/endangered-species/endangered-species-protection-bulletins",
+      "section": "September 23, 2026: follow area/product/application-month bulletins when the container label requires them"
+    },
+    {
+      "id": "id-registration",
+      "title": "Idaho ISDA: Registered pesticide lookup",
+      "url": "https://pestreg.isda.idaho.gov/Home/PesticideLookup",
+      "section": "Public list of registered products by EPA registration number; the catalog's 18 reference products were searched on 2026-11-08 and 17 were found (flazasulfuron was not)"
+    },
+    {
+      "id": "mi-registration",
+      "title": "Michigan MDARD: Pesticides registered in Michigan",
+      "url": "https://www.michigan.gov/mdard/licensing/pesticide/pestregistration",
+      "section": "Registered product list (registration year ending 2027-06-30), searched by EPA number on 2026-11-09; 24(c) special-local-needs list checked the same day (no grape herbicide labels)"
+    },
+    {
+      "id": "ny-registration",
+      "title": "New York DEC: NYSPAD pesticide product search and open data",
+      "url": "https://extapps.dec.ny.gov/nyspad/products",
+      "section": "Product open data (downloaded 2026-11-08): registration status, Long Island restrictions and state restricted-use flags for the 18 reference products"
+    },
+    {
+      "id": "pa-registration",
+      "title": "Pennsylvania Department of Agriculture: Product Registration Brand Search",
+      "url": "https://www.paplants.pa.gov/ProductRegFSA/BrandSearch.aspx",
+      "section": "Pesticide Product Registration, fiscal year 2026, searched by EPA number on 2026-11-08"
+    }
+  ],
+  "rules": [
+    {
+      "id": "age-young",
+      "topic": "Age",
+      "priority": 10,
+      "whenAll": {
+        "VineAge": [
+          "FirstYear",
+          "TwoYears",
+          "ThreeYears"
+        ]
+      },
+      "text": "Young vines: check weeds close to the trunks; competition can affect establishment. Protect trunks and roots, including when checking label minimum ages.",
+      "sourceIds": [
+        "pnw-grape"
+      ]
+    },
+    {
+      "id": "age-young-active",
+      "topic": "Age",
+      "priority": 20,
+      "whenAll": {
+        "VineAge": [
+          "FirstYear",
+          "TwoYears",
+          "ThreeYears"
+        ],
+        "VineStage": [
+          "BudbreakToFlowering",
+          "FloweringToFruitSet",
+          "FruitDevelopment"
+        ]
+      },
+      "text": "Young vines with active growth: review under-vine competition while protecting green bark and shoots from spray contact. Age alone does not confirm establishment or label exceptions.",
+      "sourceIds": [
+        "uc-vineyard",
+        "pnw-management"
+      ]
+    },
+    {
+      "id": "age-established",
+      "topic": "Age",
+      "priority": 10,
+      "whenAll": {
+        "VineAge": [
+          "FourYears",
+          "FiveOrMore"
+        ]
+      },
+      "text": "Check for young replacement vines and exposed green tissue even in an established row. A mature-row age does not verify every vine's protection or label eligibility.",
+      "sourceIds": [
+        "pnw-management",
+        "flumioxazin-label"
+      ]
+    },
+    {
+      "id": "age-mixed",
+      "topic": "Age",
+      "priority": 10,
+      "whenAll": {
+        "VineAge": [
+          "Mixed"
+        ]
+      },
+      "text": "Mixed ages: check the youngest and replacement vines separately. Do not apply mature-vine restrictions or protection assumptions to the whole row.",
+      "sourceIds": [
+        "uc-vineyard",
+        "flumioxazin-label"
+      ]
+    },
+    {
+      "id": "age-unknown",
+      "topic": "Age",
+      "priority": 10,
+      "whenAll": {
+        "VineAge": [
+          "Unknown"
+        ]
+      },
+      "text": "Vine age is unconfirmed. Check planting and transplant dates before considering an age-restricted use; no mature-vine eligibility is inferred.",
+      "sourceIds": [
+        "flumioxazin-label"
+      ]
+    },
+    {
+      "id": "stage-before-budbreak",
+      "topic": "Stage",
+      "priority": 10,
+      "whenAll": {
+        "VineStage": [
+          "BeforeBudbreak"
+        ]
+      },
+      "text": "Before budbreak: inspect actual bud development before considering dormant-only uses. Existing weeds still need an emerged-weed check; prevention-only references do not control them.",
+      "sourceIds": [
+        "goal-label",
+        "uc-vineyard"
+      ]
+    },
+    {
+      "id": "stage-budbreak-flowering",
+      "topic": "Stage",
+      "priority": 10,
+      "whenAll": {
+        "VineStage": [
+          "BudbreakToFlowering"
+        ]
+      },
+      "text": "Budbreak to flowering: protect new shoots and leaves. Dormant-only uses conflict with active growth; a postbloom exception cannot be assumed before flowering finishes.",
+      "sourceIds": [
+        "goal-label"
+      ]
+    },
+    {
+      "id": "stage-flowering-set",
+      "topic": "Stage",
+      "priority": 10,
+      "whenAll": {
+        "VineStage": [
+          "FloweringToFruitSet"
+        ]
+      },
+      "text": "Flowering to fruit set: protect blooms, leaves and developing fruit. This stage does not confirm that bloom or shatter is complete for a narrowly timed label use.",
+      "sourceIds": [
+        "goal-label"
+      ]
+    },
+    {
+      "id": "stage-fruit-development",
+      "topic": "Stage",
+      "priority": 10,
+      "whenAll": {
+        "VineStage": [
+          "FruitDevelopment"
+        ]
+      },
+      "text": "Fruit development: protect fruit and green vine tissue. Check grape type and growing-season restrictions; active growth is not a dormant-use window.",
+      "sourceIds": [
+        "goal-label",
+        "flumioxazin-label"
+      ]
+    },
+    {
+      "id": "stage-after-harvest",
+      "topic": "Stage",
+      "priority": 10,
+      "whenAll": {
+        "VineStage": [
+          "AfterHarvest"
+        ]
+      },
+      "text": "After harvest is not proof of dormancy or bare vines. Inspect remaining leaves and green shoots, and confirm the exact label's seasonal window.",
+      "sourceIds": [
+        "goal-label",
+        "pnw-management"
+      ]
+    },
+    {
+      "id": "stage-unknown",
+      "topic": "Stage",
+      "priority": 10,
+      "whenAll": {
+        "VineStage": [
+          "Unknown"
+        ]
+      },
+      "text": "Growth stage is unconfirmed. Do not infer a dormant, postbloom or postharvest use window; inspect the vines before selecting a timed use.",
+      "sourceIds": [
+        "goal-label"
+      ]
+    },
+    {
+      "id": "harvest-yes",
+      "topic": "Harvest",
+      "priority": 10,
+      "whenAll": {
+        "Harvest": [
+          "Yes"
+        ]
+      },
+      "text": "Harvest expected: compare the intended application date with the actual harvest date and the exact product's preharvest interval. A yes/no answer cannot verify that interval.",
+      "sourceIds": [
+        "goal-label"
+      ]
+    },
+    {
+      "id": "harvest-no",
+      "topic": "Harvest",
+      "priority": 10,
+      "whenAll": {
+        "Harvest": [
+          "No"
+        ]
+      },
+      "text": "No harvest this season does not prove nonbearing eligibility. Some labels require a full fruit-free year after application; check the exact definition and future harvest plans.",
+      "sourceIds": [
+        "clethodim-label"
+      ]
+    },
+    {
+      "id": "harvest-unknown",
+      "topic": "Harvest",
+      "priority": 10,
+      "whenAll": {
+        "Harvest": [
+          "Unknown"
+        ]
+      },
+      "text": "Harvest plans are unconfirmed. Keep harvest-interval and nonbearing-only uses unresolved until dates and bearing status are checked.",
+      "sourceIds": [
+        "clethodim-label",
+        "goal-label"
+      ]
+    },
+    {
+      "id": "weed-grass",
+      "topic": "Weed",
+      "priority": 10,
+      "whenAll": {
+        "WeedProfile": [
+          "Grass"
+        ]
+      },
+      "text": "Confirm the grass-type weed species and size, including whether it is annual or perennial. A monocot result does not establish sedge control or resistance status.",
+      "sourceIds": [
+        "grass-label"
+      ]
+    },
+    {
+      "id": "weed-broadleaf",
+      "topic": "Weed",
+      "priority": 10,
+      "whenAll": {
+        "WeedProfile": [
+          "Broadleaf"
+        ]
+      },
+      "text": "Confirm broadleaf species and size, and whether regrowth is from perennial roots. A broadleaf count alone does not establish control by a particular ingredient.",
+      "sourceIds": [
+        "uc-vineyard",
+        "pnw-management"
+      ]
+    },
+    {
+      "id": "weed-mixed",
+      "topic": "Weed",
+      "priority": 10,
+      "whenAll": {
+        "WeedProfile": [
+          "Mixed"
+        ]
+      },
+      "text": "Check species and weed growth stage in both groups. A grass-only or broadleaf-only option leaves the other group unresolved; one broad-spectrum reference still needs species confirmation.",
+      "sourceIds": [
+        "uc-vineyard",
+        "pnw-management"
+      ]
+    },
+    {
+      "id": "weed-none",
+      "topic": "Weed",
+      "priority": 10,
+      "whenAll": {
+        "WeedProfile": [
+          "None"
+        ]
+      },
+      "text": "No counted weeds is not proof that control or prevention is needed. Review the video and field conditions; no ingredient is selected from an empty detection.",
+      "sourceIds": [
+        "uc-vineyard"
+      ]
+    },
+    {
+      "id": "weed-unconfirmed",
+      "topic": "Weed",
+      "priority": 10,
+      "whenAll": {
+        "WeedProfile": [
+          "Unconfirmed"
+        ]
+      },
+      "text": "Weed groups are unconfirmed. Review or repeat detection before matching ingredient references; no species or control choice can be established from this result.",
+      "sourceIds": [
+        "uc-vineyard"
+      ]
+    },
+    {
+      "id": "location-ca",
+      "topic": "Location",
+      "priority": 10,
+      "whenAll": {
+        "Country": [
+          "US"
+        ],
+        "Region": [
+          "CA"
+        ]
+      },
+      "text": "California: check the exact product's current DPR registration and county restrictions. Restricted-material use may also need county permit and notice checks; these are not verified offline.",
+      "sourceIds": [
+        "ca-registration",
+        "ca-permits"
+      ]
+    },
+    {
+      "id": "location-ny",
+      "topic": "Location",
+      "priority": 10,
+      "whenAll": {
+        "Country": [
+          "US"
+        ],
+        "Region": [
+          "NY"
+        ]
+      },
+      "text": "New York: the catalog's reference products were checked in NYSDEC's product database on 2026-11-08; any not registered there are listed as not shown. Nassau and Suffolk counties (Long Island) have extra restrictions and some products are state restricted use. Verify the exact product with NYSDEC; special-local-needs labels are not checked offline.",
+      "sourceIds": [
+        "ny-registration"
+      ]
+    },
+    {
+      "id": "location-or",
+      "topic": "Location",
+      "priority": 10,
+      "whenAll": {
+        "Country": [
+          "US"
+        ],
+        "Region": [
+          "OR"
+        ]
+      },
+      "text": "Oregon: verify the exact product's current ODA registration, accepted label and any special-local-needs directions. An EPA reference alone is not an Oregon use check.",
+      "sourceIds": [
+        "or-registration"
+      ]
+    },
+    {
+      "id": "location-id",
+      "topic": "Location",
+      "priority": 10,
+      "whenAll": {
+        "Country": [
+          "US"
+        ],
+        "Region": [
+          "ID"
+        ]
+      },
+      "text": "Idaho: the catalog's reference products were found in Idaho's product registry on 2026-11-08, except those listed as not shown. Verify the exact product and its current Idaho registration with ISDA; special-local-needs labels and county rules are not checked offline.",
+      "sourceIds": [
+        "id-registration"
+      ]
+    },
+    {
+      "id": "location-mi",
+      "topic": "Location",
+      "priority": 10,
+      "whenAll": {
+        "Country": [
+          "US"
+        ],
+        "Region": [
+          "MI"
+        ]
+      },
+      "text": "Michigan: the catalog's reference products were checked in MDARD's list of registered pesticides on 2026-11-09; any not registered there are listed as not shown. Verify the exact product and its current Michigan registration with MDARD.",
+      "sourceIds": [
+        "mi-registration"
+      ]
+    },
+    {
+      "id": "location-pa",
+      "topic": "Location",
+      "priority": 10,
+      "whenAll": {
+        "Country": [
+          "US"
+        ],
+        "Region": [
+          "PA"
+        ]
+      },
+      "text": "Pennsylvania: the catalog's reference products were checked in the Department of Agriculture's product registration search (fiscal year 2026) on 2026-11-08; any not registered there are listed as not shown. Verify the exact product and its current registration; special-local-needs labels and county rules are not checked offline.",
+      "sourceIds": [
+        "pa-registration"
+      ]
+    },
+    {
+      "id": "location-wa",
+      "topic": "Location",
+      "priority": 10,
+      "whenAll": {
+        "Country": [
+          "US"
+        ],
+        "Region": [
+          "WA"
+        ]
+      },
+      "text": "Washington: verify the exact product and current accepted label in WSDA's registration search, including any special-local-needs directions. State approval has not been checked offline.",
+      "sourceIds": [
+        "wa-registration"
+      ]
+    },
+    {
+      "id": "location-us-unknown",
+      "topic": "Location",
+      "priority": 10,
+      "whenAll": {
+        "Country": [
+          "US"
+        ],
+        "Region": [
+          "Unknown"
+        ]
+      },
+      "text": "State is missing or unrecognized. Add the vineyard state to your saved answers; no local registration or county requirement is inferred from the phone's location.",
+      "sourceIds": [
+        "ca-registration",
+        "id-registration",
+        "mi-registration",
+        "ny-registration",
+        "or-registration",
+        "pa-registration",
+        "wa-registration"
+      ]
+    },
+    {
+      "id": "location-us-outside",
+      "topic": "Location",
+      "priority": 10,
+      "whenAll": {
+        "Country": [
+          "US"
+        ],
+        "Region": [
+          "OutsideScope"
+        ]
+      },
+      "text": "This vineyard is outside the current CA/ID/MI/NY/OR/PA/WA reference scope. General checks are not a local ingredient or product assessment; consult the responsible state authority.",
+      "sourceIds": [
+        "ca-registration",
+        "id-registration",
+        "mi-registration",
+        "ny-registration",
+        "or-registration",
+        "pa-registration",
+        "wa-registration"
+      ]
+    },
+    {
+      "id": "location-country-missing",
+      "topic": "Location",
+      "priority": 10,
+      "whenAll": {
+        "Country": [
+          "Missing"
+        ]
+      },
+      "text": "Add the vineyard country before using local herbicide references. A state name or phone GPS does not establish the applicable jurisdiction.",
+      "sourceIds": [
+        "ca-registration",
+        "id-registration",
+        "ny-registration",
+        "or-registration",
+        "pa-registration",
+        "wa-registration"
+      ]
+    },
+    {
+      "id": "location-country-other",
+      "topic": "Location",
+      "priority": 10,
+      "whenAll": {
+        "Country": [
+          "Other"
+        ]
+      },
+      "text": "Outside the US reference scope: no local herbicide assessment is available. Do not carry US ingredient or product directions into another country's use decision.",
+      "sourceIds": [
+        "ca-registration",
+        "id-registration",
+        "ny-registration",
+        "or-registration",
+        "pa-registration",
+        "wa-registration"
+      ]
+    }
+  ],
+  "unresolvedFacts": [
+    {
+      "id": "weed-identity-stage-history",
+      "text": "Species, weed size, annual/perennial growth and past control failures are not identified by the two weed classes. Resistance is not diagnosed from a video or count.",
+      "sourceIds": [
+        "pnw-management",
+        "uc-vineyard"
+      ]
+    },
+    {
+      "id": "grape-type-establishment",
+      "text": "Wine, table, raisin or juice grapes; exact establishment dates, replacement vines and protective equipment may change label eligibility. These are not confirmed by row age alone.",
+      "sourceIds": [
+        "flumioxazin-label"
+      ]
+    },
+    {
+      "id": "harvest-dates",
+      "text": "Actual application and harvest dates and label-defined bearing status remain unchecked. Missing intervals are not zero-day permission.",
+      "sourceIds": [
+        "clethodim-label",
+        "goal-label"
+      ]
+    },
+    {
+      "id": "soil-water-weather",
+      "text": "Soil, organic matter, roots, activation water and current spray weather are not supplied. Prevention-only uses cannot be selected from emerged weed counts alone.",
+      "sourceIds": [
+        "pnw-management",
+        "flumioxazin-label"
+      ]
+    },
+    {
+      "id": "treated-area-equipment-history",
+      "text": "Detected green weed area is not automatically the spray-treatment band. Equipment calibration and previous applications are needed for any product-specific rate or annual-use check.",
+      "sourceIds": [
+        "pnw-management"
+      ]
+    },
+    {
+      "id": "local-bulletins",
+      "text": "Exact container, current registration and county requirements remain unverified. When the container label requires EPA Bulletins Live! Two, check the actual application area, product and application month.",
+      "sourceIds": [
+        "epa-bulletins",
+        "ca-registration",
+        "or-registration",
+        "wa-registration"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "date": "2026-10-14",
+  "device": "Samsung SM-S928U1",
+  "checks": [
+    {
+      "test": "CameraEditThemeTest#compactUnitsAreInlineAndGreenAtLargeFontSize",
+      "passed": true
+    },
+    {
+      "test": "CameraEditThemeTest#unitsControlUsesRoomOnWideScreensAndFitsSmallScreens",
+      "passed": true
+    },
+    {
+      "test": "CameraEditThemeTest#savedVideoAutoCheckRequiresConfirmationAndSavesOnlyItsSetup",
+      "passed": true
+    },
+    {
+      "test": "CameraEditThemeTest#originalPhonePresetFillsFovAndDropdownUsesGreenSelection",
+      "passed": true
+    },
+    {
+      "test": "CameraCheckIsolationTest#actualCameraCheckUpdatesCallbackNotGlobalCaptureMetadata",
+      "passed": true
+    },
+    {
+      "test": "SetupUnitsTest#switchingUnitsDoesNotRewriteMeasurementsOrLoseDecimalInput",
+      "passed": true
+    },
+    {
+      "test": "SetupUnitsTest#editVideoSavesItsFieldOfViewWithoutChangingOtherMetadata",
+      "passed": true
+    },
+    {
+      "test": "RowLengthSetupTest#oneFieldUpdatesOnlySelectedVideoAndDetectionUsesSavedLength",
+      "passed": true
+    },
+    {
+      "test": "RowLengthSetupTest#backDiscardsUnsavedVideoChangesAtLargeTextSize",
+      "passed": true
+    }
+  ],
+  "note": "Real camera query plus isolated UI/history fixtures; not measured video FOV accuracy."
+}

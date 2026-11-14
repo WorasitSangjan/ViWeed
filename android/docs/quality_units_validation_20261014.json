@@ -1,0 +1,147 @@
+{
+  "date": "2026-10-14",
+  "checks": [
+    {
+      "test": "com.paperweed.weedscanner.SetupUnitsTest#editVideoSavesItsFieldOfViewWithoutChangingOtherMetadata",
+      "passed": true
+    },
+    {
+      "test": "com.paperweed.weedscanner.SetupUnitsTest#switchingUnitsDoesNotRewriteMeasurementsOrLoseDecimalInput",
+      "passed": true
+    },
+    {
+      "test": "com.paperweed.weedscanner.SetupUnitsTest#unitPreferenceDefaultsToUsAndPersists",
+      "passed": true
+    },
+    {
+      "test": "com.paperweed.weedscanner.SetupUnitsTest#qualitySelectorUsesCurrentRatesAndSelectsHigh",
+      "passed": true
+    },
+    {
+      "test": "com.paperweed.weedscanner.SetupUnitsTest#fieldOfViewShowsInvalidValueAndUsResultsFit",
+      "passed": true
+    },
+    {
+      "test": "com.paperweed.weedscanner.ml.DetectionQualityValidationTest",
+      "passed": true
+    },
+    {
+      "test": "com.paperweed.weedscanner.ml.UserCountingReviewTest#replayReviewedIdentities",
+      "passed": true
+    }
+  ],
+  "pipeline": {
+    "source": "import_20260831_231130.mp4",
+    "sectionSeconds": [
+      51,
+      54
+    ],
+    "clipDurationMillis": 3535,
+    "passed": true,
+    "cases": [
+      {
+        "quality": "Fast",
+        "fps": 3,
+        "frames": 11,
+        "maxFrames": 900,
+        "actualSamplingRate": "3.1 frames per sec, 11 frames",
+        "count": 9,
+        "areaM2": 0.23532860190202717,
+        "elapsedMs": 5433.622863
+      },
+      {
+        "quality": "Standard",
+        "fps": 5,
+        "frames": 18,
+        "maxFrames": 1500,
+        "actualSamplingRate": "5.1 frames per sec, 18 frames",
+        "count": 11,
+        "areaM2": 0.24507111242604537,
+        "elapsedMs": 6243.876352
+      },
+      {
+        "quality": "High",
+        "fps": 8,
+        "frames": 29,
+        "maxFrames": 2400,
+        "actualSamplingRate": "8.2 frames per sec, 29 frames",
+        "count": 7,
+        "areaM2": 0.19207883152386432,
+        "elapsedMs": 8445.368538
+      }
+    ]
+  },
+  "retained_counting_review": [
+    {
+      "previousFrame": 156,
+      "previousId": 46,
+      "currentFrame": 158,
+      "currentId": 46,
+      "sameWeed": false,
+      "beforeId": 6,
+      "afterId": 8,
+      "passed": true
+    },
+    {
+      "previousFrame": 207,
+      "previousId": 64,
+      "currentFrame": 209,
+      "currentId": 64,
+      "sameWeed": false,
+      "beforeId": 3,
+      "afterId": 5,
+      "passed": true
+    },
+    {
+      "previousFrame": 218,
+      "previousId": 72,
+      "currentFrame": 220,
+      "currentId": 72,
+      "sameWeed": false,
+      "beforeId": 2,
+      "afterId": 3,
+      "passed": true
+    },
+    {
+      "previousFrame": 221,
+      "previousId": 73,
+      "currentFrame": 222,
+      "currentId": 74,
+      "sameWeed": true,
+      "beforeId": 4,
+      "afterId": 4,
+      "passed": true
+    },
+    {
+      "previousFrame": 221,
+      "previousId": 73,
+      "currentFrame": 223,
+      "currentId": 73,
+      "sameWeed": false,
+      "beforeId": 4,
+      "afterId": 5,
+      "passed": true
+    },
+    {
+      "previousFrame": 222,
+      "previousId": 74,
+      "currentFrame": 223,
+      "currentId": 73,
+      "sameWeed": false,
+      "beforeId": 4,
+      "afterId": 5,
+      "passed": true
+    },
+    {
+      "previousFrame": 223,
+      "previousId": 73,
+      "currentFrame": 224,
+      "currentId": 73,
+      "sameWeed": true,
+      "beforeId": 5,
+      "afterId": 5,
+      "passed": true
+    }
+  ],
+  "note": "Short Samsung smoke checks, not ground-truth counting or area accuracy."
+}

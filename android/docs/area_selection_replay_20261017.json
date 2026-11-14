@@ -1,0 +1,598 @@
+{
+  "analysisId": 1792045015240,
+  "trackCount": 97,
+  "observations": 275,
+  "decodedFrames": 185,
+  "savedAreaM2": 0.6328374157164093,
+  "oldReplayedAreaM2": 0.6328374157164093,
+  "selectedAreaM2": null,
+  "selectedMeasuredSubtotalM2": 0.47735454450540277,
+  "selectedUnmeasuredTracks": 17,
+  "oldSelectionMs": 1.666832,
+  "newSelectionMs": 8.308214,
+  "tracks": [
+    {
+      "trackId": 1,
+      "oldAreaM2": 0.004610434906460857,
+      "selectedAreaM2": 0.0054296209270472085,
+      "failure": null
+    },
+    {
+      "trackId": 2,
+      "oldAreaM2": 0.006176252934286579,
+      "selectedAreaM2": null,
+      "failure": "IncompleteView"
+    },
+    {
+      "trackId": 3,
+      "oldAreaM2": 4.958751786901912E-4,
+      "selectedAreaM2": null,
+      "failure": "IncompleteView"
+    },
+    {
+      "trackId": 4,
+      "oldAreaM2": 4.893677389721025E-4,
+      "selectedAreaM2": 4.893677389721025E-4,
+      "failure": null
+    },
+    {
+      "trackId": 5,
+      "oldAreaM2": 0.017396183258015976,
+      "selectedAreaM2": 0.021351034991844018,
+      "failure": null
+    },
+    {
+      "trackId": 6,
+      "oldAreaM2": 0.0011335389910298662,
+      "selectedAreaM2": 0.0011335389910298662,
+      "failure": null
+    },
+    {
+      "trackId": 7,
+      "oldAreaM2": 1.9501231279041395E-4,
+      "selectedAreaM2": 1.9501231279041395E-4,
+      "failure": null
+    },
+    {
+      "trackId": 8,
+      "oldAreaM2": 0.0021388860235632967,
+      "selectedAreaM2": 0.0021388860235632967,
+      "failure": null
+    },
+    {
+      "trackId": 9,
+      "oldAreaM2": 0.0010645045859573401,
+      "selectedAreaM2": 0.0010645045859573401,
+      "failure": null
+    },
+    {
+      "trackId": 10,
+      "oldAreaM2": 0.005017335033710681,
+      "selectedAreaM2": 0.005017335033710681,
+      "failure": null
+    },
+    {
+      "trackId": 11,
+      "oldAreaM2": 0.0014961361449160923,
+      "selectedAreaM2": 0.0014961361449160923,
+      "failure": null
+    },
+    {
+      "trackId": 12,
+      "oldAreaM2": 0.00286609592054763,
+      "selectedAreaM2": 0.00305916319277417,
+      "failure": null
+    },
+    {
+      "trackId": 13,
+      "oldAreaM2": 0.004936944818069296,
+      "selectedAreaM2": 0.0024226092842888768,
+      "failure": null
+    },
+    {
+      "trackId": 14,
+      "oldAreaM2": 0.05322546103399149,
+      "selectedAreaM2": 0.05605016882051468,
+      "failure": null
+    },
+    {
+      "trackId": 15,
+      "oldAreaM2": 4.313153952210085E-4,
+      "selectedAreaM2": null,
+      "failure": "IncompleteView"
+    },
+    {
+      "trackId": 16,
+      "oldAreaM2": 6.581612939312993E-4,
+      "selectedAreaM2": 6.581612939312993E-4,
+      "failure": null
+    },
+    {
+      "trackId": 17,
+      "oldAreaM2": 0.007863762591762845,
+      "selectedAreaM2": 0.007863762591762845,
+      "failure": null
+    },
+    {
+      "trackId": 18,
+      "oldAreaM2": 0.0011704766903623527,
+      "selectedAreaM2": 0.0011704766903623527,
+      "failure": null
+    },
+    {
+      "trackId": 19,
+      "oldAreaM2": 0.0035762460848639895,
+      "selectedAreaM2": 0.0035762460848639895,
+      "failure": null
+    },
+    {
+      "trackId": 20,
+      "oldAreaM2": 0.0010503275678312232,
+      "selectedAreaM2": 0.0010503275678312232,
+      "failure": null
+    },
+    {
+      "trackId": 21,
+      "oldAreaM2": 1.0145813118171275E-4,
+      "selectedAreaM2": 1.0145813118171275E-4,
+      "failure": null
+    },
+    {
+      "trackId": 22,
+      "oldAreaM2": 0.0012233164077714673,
+      "selectedAreaM2": 0.0012233164077714673,
+      "failure": null
+    },
+    {
+      "trackId": 23,
+      "oldAreaM2": 6.528781275838615E-4,
+      "selectedAreaM2": 6.528781275838615E-4,
+      "failure": null
+    },
+    {
+      "trackId": 24,
+      "oldAreaM2": 0.0014769089764675458,
+      "selectedAreaM2": 0.0014769089764675458,
+      "failure": null
+    },
+    {
+      "trackId": 25,
+      "oldAreaM2": 0.0014909691751858658,
+      "selectedAreaM2": 0.0014909691751858658,
+      "failure": null
+    },
+    {
+      "trackId": 26,
+      "oldAreaM2": 0.0013062536006630328,
+      "selectedAreaM2": 0.00131182752556784,
+      "failure": null
+    },
+    {
+      "trackId": 27,
+      "oldAreaM2": 7.881435423837324E-4,
+      "selectedAreaM2": 7.881435423837324E-4,
+      "failure": null
+    },
+    {
+      "trackId": 28,
+      "oldAreaM2": 3.448282098112493E-4,
+      "selectedAreaM2": 3.448282098112493E-4,
+      "failure": null
+    },
+    {
+      "trackId": 29,
+      "oldAreaM2": 0.00264711035266609,
+      "selectedAreaM2": null,
+      "failure": "IncompleteView"
+    },
+    {
+      "trackId": 30,
+      "oldAreaM2": 4.6934352537636974E-4,
+      "selectedAreaM2": 4.6934352537636974E-4,
+      "failure": null
+    },
+    {
+      "trackId": 31,
+      "oldAreaM2": 0.004497426467158554,
+      "selectedAreaM2": 0.004497426467158554,
+      "failure": null
+    },
+    {
+      "trackId": 32,
+      "oldAreaM2": 0.02488770563834197,
+      "selectedAreaM2": 0.02108535302346938,
+      "failure": null
+    },
+    {
+      "trackId": 33,
+      "oldAreaM2": 0.0011164446460779035,
+      "selectedAreaM2": 0.0011164446460779035,
+      "failure": null
+    },
+    {
+      "trackId": 34,
+      "oldAreaM2": 0.002946025163882965,
+      "selectedAreaM2": 0.002946025163882965,
+      "failure": null
+    },
+    {
+      "trackId": 35,
+      "oldAreaM2": 0.001163098684129057,
+      "selectedAreaM2": 0.001163098684129057,
+      "failure": null
+    },
+    {
+      "trackId": 36,
+      "oldAreaM2": 0,
+      "selectedAreaM2": null,
+      "failure": "IncompleteView"
+    },
+    {
+      "trackId": 37,
+      "oldAreaM2": 6.397609108025516E-4,
+      "selectedAreaM2": 6.397609108025516E-4,
+      "failure": null
+    },
+    {
+      "trackId": 38,
+      "oldAreaM2": 0.0010760942762166592,
+      "selectedAreaM2": 0.0010760942762166592,
+      "failure": null
+    },
+    {
+      "trackId": 39,
+      "oldAreaM2": 8.913288201559887E-4,
+      "selectedAreaM2": 8.913288201559887E-4,
+      "failure": null
+    },
+    {
+      "trackId": 40,
+      "oldAreaM2": 0.003643831586347326,
+      "selectedAreaM2": 0.003643831586347326,
+      "failure": null
+    },
+    {
+      "trackId": 41,
+      "oldAreaM2": 0.0028351978092477025,
+      "selectedAreaM2": 0.0028351978092477025,
+      "failure": null
+    },
+    {
+      "trackId": 42,
+      "oldAreaM2": 9.89436276118282E-4,
+      "selectedAreaM2": 9.89436276118282E-4,
+      "failure": null
+    },
+    {
+      "trackId": 43,
+      "oldAreaM2": 8.67450424496334E-4,
+      "selectedAreaM2": 8.67450424496334E-4,
+      "failure": null
+    },
+    {
+      "trackId": 44,
+      "oldAreaM2": 0.004670097581588221,
+      "selectedAreaM2": 0.005030624492533596,
+      "failure": null
+    },
+    {
+      "trackId": 45,
+      "oldAreaM2": 0.003779596262398829,
+      "selectedAreaM2": 0.003779596262398829,
+      "failure": null
+    },
+    {
+      "trackId": 46,
+      "oldAreaM2": 7.519124578135091E-4,
+      "selectedAreaM2": 7.519124578135091E-4,
+      "failure": null
+    },
+    {
+      "trackId": 47,
+      "oldAreaM2": 4.8160067855474483E-4,
+      "selectedAreaM2": 4.8160067855474483E-4,
+      "failure": null
+    },
+    {
+      "trackId": 48,
+      "oldAreaM2": 0.004625889388429635,
+      "selectedAreaM2": 0.004625889388429635,
+      "failure": null
+    },
+    {
+      "trackId": 49,
+      "oldAreaM2": 0.0026604156764885693,
+      "selectedAreaM2": 0.0026604156764885693,
+      "failure": null
+    },
+    {
+      "trackId": 50,
+      "oldAreaM2": 0.007749850334812052,
+      "selectedAreaM2": 0.006626127529057351,
+      "failure": null
+    },
+    {
+      "trackId": 51,
+      "oldAreaM2": 0.006424772095856224,
+      "selectedAreaM2": 0.0068943753896721265,
+      "failure": null
+    },
+    {
+      "trackId": 52,
+      "oldAreaM2": 0.004406003235153448,
+      "selectedAreaM2": 0.004390032183560319,
+      "failure": null
+    },
+    {
+      "trackId": 53,
+      "oldAreaM2": 0.0026677335787818985,
+      "selectedAreaM2": 0.0026677335787818985,
+      "failure": null
+    },
+    {
+      "trackId": 54,
+      "oldAreaM2": 5.987373971476986E-4,
+      "selectedAreaM2": 5.987373971476986E-4,
+      "failure": null
+    },
+    {
+      "trackId": 55,
+      "oldAreaM2": 0.009650525930129383,
+      "selectedAreaM2": 0.009801883975219961,
+      "failure": null
+    },
+    {
+      "trackId": 56,
+      "oldAreaM2": 0.0013825222222729932,
+      "selectedAreaM2": 0.0013825222222729932,
+      "failure": null
+    },
+    {
+      "trackId": 57,
+      "oldAreaM2": 0.0010234410849647598,
+      "selectedAreaM2": 0.0010234410849647598,
+      "failure": null
+    },
+    {
+      "trackId": 58,
+      "oldAreaM2": 0.0050106391260691385,
+      "selectedAreaM2": 0.004919476742604361,
+      "failure": null
+    },
+    {
+      "trackId": 59,
+      "oldAreaM2": 0.043303662156485914,
+      "selectedAreaM2": 0.043303662156485914,
+      "failure": null
+    },
+    {
+      "trackId": 60,
+      "oldAreaM2": 0.017258259662431934,
+      "selectedAreaM2": 0.01454843686686104,
+      "failure": null
+    },
+    {
+      "trackId": 61,
+      "oldAreaM2": 0.0033969268881041677,
+      "selectedAreaM2": 0.0033969268881041677,
+      "failure": null
+    },
+    {
+      "trackId": 62,
+      "oldAreaM2": 0.0027354094001373424,
+      "selectedAreaM2": 0.0027354094001373424,
+      "failure": null
+    },
+    {
+      "trackId": 63,
+      "oldAreaM2": 0.0021904328877763754,
+      "selectedAreaM2": null,
+      "failure": "IncompleteView"
+    },
+    {
+      "trackId": 64,
+      "oldAreaM2": 0.024057955143587405,
+      "selectedAreaM2": 0.024057955143587405,
+      "failure": null
+    },
+    {
+      "trackId": 65,
+      "oldAreaM2": 0.014377775742772343,
+      "selectedAreaM2": 0.014377775742772343,
+      "failure": null
+    },
+    {
+      "trackId": 66,
+      "oldAreaM2": 0.004855663073695682,
+      "selectedAreaM2": null,
+      "failure": "IncompleteView"
+    },
+    {
+      "trackId": 67,
+      "oldAreaM2": 0.0011333580394029543,
+      "selectedAreaM2": 0.0011333580394029543,
+      "failure": null
+    },
+    {
+      "trackId": 68,
+      "oldAreaM2": 9.291618987445503E-4,
+      "selectedAreaM2": 9.291618987445503E-4,
+      "failure": null
+    },
+    {
+      "trackId": 69,
+      "oldAreaM2": 0.0036351747251522405,
+      "selectedAreaM2": 0.0036351747251522405,
+      "failure": null
+    },
+    {
+      "trackId": 70,
+      "oldAreaM2": 0.002043815177958653,
+      "selectedAreaM2": 0.002043815177958653,
+      "failure": null
+    },
+    {
+      "trackId": 71,
+      "oldAreaM2": 0.0010171990061912932,
+      "selectedAreaM2": 0.0010171990061912932,
+      "failure": null
+    },
+    {
+      "trackId": 72,
+      "oldAreaM2": 9.667400806868942E-4,
+      "selectedAreaM2": null,
+      "failure": "IncompleteView"
+    },
+    {
+      "trackId": 73,
+      "oldAreaM2": 0.012238891770662442,
+      "selectedAreaM2": 0.015690983280165376,
+      "failure": null
+    },
+    {
+      "trackId": 74,
+      "oldAreaM2": 0.0078020087503148355,
+      "selectedAreaM2": 0.0078020087503148355,
+      "failure": null
+    },
+    {
+      "trackId": 75,
+      "oldAreaM2": 0.0014431610235514307,
+      "selectedAreaM2": 0.0014431610235514307,
+      "failure": null
+    },
+    {
+      "trackId": 76,
+      "oldAreaM2": 0.0014258124351607033,
+      "selectedAreaM2": 0.0014258124351607033,
+      "failure": null
+    },
+    {
+      "trackId": 77,
+      "oldAreaM2": 0.0011192680416419033,
+      "selectedAreaM2": 0.0011192680416419033,
+      "failure": null
+    },
+    {
+      "trackId": 78,
+      "oldAreaM2": 0.001794383262312503,
+      "selectedAreaM2": null,
+      "failure": "IncompleteView"
+    },
+    {
+      "trackId": 79,
+      "oldAreaM2": 0.02387930487460762,
+      "selectedAreaM2": 0.023884594026605064,
+      "failure": null
+    },
+    {
+      "trackId": 80,
+      "oldAreaM2": 0.0011308282691078434,
+      "selectedAreaM2": null,
+      "failure": "IncompleteView"
+    },
+    {
+      "trackId": 81,
+      "oldAreaM2": 7.34419539274465E-4,
+      "selectedAreaM2": 7.34419539274465E-4,
+      "failure": null
+    },
+    {
+      "trackId": 82,
+      "oldAreaM2": 0.007651758910006681,
+      "selectedAreaM2": null,
+      "failure": "IncompleteView"
+    },
+    {
+      "trackId": 83,
+      "oldAreaM2": 0.04938233144825016,
+      "selectedAreaM2": null,
+      "failure": "IncompleteView"
+    },
+    {
+      "trackId": 84,
+      "oldAreaM2": 0.0234291653521701,
+      "selectedAreaM2": null,
+      "failure": "IncompleteView"
+    },
+    {
+      "trackId": 85,
+      "oldAreaM2": 0.019993397754139733,
+      "selectedAreaM2": null,
+      "failure": "IncompleteView"
+    },
+    {
+      "trackId": 86,
+      "oldAreaM2": 0.01202219091415016,
+      "selectedAreaM2": 0.020635596890560118,
+      "failure": null
+    },
+    {
+      "trackId": 87,
+      "oldAreaM2": 0.007485669789890067,
+      "selectedAreaM2": 0.011694729926170933,
+      "failure": null
+    },
+    {
+      "trackId": 88,
+      "oldAreaM2": 0.006063174064648135,
+      "selectedAreaM2": null,
+      "failure": "IncompleteView"
+    },
+    {
+      "trackId": 89,
+      "oldAreaM2": 0.01039410963682944,
+      "selectedAreaM2": 0.0091238788324264,
+      "failure": null
+    },
+    {
+      "trackId": 90,
+      "oldAreaM2": 0.003846673218280572,
+      "selectedAreaM2": null,
+      "failure": "IncompleteView"
+    },
+    {
+      "trackId": 91,
+      "oldAreaM2": 0.014585482993317847,
+      "selectedAreaM2": 0.014819037790942511,
+      "failure": null
+    },
+    {
+      "trackId": 92,
+      "oldAreaM2": 0.0380631191671858,
+      "selectedAreaM2": null,
+      "failure": "IncompleteView"
+    },
+    {
+      "trackId": 93,
+      "oldAreaM2": 0.004869728337626804,
+      "selectedAreaM2": 0.004869728337626804,
+      "failure": null
+    },
+    {
+      "trackId": 94,
+      "oldAreaM2": 0.0017292485275762872,
+      "selectedAreaM2": 0.0017292485275762872,
+      "failure": null
+    },
+    {
+      "trackId": 95,
+      "oldAreaM2": 0.022591115323346615,
+      "selectedAreaM2": 0.02246178689116725,
+      "failure": null
+    },
+    {
+      "trackId": 96,
+      "oldAreaM2": 0.002330130673319222,
+      "selectedAreaM2": 0.002330130673319222,
+      "failure": null
+    },
+    {
+      "trackId": 97,
+      "oldAreaM2": 0.006999441448408517,
+      "selectedAreaM2": 0.006999441448408517,
+      "failure": null
+    }
+  ],
+  "scope": "Frozen saved IDs and metadata; shared colour decoder. No inference or tracking rerun. Measured subtotal is not a complete result when tracks are unmeasured. Timing covers selection only, not end-to-end inference. This is not physical-area validation. No saved records changed."
+}

@@ -1,0 +1,14 @@
+{
+  "active_model": "weed_yolo26s_960",
+  "source_weights": "weed_yolo26s_960.pt (kept in shared/model/, not bundled in the app)",
+  "training_image_size": 960,
+  "task": "detect",
+  "model_family": "YOLO26s",
+  "class_map": {
+    "0": "dicot",
+    "1": "monocot"
+  },
+  "max_detections": 300,
+  "android_runtime_status": "TensorFlow Lite/LiteRT model exported and bundled for on-device inference.",
+  "recommended_android_asset_name": "weed_yolo26s_960.tflite"
+}

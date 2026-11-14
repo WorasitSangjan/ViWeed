@@ -1,0 +1,18 @@
+{
+  "date": "2026-10-14",
+  "checks": [
+    {
+      "widthDp": 414,
+      "fontScale": 1.0,
+      "tests": 3,
+      "passed": true
+    },
+    {
+      "widthDp": 320,
+      "fontScale": 1.5,
+      "tests": 3,
+      "passed": true
+    }
+  ],
+  "scope": "Production presentation with read-only bundled database fixtures on Samsung SM-S928U1; no user history or inference changed."
+}

@@ -1,0 +1,53 @@
+# --- Local data: kept on disk, never committed (too large, or not ours to publish) ---
+/data
+/research
+
+# --- Android / Gradle build output and caches ---
+build/
+.gradle/
+.gradle-sandbox/
+.kotlin/
+.cxx/
+.externalNativeBuild/
+captures/
+local.properties
+*.apk
+*.aab
+*.iml
+android/.idea/caches/
+android/.idea/libraries/
+android/.idea/modules.xml
+android/.idea/workspace.xml
+android/.idea/navEditor.xml
+android/.idea/assetWizardSettings.xml
+android/.idea/deploymentTargetSelector.xml
+android/.idea/other.xml
+
+# --- Python ---
+.model-export-venv/
+.venv/
+.uv-cache/
+__pycache__/
+*.pyc
+.matplotlib-cache/
+runs/
+
+# --- Node ---
+node_modules/
+
+# --- Signing keys and secrets (never commit) ---
+*.jks
+*.keystore
+*.p12
+*.pem
+.env
+keystore.properties
+
+# --- Personal tool settings and caches ---
+.claude/settings.local.json
+.impeccable/hook.cache.json
+
+# --- macOS / editors ---
+.DS_Store
+*.swp
+~$*

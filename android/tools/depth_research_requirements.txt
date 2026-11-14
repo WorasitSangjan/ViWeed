@@ -1,0 +1,5 @@
+# Isolated computer-side research only. Not Android/Gradle dependencies.
+numpy==2.4.6
+opencv-python==5.0.0.93
+torch==2.12.1
+torchvision==0.27.1

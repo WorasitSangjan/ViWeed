@@ -1,0 +1,375 @@
+{
+  "baseline": {
+    "device": "samsung SM-S928U1",
+    "sdk": 36,
+    "sourceVideo": "/storage/emulated/0/Android/data/com.paperweed.weedscanner/files/row_videos/import_20261011_170713.mp4",
+    "confidenceThreshold": 0.1,
+    "timedRounds": 2,
+    "warmupRuns": 2,
+    "runs": [
+      {
+        "name": "current",
+        "thermalBefore": 0,
+        "initializationMs": 137.328698,
+        "status": "ok",
+        "inferenceMs": [
+          1156.829843,
+          1158.091301,
+          1315.124062,
+          1190.545468,
+          1162.26875,
+          1165.917135,
+          1161.253125,
+          1158.319426,
+          1252.03776,
+          1377.343021
+        ],
+        "meanMs": 1209.7729891,
+        "medianMs": 1164.0929425,
+        "p90Ms": 1315.124062,
+        "detectionsPerFrame": [
+          2,
+          2,
+          2,
+          7,
+          3
+        ],
+        "mismatchedFrames": 0,
+        "comparison": "Same count and classes; matched box IoU >= 0.99; confidence difference <= 0.005",
+        "thermalAfter": 0
+      }
+    ],
+    "modelSha256": "16c0d7c72b165fd870745b357ca6bb224ecd65fdd210ec50f04520fa7606778a",
+    "inputShape": [
+      1,
+      3,
+      960,
+      960
+    ],
+    "outputShape": [
+      1,
+      300,
+      6
+    ],
+    "sourceDurationMs": 97289,
+    "sourceFrameWidth": 1080,
+    "sourceFrameHeight": 1920,
+    "frameTimesUs": [
+      972000,
+      9728000,
+      24322000,
+      48644000,
+      72966000
+    ],
+    "decodeAndPreprocessMs": [
+      492.205208,
+      355.19026,
+      460.844271,
+      313.841458,
+      531.335625
+    ],
+    "referenceDetections": [
+      [
+        [
+          213.79382,
+          594.7556,
+          756.8689,
+          959.48926,
+          0.92584807,
+          1
+        ],
+        [
+          571.5895,
+          0.013450623,
+          752.24817,
+          95.75739,
+          0.10967619,
+          1
+        ]
+      ],
+      [
+        [
+          186.95258,
+          617.4951,
+          766.5501,
+          958.91406,
+          0.8299075,
+          1
+        ],
+        [
+          368.13257,
+          466.27118,
+          517.34314,
+          571.07294,
+          0.22682215,
+          0
+        ]
+      ],
+      [
+        [
+          274.55145,
+          763.09204,
+          758.377,
+          960.83093,
+          0.49313045,
+          1
+        ],
+        [
+          211.52614,
+          38.281017,
+          413.96692,
+          133.15746,
+          0.10689445,
+          0
+        ]
+      ],
+      [
+        [
+          314.2909,
+          775.55334,
+          625.60974,
+          961.1942,
+          0.79718244,
+          0
+        ],
+        [
+          262.7038,
+          180.77362,
+          339.28925,
+          275.39978,
+          0.6664791,
+          0
+        ],
+        [
+          307.0398,
+          453.63995,
+          382.3617,
+          507.93243,
+          0.40446585,
+          0
+        ],
+        [
+          347.89502,
+          6.9748535,
+          758.6719,
+          112.84784,
+          0.39771074,
+          0
+        ],
+        [
+          250.20135,
+          512.34924,
+          520.5956,
+          727.6564,
+          0.31650707,
+          0
+        ],
+        [
+          507.9364,
+          521.2865,
+          681.73694,
+          684.2645,
+          0.2140186,
+          1
+        ],
+        [
+          215.59555,
+          673.5365,
+          288.12167,
+          734.92896,
+          0.1349079,
+          0
+        ]
+      ],
+      [
+        [
+          210.38199,
+          651.2805,
+          828.9806,
+          959.3889,
+          0.6857818,
+          1
+        ],
+        [
+          212.3836,
+          117.48038,
+          533.92993,
+          316.15146,
+          0.24267569,
+          0
+        ],
+        [
+          223.50714,
+          -0.59458923,
+          597.69165,
+          102.64616,
+          0.19908485,
+          1
+        ]
+      ]
+    ]
+  },
+  "runs": [
+    {
+      "runtime": "LiteRT 2.3.0 CompiledModel",
+      "device": "samsung SM-S928U1",
+      "requestedBackend": "AUTOMATIC",
+      "precision": "FP32",
+      "nhwc": true,
+      "modelSha256": "5c8c317a8e7a0810add13f9108ac84971fdafbd0a3ccdf2adc829a69b9e7d150",
+      "thermalBefore": 0,
+      "initializationMs": 1533.104479,
+      "outputFloatCount": 113400,
+      "status": "ok",
+      "inferenceIncludingTransfersMs": [
+        54.922187,
+        59.897188,
+        61.150885,
+        58.371875,
+        58.817292,
+        58.966875,
+        60.330885,
+        56.276198,
+        58.646667,
+        58.580573
+      ],
+      "meanMs": 58.5960625,
+      "medianMs": 58.7319795,
+      "thermalAfter": 0,
+      "configuration": "batch_one_AUTOMATIC",
+      "detectionsPerFrame": [
+        2,
+        2,
+        2,
+        7,
+        3
+      ],
+      "mismatchedFrames": 0,
+      "comparison": "Production Kotlin decoder: same counts/classes, IoU >= 0.99, confidence delta <= 0.005"
+    },
+    {
+      "runtime": "LiteRT 2.3.0 CompiledModel",
+      "device": "samsung SM-S928U1",
+      "requestedBackend": "CPU",
+      "precision": "FP32",
+      "nhwc": true,
+      "modelSha256": "5c8c317a8e7a0810add13f9108ac84971fdafbd0a3ccdf2adc829a69b9e7d150",
+      "thermalBefore": 0,
+      "initializationMs": 51.742136,
+      "outputFloatCount": 113400,
+      "status": "ok",
+      "inferenceIncludingTransfersMs": [
+        1145.918073,
+        1146.971457,
+        1146.251666,
+        1144.109166,
+        1143.790989,
+        1143.439791,
+        1146.495781,
+        1145.261823,
+        1153.838021,
+        1144.315469
+      ],
+      "meanMs": 1146.0392236,
+      "medianMs": 1145.589948,
+      "thermalAfter": 0,
+      "configuration": "batch_one_CPU",
+      "detectionsPerFrame": [
+        2,
+        2,
+        2,
+        7,
+        3
+      ],
+      "mismatchedFrames": 0,
+      "comparison": "Production Kotlin decoder: same counts/classes, IoU >= 0.99, confidence delta <= 0.005"
+    },
+    {
+      "runtime": "LiteRT 2.3.0 CompiledModel",
+      "device": "samsung SM-S928U1",
+      "requestedBackend": "OPENGL",
+      "precision": "FP32",
+      "nhwc": true,
+      "modelSha256": "5c8c317a8e7a0810add13f9108ac84971fdafbd0a3ccdf2adc829a69b9e7d150",
+      "thermalBefore": 0,
+      "initializationMs": 1300.354843,
+      "outputFloatCount": 113400,
+      "status": "ok",
+      "inferenceIncludingTransfersMs": [
+        104.758802,
+        113.602084,
+        109.476302,
+        115.611562,
+        110.030833,
+        112.72651,
+        112.193906,
+        110.220416,
+        110.440885,
+        105.952813
+      ],
+      "meanMs": 110.5014113,
+      "medianMs": 110.33065049999999,
+      "thermalAfter": 0,
+      "configuration": "batch_one_OPENGL",
+      "detectionsPerFrame": [
+        2,
+        2,
+        2,
+        7,
+        3
+      ],
+      "mismatchedFrames": 0,
+      "comparison": "Production Kotlin decoder: same counts/classes, IoU >= 0.99, confidence delta <= 0.005"
+    },
+    {
+      "runtime": "LiteRT 2.3.0 CompiledModel",
+      "device": "samsung SM-S928U1",
+      "requestedBackend": "AUTOMATIC",
+      "precision": "FP32",
+      "nhwc": false,
+      "modelSha256": "16c0d7c72b165fd870745b357ca6bb224ecd65fdd210ec50f04520fa7606778a",
+      "thermalBefore": 0,
+      "status": "failed",
+      "error": "LiteRtException: Failed to compile model",
+      "thermalAfter": 0,
+      "configuration": "original_AUTOMATIC"
+    },
+    {
+      "runtime": "LiteRT 2.3.0 CompiledModel",
+      "device": "samsung SM-S928U1",
+      "requestedBackend": "CPU",
+      "precision": "FP32",
+      "nhwc": false,
+      "modelSha256": "16c0d7c72b165fd870745b357ca6bb224ecd65fdd210ec50f04520fa7606778a",
+      "thermalBefore": 0,
+      "initializationMs": 53.37875,
+      "outputFloatCount": 1800,
+      "status": "ok",
+      "inferenceIncludingTransfersMs": [
+        1147.822239,
+        1150.325937,
+        1151.725156,
+        1151.865521,
+        1153.71677,
+        1151.40953,
+        1149.149062,
+        1151.0625,
+        1152.841197,
+        1151.404999
+      ],
+      "meanMs": 1151.1322911,
+      "medianMs": 1151.4072645,
+      "thermalAfter": 0,
+      "configuration": "original_CPU",
+      "detectionsPerFrame": [
+        2,
+        2,
+        2,
+        7,
+        3
+      ],
+      "mismatchedFrames": 0,
+      "comparison": "Production Kotlin decoder: same counts/classes, IoU >= 0.99, confidence delta <= 0.005"
+    }
+  ]
+}

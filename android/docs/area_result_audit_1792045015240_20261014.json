@@ -1,0 +1,133 @@
+{
+  "analysisId": 1792045015240,
+  "sourceVideo": "import_20260831_231130.mp4",
+  "weedCount": 97,
+  "areaM2": 0.6328374157164093,
+  "cameraHeightMeters": "0.82",
+  "downwardTiltDegrees": "72",
+  "horizontalFovDegrees": "60.47",
+  "verticalFovDegrees": "47.22",
+  "fovSource": "Auto checked from this phone",
+  "frames": [
+    {
+      "frame": 1,
+      "timeUs": 0,
+      "width": 1080,
+      "height": 1920,
+      "image": "area_audit_1792045015240_1.jpg",
+      "measurements": [
+        {
+          "trackId": 1,
+          "box": {
+            "id": 1,
+            "new": true,
+            "class": 0,
+            "confidence": 0.46759528,
+            "x": 761.8721,
+            "y": 393.04626,
+            "width": 284.99268,
+            "height": 345.68542
+          },
+          "boxPixels": 98956,
+          "assignedGreenPixels": 13556,
+          "standaloneGreenPixels": 13556,
+          "assignedGreenFraction": 0.1369901774526052,
+          "sampleAreaM2": 0.005372123600227425,
+          "areaFailure": null
+        },
+        {
+          "trackId": 2,
+          "box": {
+            "id": 2,
+            "new": true,
+            "class": 0,
+            "confidence": 0.102304384,
+            "x": 989.88965,
+            "y": 1080.5708,
+            "width": 180.2207,
+            "height": 355.84955
+          },
+          "boxPixels": 64617,
+          "assignedGreenPixels": 20274,
+          "standaloneGreenPixels": 20274,
+          "assignedGreenFraction": 0.31375644180324064,
+          "sampleAreaM2": 0.005338357696086019,
+          "areaFailure": null
+        }
+      ]
+    },
+    {
+      "frame": 104,
+      "timeUs": 20572000,
+      "width": 1080,
+      "height": 1920,
+      "image": "area_audit_1792045015240_104.jpg",
+      "measurements": [
+        {
+          "trackId": 16,
+          "box": {
+            "id": 16,
+            "new": false,
+            "class": 0,
+            "confidence": 0.62619454,
+            "x": 472.66406,
+            "y": 250.81146,
+            "width": 125.77466,
+            "height": 140.91394
+          },
+          "boxPixels": 18034,
+          "assignedGreenPixels": 1363,
+          "standaloneGreenPixels": 1363,
+          "assignedGreenFraction": 0.07557946101807697,
+          "sampleAreaM2": 6.079527708081389E-4,
+          "areaFailure": null
+        }
+      ]
+    },
+    {
+      "frame": 208,
+      "timeUs": 41344000,
+      "width": 1080,
+      "height": 1920,
+      "image": "area_audit_1792045015240_208.jpg",
+      "measurements": []
+    },
+    {
+      "frame": 312,
+      "timeUs": 62115000,
+      "width": 1080,
+      "height": 1920,
+      "image": "area_audit_1792045015240_312.jpg",
+      "measurements": [
+        {
+          "trackId": 81,
+          "box": {
+            "id": 81,
+            "new": true,
+            "class": 0,
+            "confidence": 0.2490309,
+            "x": 468.31824,
+            "y": 687.8885,
+            "width": 87.777466,
+            "height": 87.970825
+          },
+          "boxPixels": 7921,
+          "assignedGreenPixels": 2165,
+          "standaloneGreenPixels": 2165,
+          "assignedGreenFraction": 0.2733240752430249,
+          "sampleAreaM2": 7.34419539274465E-4,
+          "areaFailure": null
+        }
+      ]
+    },
+    {
+      "frame": 416,
+      "timeUs": 82887000,
+      "width": 1080,
+      "height": 1920,
+      "image": "area_audit_1792045015240_416.jpg",
+      "measurements": []
+    }
+  ],
+  "scope": "Five sampled source frames using frame-extraction decoder, not full accumulation replay or ground-truth area validation. No records changed."
+}

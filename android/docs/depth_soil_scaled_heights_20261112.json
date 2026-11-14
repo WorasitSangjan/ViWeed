@@ -1,0 +1,113 @@
+{
+  "camera": {
+    "run": "build/depth_anything_research/runs/vineyard_20261017_display20",
+    "camera_height": 0.82,
+    "tilt": 72.0,
+    "hfov": 60.47,
+    "vfov": 47.22,
+    "out": "/private/tmp/claude-501/-Users-ws-Desktop-Paper-Weed-mobile-android-app/f81cca86-9559-456b-aa5c-66821b44fc14/scratchpad/depth_heights_1.json"
+  },
+  "validated": false,
+  "weedPixels": "green-colour rule stand-in",
+  "frames": [
+    {
+      "id": "frame_1",
+      "weeds": [
+        {
+          "trackId": 1,
+          "box": [
+            619,
+            220,
+            905,
+            566
+          ],
+          "soilPixels": 235329,
+          "weedPixels": 13183,
+          "scale": 0.1434244173059037,
+          "soilHeightCm": {
+            "median": -2.1669292005199734e-07,
+            "p10": -7.011490050651892,
+            "p90": 20.814071580449394
+          },
+          "weedHeightCm": {
+            "median": 1.615501275993377,
+            "p90": 3.8580782205323136
+          }
+        },
+        {
+          "trackId": 2,
+          "box": [
+            899,
+            902,
+            1080,
+            1259
+          ],
+          "soilPixels": 114923,
+          "weedPixels": 20069,
+          "scale": 0.16105107061284857,
+          "soilHeightCm": {
+            "median": 3.94832316819027e-06,
+            "p10": -5.551334936573113,
+            "p90": 3.589489737094753
+          },
+          "weedHeightCm": {
+            "median": 1.618177538693252,
+            "p90": 3.5386665614731436
+          }
+        }
+      ]
+    },
+    {
+      "id": "frame_104",
+      "weeds": [
+        {
+          "trackId": 16,
+          "box": [
+            409,
+            180,
+            536,
+            322
+          ],
+          "soilPixels": 45012,
+          "weedPixels": 1296,
+          "scale": 0.13107258727385518,
+          "soilHeightCm": {
+            "median": 4.594738333696394e-06,
+            "p10": -3.5292795156428887,
+            "p90": 9.156265315478214
+          },
+          "weedHeightCm": {
+            "median": -3.0045160398393507,
+            "p90": -1.34848373264689
+          }
+        }
+      ]
+    },
+    {
+      "id": "frame_312",
+      "weeds": [
+        {
+          "trackId": 81,
+          "box": [
+            424,
+            643,
+            513,
+            732
+          ],
+          "soilPixels": 18018,
+          "weedPixels": 2146,
+          "scale": 0.14267862558459,
+          "soilHeightCm": {
+            "median": 6.182268957211064e-06,
+            "p10": -5.759601895072848,
+            "p90": 8.163046044839554
+          },
+          "weedHeightCm": {
+            "median": 3.2701132047103663,
+            "p90": 4.901658370248773
+          }
+        }
+      ]
+    }
+  ]
+}

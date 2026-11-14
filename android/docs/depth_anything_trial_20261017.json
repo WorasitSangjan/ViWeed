@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-10-18T05:29:48.164652+00:00",
+  "experiment": "Depth Anything V2 Small outdoor metric depth",
+  "validatedForProduction": false,
+  "originalProject": "https://depth-anything.github.io/",
+  "upstreamRepository": "https://github.com/DepthAnything/Depth-Anything-V2.git",
+  "sourceCommit": "a561b849ebae10a6f5ef49e26c83cbbcd36c71bf",
+  "modelId": "depth-anything/Depth-Anything-V2-Metric-VKITTI-Small",
+  "modelRevision": "c725b8589bdf6ab04072cab74c0467830db80d6d",
+  "checkpointSha256": "9203e538d35255c90dda4b7fedb47ff33fe725497bcca3b1e53b3a65ee63f0cb",
+  "modelLicense": "Apache-2.0",
+  "maxDepthMeters": 80,
+  "device": "mps",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "python": "3.11.15 (main, Jul 23 2026, 14:34:23) [Clang 22.1.3 ]",
+  "packages": {
+    "torch": "2.12.1",
+    "torchvision": "0.27.1",
+    "numpy": "2.4.6",
+    "opencv-python": "5.0.0.93"
+  },
+  "modelLoadSeconds": 0.6969650420069229,
+  "warmupSeconds": 0.1414069590100553,
+  "predictionTimingScope": "Preprocessing, device transfer, model, output interpolation and CPU transfer; excludes file IO and warmup.",
+  "displayScaleMeters": [
+    0,
+    20.0
+  ],
+  "frames": [
+    {
+      "id": "frame_1",
+      "inputImage": "/Users/ws/Desktop/Paper_Weed/mobile/android_app/build/area_audit_20261015/area_audit_masks20261015_1.jpg",
+      "inputSha256": "eb9fcf26f14e7e1ced01b89d551622aab841cbca1880360b51aa97bfe150e93f",
+      "sourceVideo": "import_20260831_231130.mp4",
+      "sourceTimestampUs": 0,
+      "width": 1080,
+      "height": 1920,
+      "modelInputShape": [
+        1,
+        3,
+        924,
+        518
+      ],
+      "predictionSeconds": 0.050528124993434176,
+      "predictedDepth": {
+        "minMeters": 2.872525930404663,
+        "q25Meters": 4.84138286113739,
+        "medianMeters": 5.398136615753174,
+        "q75Meters": 6.151018142700195,
+        "maxMeters": 9.61739730834961,
+        "validPixelCount": 2073600,
+        "invalidPixelCount": 0
+      },
+      "rawDepthFile": "frame_1_depth_m.npy",
+      "previewFile": "frame_1_preview.png",
+      "boxes": [
+        {
+          "trackId": 1,
+          "boundsXYXY": [
+            619,
+            220,
+            905,
+            566
+          ],
+          "predictedBoxDepth": {
+            "minMeters": 4.6263604164123535,
+            "q25Meters": 6.5700942277908325,
+            "medianMeters": 6.93294620513916,
+            "q75Meters": 7.283730745315552,
+            "maxMeters": 8.04730224609375,
+            "validPixelCount": 98956,
+            "invalidPixelCount": 0
+          },
+          "weedHeightMeters": null,
+          "note": "All box pixels, including soil/gaps. Depth is not vertical weed height."
+        },
+        {
+          "trackId": 2,
+          "boundsXYXY": [
+            899,
+            902,
+            1080,
+            1259
+          ],
+          "predictedBoxDepth": {
+            "minMeters": 4.637273788452148,
+            "q25Meters": 5.095799446105957,
+            "medianMeters": 5.222075462341309,
+            "q75Meters": 5.358491897583008,
+            "maxMeters": 5.972744464874268,
+            "validPixelCount": 64617,
+            "invalidPixelCount": 0
+          },
+          "weedHeightMeters": null,
+          "note": "All box pixels, including soil/gaps. Depth is not vertical weed height."
+        }
+      ]
+    },
+    {
+      "id": "frame_104",
+      "inputImage": "/Users/ws/Desktop/Paper_Weed/mobile/android_app/build/area_audit_20261015/area_audit_masks20261015_104.jpg",
+      "inputSha256": "2f5201e859459e5e9ed4d973e4ce2a9da96bdf432cec6c4e7ebcade4bc2f3af9",
+      "sourceVideo": "import_20260831_231130.mp4",
+      "sourceTimestampUs": 20572000,
+      "width": 1080,
+      "height": 1920,
+      "modelInputShape": [
+        1,
+        3,
+        924,
+        518
+      ],
+      "predictionSeconds": 0.047712374973343685,
+      "predictedDepth": {
+        "minMeters": 3.0636842250823975,
+        "q25Meters": 4.5621583461761475,
+        "medianMeters": 5.305293321609497,
+        "q75Meters": 5.773600220680237,
+        "maxMeters": 12.28201961517334,
+        "validPixelCount": 2073600,
+        "invalidPixelCount": 0
+      },
+      "rawDepthFile": "frame_104_depth_m.npy",
+      "previewFile": "frame_104_preview.png",
+      "boxes": [
+        {
+          "trackId": 16,
+          "boundsXYXY": [
+            409,
+            180,
+            536,
+            322
+          ],
+          "predictedBoxDepth": {
+            "minMeters": 6.556108474731445,
+            "q25Meters": 7.717342019081116,
+            "medianMeters": 7.881109714508057,
+            "q75Meters": 7.966124534606934,
+            "maxMeters": 8.162307739257812,
+            "validPixelCount": 18034,
+            "invalidPixelCount": 0
+          },
+          "weedHeightMeters": null,
+          "note": "All box pixels, including soil/gaps. Depth is not vertical weed height."
+        }
+      ]
+    },
+    {
+      "id": "frame_312",
+      "inputImage": "/Users/ws/Desktop/Paper_Weed/mobile/android_app/build/area_audit_20261015/area_audit_masks20261015_312.jpg",
+      "inputSha256": "c84ec1637d829dbdfb0cf2ff8c18a88716e66e86ce2f59f564d4fcac07853659",
+      "sourceVideo": "import_20260831_231130.mp4",
+      "sourceTimestampUs": 62115000,
+      "width": 1080,
+      "height": 1920,
+      "modelInputShape": [
+        1,
+        3,
+        924,
+        518
+      ],
+      "predictionSeconds": 0.04674554200028069,
+      "predictedDepth": {
+        "minMeters": 2.914762496948242,
+        "q25Meters": 5.050184488296509,
+        "medianMeters": 5.746635675430298,
+        "q75Meters": 7.509189128875732,
+        "maxMeters": 16.149789810180664,
+        "validPixelCount": 2073600,
+        "invalidPixelCount": 0
+      },
+      "rawDepthFile": "frame_312_depth_m.npy",
+      "previewFile": "frame_312_preview.png",
+      "boxes": [
+        {
+          "trackId": 81,
+          "boundsXYXY": [
+            424,
+            643,
+            513,
+            732
+          ],
+          "predictedBoxDepth": {
+            "minMeters": 5.697879791259766,
+            "q25Meters": 6.0573410987854,
+            "medianMeters": 6.224159240722656,
+            "q75Meters": 6.479464054107666,
+            "maxMeters": 7.183521270751953,
+            "validPixelCount": 7921,
+            "invalidPixelCount": 0
+          },
+          "weedHeightMeters": null,
+          "note": "All box pixels, including soil/gaps. Depth is not vertical weed height."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Predictions are not measured distances or validated vineyard calibration.",
+    "No weed height, 3D volume, weed segmentation or tracking is inferred here.",
+    "Pixel-aligned camera depth is not vertical height above the local ground.",
+    "No temporal video consistency or Android inference speed was tested.",
+    "Nothing is written into Android metadata, video history, area or recommendations."
+  ]
+}

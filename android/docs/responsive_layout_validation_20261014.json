@@ -1,0 +1,1430 @@
+{
+  "date": "2026-10-14",
+  "device": "Samsung SM-S928U1",
+  "configurations": [
+    {
+      "widthDp": 320,
+      "heightDp": 640,
+      "fontScale": 1,
+      "observations": [
+        {
+          "surface": "Setup",
+          "position": "top",
+          "textNodes": 17
+        },
+        {
+          "surface": "Setup",
+          "position": "Start Setup",
+          "textNodes": 17
+        },
+        {
+          "surface": "Mounting",
+          "position": "top",
+          "textNodes": 29
+        },
+        {
+          "surface": "Mounting",
+          "position": "Block",
+          "textNodes": 29
+        },
+        {
+          "surface": "Mounting",
+          "position": "Height (ft)",
+          "textNodes": 29
+        },
+        {
+          "surface": "Mounting",
+          "position": "Next: Camera settings",
+          "textNodes": 29
+        },
+        {
+          "surface": "Camera",
+          "position": "top",
+          "textNodes": 22
+        },
+        {
+          "surface": "Camera",
+          "position": "Camera",
+          "textNodes": 22
+        },
+        {
+          "surface": "Camera",
+          "position": "Auto check",
+          "textNodes": 22
+        },
+        {
+          "surface": "Camera",
+          "position": "Save Settings & Go to Capture",
+          "textNodes": 22
+        },
+        {
+          "surface": "Capture",
+          "position": "top",
+          "textNodes": 21
+        },
+        {
+          "surface": "Capture",
+          "position": "Record Video",
+          "textNodes": 21
+        },
+        {
+          "surface": "Capture",
+          "position": "Import Video",
+          "textNodes": 21
+        },
+        {
+          "surface": "Record",
+          "position": "top",
+          "textNodes": 14
+        },
+        {
+          "surface": "Record",
+          "position": "Update GPS and Open Camera",
+          "textNodes": 14
+        },
+        {
+          "surface": "Video",
+          "position": "top",
+          "textNodes": 16
+        },
+        {
+          "surface": "Video",
+          "position": "Detect",
+          "textNodes": 16
+        },
+        {
+          "surface": "Video empty",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Quality",
+          "position": "top",
+          "textNodes": 23
+        },
+        {
+          "surface": "Quality",
+          "position": "High",
+          "textNodes": 23
+        },
+        {
+          "surface": "Quality",
+          "position": "Start Detection",
+          "textNodes": 23
+        },
+        {
+          "surface": "Detecting",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Detection error",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Analysis",
+          "position": "top",
+          "textNodes": 14
+        },
+        {
+          "surface": "Analysis empty",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Results",
+          "position": "top",
+          "textNodes": 41
+        },
+        {
+          "surface": "Results",
+          "position": "View Video",
+          "textNodes": 41
+        },
+        {
+          "surface": "Results",
+          "position": "Est. Area",
+          "textNodes": 41
+        },
+        {
+          "surface": "Results",
+          "position": "View full reasoning and safety disclaimer",
+          "textNodes": 41
+        },
+        {
+          "surface": "Details",
+          "position": "top",
+          "textNodes": 11
+        }
+      ],
+      "issues": []
+    },
+    {
+      "widthDp": 320,
+      "heightDp": 640,
+      "fontScale": 1.3,
+      "observations": [
+        {
+          "surface": "Setup",
+          "position": "top",
+          "textNodes": 17
+        },
+        {
+          "surface": "Setup",
+          "position": "Start Setup",
+          "textNodes": 17
+        },
+        {
+          "surface": "Mounting",
+          "position": "top",
+          "textNodes": 29
+        },
+        {
+          "surface": "Mounting",
+          "position": "Block",
+          "textNodes": 29
+        },
+        {
+          "surface": "Mounting",
+          "position": "Height (ft)",
+          "textNodes": 29
+        },
+        {
+          "surface": "Mounting",
+          "position": "Next: Camera settings",
+          "textNodes": 29
+        },
+        {
+          "surface": "Camera",
+          "position": "top",
+          "textNodes": 22
+        },
+        {
+          "surface": "Camera",
+          "position": "Camera",
+          "textNodes": 22
+        },
+        {
+          "surface": "Camera",
+          "position": "Auto check",
+          "textNodes": 22
+        },
+        {
+          "surface": "Camera",
+          "position": "Save Settings & Go to Capture",
+          "textNodes": 22
+        },
+        {
+          "surface": "Capture",
+          "position": "top",
+          "textNodes": 21
+        },
+        {
+          "surface": "Capture",
+          "position": "Record Video",
+          "textNodes": 21
+        },
+        {
+          "surface": "Capture",
+          "position": "Import Video",
+          "textNodes": 21
+        },
+        {
+          "surface": "Record",
+          "position": "top",
+          "textNodes": 14
+        },
+        {
+          "surface": "Record",
+          "position": "Update GPS and Open Camera",
+          "textNodes": 14
+        },
+        {
+          "surface": "Video",
+          "position": "top",
+          "textNodes": 16
+        },
+        {
+          "surface": "Video",
+          "position": "Detect",
+          "textNodes": 16
+        },
+        {
+          "surface": "Video empty",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Quality",
+          "position": "top",
+          "textNodes": 23
+        },
+        {
+          "surface": "Quality",
+          "position": "High",
+          "textNodes": 23
+        },
+        {
+          "surface": "Quality",
+          "position": "Start Detection",
+          "textNodes": 23
+        },
+        {
+          "surface": "Detecting",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Detection error",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Analysis",
+          "position": "top",
+          "textNodes": 14
+        },
+        {
+          "surface": "Analysis empty",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Results",
+          "position": "top",
+          "textNodes": 41
+        },
+        {
+          "surface": "Results",
+          "position": "View Video",
+          "textNodes": 41
+        },
+        {
+          "surface": "Results",
+          "position": "Est. Area",
+          "textNodes": 41
+        },
+        {
+          "surface": "Results",
+          "position": "View full reasoning and safety disclaimer",
+          "textNodes": 41
+        },
+        {
+          "surface": "Details",
+          "position": "top",
+          "textNodes": 11
+        }
+      ],
+      "issues": []
+    },
+    {
+      "widthDp": 320,
+      "heightDp": 640,
+      "fontScale": 1.5,
+      "observations": [
+        {
+          "surface": "Setup",
+          "position": "top",
+          "textNodes": 17
+        },
+        {
+          "surface": "Setup",
+          "position": "Start Setup",
+          "textNodes": 17
+        },
+        {
+          "surface": "Mounting",
+          "position": "top",
+          "textNodes": 29
+        },
+        {
+          "surface": "Mounting",
+          "position": "Block",
+          "textNodes": 29
+        },
+        {
+          "surface": "Mounting",
+          "position": "Height (ft)",
+          "textNodes": 29
+        },
+        {
+          "surface": "Mounting",
+          "position": "Next: Camera settings",
+          "textNodes": 29
+        },
+        {
+          "surface": "Camera",
+          "position": "top",
+          "textNodes": 22
+        },
+        {
+          "surface": "Camera",
+          "position": "Camera",
+          "textNodes": 22
+        },
+        {
+          "surface": "Camera",
+          "position": "Auto check",
+          "textNodes": 22
+        },
+        {
+          "surface": "Camera",
+          "position": "Save Settings & Go to Capture",
+          "textNodes": 22
+        },
+        {
+          "surface": "Capture",
+          "position": "top",
+          "textNodes": 21
+        },
+        {
+          "surface": "Capture",
+          "position": "Record Video",
+          "textNodes": 21
+        },
+        {
+          "surface": "Capture",
+          "position": "Import Video",
+          "textNodes": 21
+        },
+        {
+          "surface": "Record",
+          "position": "top",
+          "textNodes": 14
+        },
+        {
+          "surface": "Record",
+          "position": "Update GPS and Open Camera",
+          "textNodes": 14
+        },
+        {
+          "surface": "Video",
+          "position": "top",
+          "textNodes": 16
+        },
+        {
+          "surface": "Video",
+          "position": "Detect",
+          "textNodes": 16
+        },
+        {
+          "surface": "Video empty",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Quality",
+          "position": "top",
+          "textNodes": 23
+        },
+        {
+          "surface": "Quality",
+          "position": "High",
+          "textNodes": 23
+        },
+        {
+          "surface": "Quality",
+          "position": "Start Detection",
+          "textNodes": 23
+        },
+        {
+          "surface": "Detecting",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Detection error",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Analysis",
+          "position": "top",
+          "textNodes": 14
+        },
+        {
+          "surface": "Analysis empty",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Results",
+          "position": "top",
+          "textNodes": 41
+        },
+        {
+          "surface": "Results",
+          "position": "View Video",
+          "textNodes": 41
+        },
+        {
+          "surface": "Results",
+          "position": "Est. Area",
+          "textNodes": 41
+        },
+        {
+          "surface": "Results",
+          "position": "View full reasoning and safety disclaimer",
+          "textNodes": 41
+        },
+        {
+          "surface": "Details",
+          "position": "top",
+          "textNodes": 11
+        }
+      ],
+      "issues": []
+    },
+    {
+      "widthDp": 360,
+      "heightDp": 640,
+      "fontScale": 1,
+      "observations": [
+        {
+          "surface": "Setup",
+          "position": "top",
+          "textNodes": 17
+        },
+        {
+          "surface": "Setup",
+          "position": "Start Setup",
+          "textNodes": 17
+        },
+        {
+          "surface": "Mounting",
+          "position": "top",
+          "textNodes": 29
+        },
+        {
+          "surface": "Mounting",
+          "position": "Block",
+          "textNodes": 29
+        },
+        {
+          "surface": "Mounting",
+          "position": "Height (ft)",
+          "textNodes": 29
+        },
+        {
+          "surface": "Mounting",
+          "position": "Next: Camera settings",
+          "textNodes": 29
+        },
+        {
+          "surface": "Camera",
+          "position": "top",
+          "textNodes": 22
+        },
+        {
+          "surface": "Camera",
+          "position": "Camera",
+          "textNodes": 22
+        },
+        {
+          "surface": "Camera",
+          "position": "Auto check",
+          "textNodes": 22
+        },
+        {
+          "surface": "Camera",
+          "position": "Save Settings & Go to Capture",
+          "textNodes": 22
+        },
+        {
+          "surface": "Capture",
+          "position": "top",
+          "textNodes": 21
+        },
+        {
+          "surface": "Capture",
+          "position": "Record Video",
+          "textNodes": 21
+        },
+        {
+          "surface": "Capture",
+          "position": "Import Video",
+          "textNodes": 21
+        },
+        {
+          "surface": "Record",
+          "position": "top",
+          "textNodes": 14
+        },
+        {
+          "surface": "Record",
+          "position": "Update GPS and Open Camera",
+          "textNodes": 14
+        },
+        {
+          "surface": "Video",
+          "position": "top",
+          "textNodes": 16
+        },
+        {
+          "surface": "Video",
+          "position": "Detect",
+          "textNodes": 16
+        },
+        {
+          "surface": "Video empty",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Quality",
+          "position": "top",
+          "textNodes": 23
+        },
+        {
+          "surface": "Quality",
+          "position": "High",
+          "textNodes": 23
+        },
+        {
+          "surface": "Quality",
+          "position": "Start Detection",
+          "textNodes": 23
+        },
+        {
+          "surface": "Detecting",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Detection error",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Analysis",
+          "position": "top",
+          "textNodes": 14
+        },
+        {
+          "surface": "Analysis empty",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Results",
+          "position": "top",
+          "textNodes": 41
+        },
+        {
+          "surface": "Results",
+          "position": "View Video",
+          "textNodes": 41
+        },
+        {
+          "surface": "Results",
+          "position": "Est. Area",
+          "textNodes": 41
+        },
+        {
+          "surface": "Results",
+          "position": "View full reasoning and safety disclaimer",
+          "textNodes": 41
+        },
+        {
+          "surface": "Details",
+          "position": "top",
+          "textNodes": 11
+        }
+      ],
+      "issues": []
+    },
+    {
+      "widthDp": 360,
+      "heightDp": 640,
+      "fontScale": 1.3,
+      "observations": [
+        {
+          "surface": "Setup",
+          "position": "top",
+          "textNodes": 17
+        },
+        {
+          "surface": "Setup",
+          "position": "Start Setup",
+          "textNodes": 17
+        },
+        {
+          "surface": "Mounting",
+          "position": "top",
+          "textNodes": 29
+        },
+        {
+          "surface": "Mounting",
+          "position": "Block",
+          "textNodes": 29
+        },
+        {
+          "surface": "Mounting",
+          "position": "Height (ft)",
+          "textNodes": 29
+        },
+        {
+          "surface": "Mounting",
+          "position": "Next: Camera settings",
+          "textNodes": 29
+        },
+        {
+          "surface": "Camera",
+          "position": "top",
+          "textNodes": 22
+        },
+        {
+          "surface": "Camera",
+          "position": "Camera",
+          "textNodes": 22
+        },
+        {
+          "surface": "Camera",
+          "position": "Auto check",
+          "textNodes": 22
+        },
+        {
+          "surface": "Camera",
+          "position": "Save Settings & Go to Capture",
+          "textNodes": 22
+        },
+        {
+          "surface": "Capture",
+          "position": "top",
+          "textNodes": 21
+        },
+        {
+          "surface": "Capture",
+          "position": "Record Video",
+          "textNodes": 21
+        },
+        {
+          "surface": "Capture",
+          "position": "Import Video",
+          "textNodes": 21
+        },
+        {
+          "surface": "Record",
+          "position": "top",
+          "textNodes": 14
+        },
+        {
+          "surface": "Record",
+          "position": "Update GPS and Open Camera",
+          "textNodes": 14
+        },
+        {
+          "surface": "Video",
+          "position": "top",
+          "textNodes": 16
+        },
+        {
+          "surface": "Video",
+          "position": "Detect",
+          "textNodes": 16
+        },
+        {
+          "surface": "Video empty",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Quality",
+          "position": "top",
+          "textNodes": 23
+        },
+        {
+          "surface": "Quality",
+          "position": "High",
+          "textNodes": 23
+        },
+        {
+          "surface": "Quality",
+          "position": "Start Detection",
+          "textNodes": 23
+        },
+        {
+          "surface": "Detecting",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Detection error",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Analysis",
+          "position": "top",
+          "textNodes": 14
+        },
+        {
+          "surface": "Analysis empty",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Results",
+          "position": "top",
+          "textNodes": 41
+        },
+        {
+          "surface": "Results",
+          "position": "View Video",
+          "textNodes": 41
+        },
+        {
+          "surface": "Results",
+          "position": "Est. Area",
+          "textNodes": 41
+        },
+        {
+          "surface": "Results",
+          "position": "View full reasoning and safety disclaimer",
+          "textNodes": 41
+        },
+        {
+          "surface": "Details",
+          "position": "top",
+          "textNodes": 11
+        }
+      ],
+      "issues": []
+    },
+    {
+      "widthDp": 360,
+      "heightDp": 640,
+      "fontScale": 1.5,
+      "observations": [
+        {
+          "surface": "Setup",
+          "position": "top",
+          "textNodes": 17
+        },
+        {
+          "surface": "Setup",
+          "position": "Start Setup",
+          "textNodes": 17
+        },
+        {
+          "surface": "Mounting",
+          "position": "top",
+          "textNodes": 29
+        },
+        {
+          "surface": "Mounting",
+          "position": "Block",
+          "textNodes": 29
+        },
+        {
+          "surface": "Mounting",
+          "position": "Height (ft)",
+          "textNodes": 29
+        },
+        {
+          "surface": "Mounting",
+          "position": "Next: Camera settings",
+          "textNodes": 29
+        },
+        {
+          "surface": "Camera",
+          "position": "top",
+          "textNodes": 22
+        },
+        {
+          "surface": "Camera",
+          "position": "Camera",
+          "textNodes": 22
+        },
+        {
+          "surface": "Camera",
+          "position": "Auto check",
+          "textNodes": 22
+        },
+        {
+          "surface": "Camera",
+          "position": "Save Settings & Go to Capture",
+          "textNodes": 22
+        },
+        {
+          "surface": "Capture",
+          "position": "top",
+          "textNodes": 21
+        },
+        {
+          "surface": "Capture",
+          "position": "Record Video",
+          "textNodes": 21
+        },
+        {
+          "surface": "Capture",
+          "position": "Import Video",
+          "textNodes": 21
+        },
+        {
+          "surface": "Record",
+          "position": "top",
+          "textNodes": 14
+        },
+        {
+          "surface": "Record",
+          "position": "Update GPS and Open Camera",
+          "textNodes": 14
+        },
+        {
+          "surface": "Video",
+          "position": "top",
+          "textNodes": 16
+        },
+        {
+          "surface": "Video",
+          "position": "Detect",
+          "textNodes": 16
+        },
+        {
+          "surface": "Video empty",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Quality",
+          "position": "top",
+          "textNodes": 23
+        },
+        {
+          "surface": "Quality",
+          "position": "High",
+          "textNodes": 23
+        },
+        {
+          "surface": "Quality",
+          "position": "Start Detection",
+          "textNodes": 23
+        },
+        {
+          "surface": "Detecting",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Detection error",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Analysis",
+          "position": "top",
+          "textNodes": 14
+        },
+        {
+          "surface": "Analysis empty",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Results",
+          "position": "top",
+          "textNodes": 41
+        },
+        {
+          "surface": "Results",
+          "position": "View Video",
+          "textNodes": 41
+        },
+        {
+          "surface": "Results",
+          "position": "Est. Area",
+          "textNodes": 41
+        },
+        {
+          "surface": "Results",
+          "position": "View full reasoning and safety disclaimer",
+          "textNodes": 41
+        },
+        {
+          "surface": "Details",
+          "position": "top",
+          "textNodes": 11
+        }
+      ],
+      "issues": []
+    },
+    {
+      "widthDp": 414,
+      "heightDp": 640,
+      "fontScale": 1,
+      "observations": [
+        {
+          "surface": "Setup",
+          "position": "top",
+          "textNodes": 17
+        },
+        {
+          "surface": "Setup",
+          "position": "Start Setup",
+          "textNodes": 17
+        },
+        {
+          "surface": "Mounting",
+          "position": "top",
+          "textNodes": 29
+        },
+        {
+          "surface": "Mounting",
+          "position": "Block",
+          "textNodes": 29
+        },
+        {
+          "surface": "Mounting",
+          "position": "Height (ft)",
+          "textNodes": 29
+        },
+        {
+          "surface": "Mounting",
+          "position": "Next: Camera settings",
+          "textNodes": 29
+        },
+        {
+          "surface": "Camera",
+          "position": "top",
+          "textNodes": 22
+        },
+        {
+          "surface": "Camera",
+          "position": "Camera",
+          "textNodes": 22
+        },
+        {
+          "surface": "Camera",
+          "position": "Auto check",
+          "textNodes": 22
+        },
+        {
+          "surface": "Camera",
+          "position": "Save Settings & Go to Capture",
+          "textNodes": 22
+        },
+        {
+          "surface": "Capture",
+          "position": "top",
+          "textNodes": 21
+        },
+        {
+          "surface": "Capture",
+          "position": "Record Video",
+          "textNodes": 21
+        },
+        {
+          "surface": "Capture",
+          "position": "Import Video",
+          "textNodes": 21
+        },
+        {
+          "surface": "Record",
+          "position": "top",
+          "textNodes": 14
+        },
+        {
+          "surface": "Record",
+          "position": "Update GPS and Open Camera",
+          "textNodes": 14
+        },
+        {
+          "surface": "Video",
+          "position": "top",
+          "textNodes": 16
+        },
+        {
+          "surface": "Video",
+          "position": "Detect",
+          "textNodes": 16
+        },
+        {
+          "surface": "Video empty",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Quality",
+          "position": "top",
+          "textNodes": 23
+        },
+        {
+          "surface": "Quality",
+          "position": "High",
+          "textNodes": 23
+        },
+        {
+          "surface": "Quality",
+          "position": "Start Detection",
+          "textNodes": 23
+        },
+        {
+          "surface": "Detecting",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Detection error",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Analysis",
+          "position": "top",
+          "textNodes": 14
+        },
+        {
+          "surface": "Analysis empty",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Results",
+          "position": "top",
+          "textNodes": 41
+        },
+        {
+          "surface": "Results",
+          "position": "View Video",
+          "textNodes": 41
+        },
+        {
+          "surface": "Results",
+          "position": "Est. Area",
+          "textNodes": 41
+        },
+        {
+          "surface": "Results",
+          "position": "View full reasoning and safety disclaimer",
+          "textNodes": 41
+        },
+        {
+          "surface": "Details",
+          "position": "top",
+          "textNodes": 11
+        }
+      ],
+      "issues": []
+    },
+    {
+      "widthDp": 414,
+      "heightDp": 640,
+      "fontScale": 1.3,
+      "observations": [
+        {
+          "surface": "Setup",
+          "position": "top",
+          "textNodes": 17
+        },
+        {
+          "surface": "Setup",
+          "position": "Start Setup",
+          "textNodes": 17
+        },
+        {
+          "surface": "Mounting",
+          "position": "top",
+          "textNodes": 29
+        },
+        {
+          "surface": "Mounting",
+          "position": "Block",
+          "textNodes": 29
+        },
+        {
+          "surface": "Mounting",
+          "position": "Height (ft)",
+          "textNodes": 29
+        },
+        {
+          "surface": "Mounting",
+          "position": "Next: Camera settings",
+          "textNodes": 29
+        },
+        {
+          "surface": "Camera",
+          "position": "top",
+          "textNodes": 22
+        },
+        {
+          "surface": "Camera",
+          "position": "Camera",
+          "textNodes": 22
+        },
+        {
+          "surface": "Camera",
+          "position": "Auto check",
+          "textNodes": 22
+        },
+        {
+          "surface": "Camera",
+          "position": "Save Settings & Go to Capture",
+          "textNodes": 22
+        },
+        {
+          "surface": "Capture",
+          "position": "top",
+          "textNodes": 21
+        },
+        {
+          "surface": "Capture",
+          "position": "Record Video",
+          "textNodes": 21
+        },
+        {
+          "surface": "Capture",
+          "position": "Import Video",
+          "textNodes": 21
+        },
+        {
+          "surface": "Record",
+          "position": "top",
+          "textNodes": 14
+        },
+        {
+          "surface": "Record",
+          "position": "Update GPS and Open Camera",
+          "textNodes": 14
+        },
+        {
+          "surface": "Video",
+          "position": "top",
+          "textNodes": 16
+        },
+        {
+          "surface": "Video",
+          "position": "Detect",
+          "textNodes": 16
+        },
+        {
+          "surface": "Video empty",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Quality",
+          "position": "top",
+          "textNodes": 23
+        },
+        {
+          "surface": "Quality",
+          "position": "High",
+          "textNodes": 23
+        },
+        {
+          "surface": "Quality",
+          "position": "Start Detection",
+          "textNodes": 23
+        },
+        {
+          "surface": "Detecting",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Detection error",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Analysis",
+          "position": "top",
+          "textNodes": 14
+        },
+        {
+          "surface": "Analysis empty",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Results",
+          "position": "top",
+          "textNodes": 41
+        },
+        {
+          "surface": "Results",
+          "position": "View Video",
+          "textNodes": 41
+        },
+        {
+          "surface": "Results",
+          "position": "Est. Area",
+          "textNodes": 41
+        },
+        {
+          "surface": "Results",
+          "position": "View full reasoning and safety disclaimer",
+          "textNodes": 41
+        },
+        {
+          "surface": "Details",
+          "position": "top",
+          "textNodes": 11
+        }
+      ],
+      "issues": []
+    },
+    {
+      "widthDp": 414,
+      "heightDp": 640,
+      "fontScale": 1.5,
+      "observations": [
+        {
+          "surface": "Setup",
+          "position": "top",
+          "textNodes": 17
+        },
+        {
+          "surface": "Setup",
+          "position": "Start Setup",
+          "textNodes": 17
+        },
+        {
+          "surface": "Mounting",
+          "position": "top",
+          "textNodes": 29
+        },
+        {
+          "surface": "Mounting",
+          "position": "Block",
+          "textNodes": 29
+        },
+        {
+          "surface": "Mounting",
+          "position": "Height (ft)",
+          "textNodes": 29
+        },
+        {
+          "surface": "Mounting",
+          "position": "Next: Camera settings",
+          "textNodes": 29
+        },
+        {
+          "surface": "Camera",
+          "position": "top",
+          "textNodes": 22
+        },
+        {
+          "surface": "Camera",
+          "position": "Camera",
+          "textNodes": 22
+        },
+        {
+          "surface": "Camera",
+          "position": "Auto check",
+          "textNodes": 22
+        },
+        {
+          "surface": "Camera",
+          "position": "Save Settings & Go to Capture",
+          "textNodes": 22
+        },
+        {
+          "surface": "Capture",
+          "position": "top",
+          "textNodes": 21
+        },
+        {
+          "surface": "Capture",
+          "position": "Record Video",
+          "textNodes": 21
+        },
+        {
+          "surface": "Capture",
+          "position": "Import Video",
+          "textNodes": 21
+        },
+        {
+          "surface": "Record",
+          "position": "top",
+          "textNodes": 14
+        },
+        {
+          "surface": "Record",
+          "position": "Update GPS and Open Camera",
+          "textNodes": 14
+        },
+        {
+          "surface": "Video",
+          "position": "top",
+          "textNodes": 16
+        },
+        {
+          "surface": "Video",
+          "position": "Detect",
+          "textNodes": 16
+        },
+        {
+          "surface": "Video empty",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Quality",
+          "position": "top",
+          "textNodes": 23
+        },
+        {
+          "surface": "Quality",
+          "position": "High",
+          "textNodes": 23
+        },
+        {
+          "surface": "Quality",
+          "position": "Start Detection",
+          "textNodes": 23
+        },
+        {
+          "surface": "Detecting",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Detection error",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Analysis",
+          "position": "top",
+          "textNodes": 14
+        },
+        {
+          "surface": "Analysis empty",
+          "position": "top",
+          "textNodes": 6
+        },
+        {
+          "surface": "Results",
+          "position": "top",
+          "textNodes": 41
+        },
+        {
+          "surface": "Results",
+          "position": "View Video",
+          "textNodes": 41
+        },
+        {
+          "surface": "Results",
+          "position": "Est. Area",
+          "textNodes": 41
+        },
+        {
+          "surface": "Results",
+          "position": "View full reasoning and safety disclaimer",
+          "textNodes": 41
+        },
+        {
+          "surface": "Details",
+          "position": "top",
+          "textNodes": 11
+        }
+      ],
+      "issues": []
+    }
+  ],
+  "scope": "Production composables under simulated native width and font constraints, not separate physical phones.",
+  "failed": []
+}

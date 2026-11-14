@@ -1,0 +1,147 @@
+{
+  "sourceVideo": "import_20260831_231130.mp4",
+  "clipStartUs": 0,
+  "clipEndUs": 2000000,
+  "cases": [
+    {
+      "name": "valid_synthetic_calibration",
+      "frames": 10,
+      "counts": [
+        3,
+        0,
+        3
+      ],
+      "areaM2": null,
+      "failures": [
+        "IncompleteView"
+      ],
+      "elapsedMs": 4764.620467,
+      "stageMs": {
+        "decode": 958.8065100000001,
+        "tracking": 500.826928,
+        "preprocess": 147.56374900000003,
+        "modelExecution": 748.5316679999999,
+        "postprocess": 113.66546699999998,
+        "counting": 121.541719,
+        "export": 45.808541999999996
+      }
+    },
+    {
+      "name": "negative_tilt",
+      "frames": 10,
+      "counts": [
+        3,
+        0,
+        3
+      ],
+      "areaM2": null,
+      "failures": [
+        "CameraTilt"
+      ],
+      "elapsedMs": 4502.687811,
+      "stageMs": {
+        "decode": 903.0461959999999,
+        "tracking": 541.557188,
+        "preprocess": 123.00109300000001,
+        "modelExecution": 754.5601029999999,
+        "postprocess": 54.956720000000004,
+        "counting": 8.033282000000002,
+        "export": 41.57192499999999
+      }
+    },
+    {
+      "name": "missing_tilt",
+      "frames": 10,
+      "counts": [
+        3,
+        0,
+        3
+      ],
+      "areaM2": null,
+      "failures": [
+        "CameraTilt"
+      ],
+      "elapsedMs": 4494.833697,
+      "stageMs": {
+        "decode": 893.933545,
+        "tracking": 456.23364499999997,
+        "preprocess": 124.16047,
+        "modelExecution": 790.023228,
+        "postprocess": 52.03828299999999,
+        "counting": 8.05203,
+        "export": 43.263019
+      }
+    },
+    {
+      "name": "missing_fov",
+      "frames": 10,
+      "counts": [
+        3,
+        0,
+        3
+      ],
+      "areaM2": null,
+      "failures": [
+        "FieldOfView"
+      ],
+      "elapsedMs": 4501.583644,
+      "stageMs": {
+        "decode": 908.8263,
+        "tracking": 488.935055,
+        "preprocess": 117.615519,
+        "modelExecution": 772.091199,
+        "postprocess": 56.94817900000001,
+        "counting": 8.471456,
+        "export": 42.97375100000001
+      }
+    },
+    {
+      "name": "missing_height",
+      "frames": 10,
+      "counts": [
+        3,
+        0,
+        3
+      ],
+      "areaM2": null,
+      "failures": [
+        "CameraHeight"
+      ],
+      "elapsedMs": 4455.478697,
+      "stageMs": {
+        "decode": 898.3128609999999,
+        "tracking": 410.12646200000006,
+        "preprocess": 119.50552,
+        "modelExecution": 760.884114,
+        "postprocess": 50.147603999999994,
+        "counting": 6.2180719999999985,
+        "export": 42.820314
+      }
+    },
+    {
+      "name": "unconfirmed_fov",
+      "frames": 10,
+      "counts": [
+        3,
+        0,
+        3
+      ],
+      "areaM2": null,
+      "failures": [
+        "FieldOfView"
+      ],
+      "elapsedMs": 4469.241457,
+      "stageMs": {
+        "decode": 839.5016639999999,
+        "tracking": 491.4687510000001,
+        "preprocess": 120.549897,
+        "modelExecution": 784.106092,
+        "postprocess": 55.265731,
+        "counting": 3.2356750000000005,
+        "export": 43.131355000000006
+      }
+    }
+  ],
+  "passed": true,
+  "note": "Synthetic calibration exercises implementation; not physical field accuracy."
+}
