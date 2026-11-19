@@ -22,11 +22,11 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.paperweed.weedscanner.ml.copyVideoSection
 import com.paperweed.weedscanner.ui.ScanningVideoScreen
 import com.paperweed.weedscanner.ui.theme.WeedScannerTheme
+import java.io.File
 import org.json.JSONObject
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
-import java.io.File
 
 class ResponsiveVideoPlayerTest {
     @get:Rule val compose = createComposeRule()
@@ -35,7 +35,7 @@ class ResponsiveVideoPlayerTest {
     fun actualVideoRendersAndAnalysisAppearsOnlyAfterCompletion() {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         val context = instrumentation.targetContext
-        val clip = File(context.cacheDir, "responsive_player_fixture.mp4")
+        val clip = testOutput("responsive_player_fixture.mp4")
         val source = File(context.getExternalFilesDir(null), "row_videos/import_20260831_231130.mp4")
         assertTrue("Existing recording needed for real decoder check", source.isFile)
         copyVideoSection(source, clip, 0L, 2_000_000L)
@@ -67,7 +67,7 @@ class ResponsiveVideoPlayerTest {
             }
             rendered != null
         }
-        File(context.cacheDir, "responsive_player_frame.png").outputStream().use {
+        testOutput("responsive_player_frame.png").outputStream().use {
             rendered!!.compress(Bitmap.CompressFormat.PNG, 100, it)
         }
         compose.waitUntil(15_000) {
@@ -77,7 +77,7 @@ class ResponsiveVideoPlayerTest {
         compose.runOnIdle { assertTrue(openedAnalysis) }
         val report = JSONObject().put("realDecoderPixels", true).put("analysisAfterCompletion", true)
             .put("analysisClickWorks", openedAnalysis).put("fixture", "2-second original-video remux; no detection run")
-        File(context.filesDir, "responsive_player.json").writeText(report.toString(2))
+        testOutput("responsive_player.json").writeText(report.toString(2))
         clip.delete()
     }
 

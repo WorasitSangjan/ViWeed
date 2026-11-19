@@ -1,5 +1,6 @@
 package com.paperweed.weedscanner.ml
 
+import com.paperweed.weedscanner.measure.*
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
@@ -551,14 +552,17 @@ class WeedTrackCounterTest {
             listOf(detection(y = 590f)), 3, 1000, 1000,
             estimateSize = { _, _ -> WeedSizeEstimate(0.02, 2_000L) },
         )
+        tracker.recordHeight(tracker.lastFrameDetections.single().trackId, measuredHeight(16.0), 100f)
         val later = tracker.update(listOf(detection(y = 610f)), 4, 1000, 1000)
 
         assertEquals(1, beforeLine.weedCount)
         assertEquals(1, counted.weedCount)
         assertEquals(1, later.weedCount)
         assertEquals(0.02, later.areaM2!!, 0.000001)
-        assertEquals(3_200L, later.volumeCm3)
+        assertEquals(3_200L, later.volumeCm3) // 0.02 m2 x 16 cm measured height, added once
     }
+
+    private fun measuredHeight(medianCm: Double) = MotionHeight.Result.Measured(topCm = medianCm + 4, medianCm = medianCm, pairs = 3)
 
     @Test
     fun validGreenAreaOutsideOldImageBandIsIncludedOncePerTrack() {
@@ -575,8 +579,8 @@ class WeedTrackCounterTest {
     fun failureReasonClearsWhenSameWeedGetsValidArea() {
         val tracker = WeedTrackCounter()
         val unavailable = tracker.update(listOf(detection(y = 500f)), 1, 1000, 1000,
-            estimateSize = { _, _ -> WeedSizeEstimate(areaUnavailableCause = com.paperweed.weedscanner.AreaUnavailableCause.NearHorizon) })
-        assertEquals(setOf(com.paperweed.weedscanner.AreaUnavailableCause.NearHorizon), unavailable.areaUnavailableCauses)
+            estimateSize = { _, _ -> WeedSizeEstimate(areaUnavailableCause = com.paperweed.weedscanner.measure.AreaUnavailableCause.NearHorizon) })
+        assertEquals(setOf(com.paperweed.weedscanner.measure.AreaUnavailableCause.NearHorizon), unavailable.areaUnavailableCauses)
         val measured = tracker.update(listOf(detection(y = 505f)), 2, 1000, 1000,
             estimateSize = { _, _ -> WeedSizeEstimate(0.02) })
         assertEquals(0.02, measured.areaM2!!, 0.000001)
@@ -587,11 +591,11 @@ class WeedTrackCounterTest {
     fun retiredUnmeasuredWeedStillExplainsIncompleteAreaTotal() {
         val tracker = WeedTrackCounter()
         tracker.update(listOf(detection(y = 500f)), 1, 1000, 1000, sampleTimeMillis = 0L,
-            estimateSize = { _, _ -> WeedSizeEstimate(areaUnavailableCause = com.paperweed.weedscanner.AreaUnavailableCause.NearHorizon) })
+            estimateSize = { _, _ -> WeedSizeEstimate(areaUnavailableCause = com.paperweed.weedscanner.measure.AreaUnavailableCause.NearHorizon) })
         val later = tracker.update(listOf(detection(y = 700f)), 2, 1000, 1000, sampleTimeMillis = 5_000L,
             estimateSize = { _, _ -> WeedSizeEstimate(0.02) })
         assertNull(later.areaM2)
-        assertEquals(setOf(com.paperweed.weedscanner.AreaUnavailableCause.NearHorizon), later.areaUnavailableCauses)
+        assertEquals(setOf(com.paperweed.weedscanner.measure.AreaUnavailableCause.NearHorizon), later.areaUnavailableCauses)
     }
 
     @Test
@@ -677,7 +681,7 @@ class WeedTrackCounterTest {
         assertEquals(1, counts.weedCount)
         assertNull(counts.areaM2)
         assertNull(counts.volumeCm3)
-        assertEquals(setOf(com.paperweed.weedscanner.AreaUnavailableCause.IncompleteView), counts.areaUnavailableCauses)
+        assertEquals(setOf(com.paperweed.weedscanner.measure.AreaUnavailableCause.IncompleteView), counts.areaUnavailableCauses)
     }
 
     @Test
@@ -692,6 +696,7 @@ class WeedTrackCounterTest {
                 val time = index * 1000L / fps
                 result = measured.update(boxes, index + 1, 1000, 1000, sampleTimeMillis = time,
                     estimateSize = { _, _ -> WeedSizeEstimate(if (index == 1) 0.03 else 0.001) })
+                if (index == 1) measured.recordHeight(measured.lastFrameDetections.single().trackId, measuredHeight(16.0), 100f)
                 val baseline = reference.update(boxes, index + 1, 1000, 1000, sampleTimeMillis = time)
                 assertEquals(baseline.weedCount, result.weedCount)
                 assertEquals(reference.lastFrameDetections, measured.lastFrameDetections)
@@ -702,7 +707,7 @@ class WeedTrackCounterTest {
             }
             assertEquals(1, result.weedCount)
             assertEquals(0.03, result.dicotAreaM2!!, 1e-9)
-            assertEquals(4_800L, result.volumeCm3)
+            assertEquals(4_800L, result.volumeCm3) // largest view 0.03 m2 x 16 cm
         }
     }
 
@@ -886,8 +891,9 @@ class WeedTrackCounterTest {
         tracker.update(listOf(detection(classIndex = 0, confidence = 0.4f, y = 450f)), 1, 1000, 1000)
         val counted = tracker.update(
             listOf(detection(classIndex = 0, confidence = 0.4f, y = 600f)), 2, 1000, 1000,
-            estimateSize = { _, _ -> WeedSizeEstimate(0.014, 2_240L) },
+            estimateSize = { _, _ -> WeedSizeEstimate(0.014) },
         )
+        tracker.recordHeight(tracker.lastFrameDetections.single().trackId, measuredHeight(16.0), 100f)
         val corrected = tracker.update(
             listOf(detection(classIndex = 1, confidence = 0.95f, y = 650f)), 3, 1000, 1000,
         )
@@ -896,7 +902,10 @@ class WeedTrackCounterTest {
         assertEquals(1, corrected.weedCount)
         assertEquals(0, corrected.dicotCount)
         assertEquals(1, corrected.monocotCount)
-        assertEquals(1_820L, corrected.volumeCm3)
+        // The area moves to the grass group; volume is area x measured height, the same for either type.
+        assertEquals(0.014, corrected.monocotAreaM2!!, 1e-9)
+        assertEquals(0.0, corrected.dicotAreaM2!!, 1e-9)
+        assertEquals(2_240L, corrected.volumeCm3)
     }
 
     private fun detection(

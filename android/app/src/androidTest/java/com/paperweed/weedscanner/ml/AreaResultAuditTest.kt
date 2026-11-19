@@ -6,15 +6,18 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.media.MediaMetadataRetriever
 import androidx.test.platform.app.InstrumentationRegistry
-import com.paperweed.weedscanner.AnalysisHistoryStore
 import com.paperweed.weedscanner.RowMetadata
+import com.paperweed.weedscanner.data.ViWeedStorage
+import com.paperweed.weedscanner.testOutput
+import com.paperweed.weedscanner.testOutputDir
+import java.io.File
+import kotlin.math.ceil
+import kotlin.math.floor
+import kotlinx.coroutines.runBlocking
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assume.assumeTrue
 import org.junit.Test
-import java.io.File
-import kotlin.math.ceil
-import kotlin.math.floor
 
 /** Small read-only measurement audit: no inference, tracking updates or history writes. */
 class AreaResultAuditTest {
@@ -26,7 +29,7 @@ class AreaResultAuditTest {
         require(prefix.matches(Regex("area_audit_[a-z0-9]+")))
         val exportMasks = args.getString("exportGreenMasks") == "true"
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        val record = AnalysisHistoryStore(context).load().single { it.id == id }
+        val record = runBlocking { ViWeedStorage.get(context).loadDrives() }.single { it.id == id }
         val detected = File(requireNotNull(record.result.annotatedVideoPath))
         val diagnostics = File(detected.parentFile, detected.nameWithoutExtension + "_tracking.jsonl")
             .useLines { lines -> lines.filter(String::isNotBlank).map(::JSONObject).toList() }
@@ -64,13 +67,13 @@ class AreaResultAuditTest {
                             .put("areaFailure", estimate.areaUnavailableCause?.name ?: JSONObject.NULL))
                     }
                     val imageName = "${prefix}_${diagnostic.getInt("frame")}.jpg"
-                    File(context.cacheDir, imageName).outputStream().use { frame.compress(Bitmap.CompressFormat.JPEG, 90, it) }
+                    testOutput(imageName).outputStream().use { frame.compress(Bitmap.CompressFormat.JPEG, 90, it) }
                     val frameReport = JSONObject().put("frame", diagnostic.getInt("frame")).put("timeUs", diagnostic.getLong("timeUs"))
                         .put("width", frame.width).put("height", frame.height).put("image", imageName)
                         .put("measurements", measurements)
                     if (exportMasks) {
                         val maskPrefix = "${prefix}_${diagnostic.getInt("frame")}"
-                        exportGreenMasks(frame, boxes, samples, data, context.cacheDir, maskPrefix)
+                        exportGreenMasks(frame, boxes, samples, data, testOutputDir(), maskPrefix)
                         frameReport.put("greenMask", "${maskPrefix}_mask.png")
                             .put("greenOverlay", "${maskPrefix}_overlay.png")
                     }
@@ -88,7 +91,7 @@ class AreaResultAuditTest {
                 frames.getJSONObject(0).getInt("width"), frames.getJSONObject(0).getInt("height")))
             .put("scope", "Five sampled source frames using frame-extraction decoder plus full recorded-box projection comparison. " +
                 "Not full green-area accumulation replay or ground-truth area validation. No records changed.")
-        File(context.cacheDir, "$prefix.json").writeText(report.toString(2))
+        testOutput("$prefix.json").writeText(report.toString(2))
     }
 
     private fun box(item: JSONObject) = ModelDetection(item.getInt("class"), item.getDouble("confidence").toFloat(),
@@ -159,7 +162,7 @@ class AreaResultAuditTest {
         latest.forEach { (id, values) ->
             val sorted = values.sorted()
             val median = if (sorted.isEmpty()) null else if (sorted.size % 2 == 1) sorted[sorted.size / 2]
-                else (sorted[sorted.size / 2 - 1] + sorted[sorted.size / 2]) / 2.0
+            else (sorted[sorted.size / 2 - 1] + sorted[sorted.size / 2]) / 2.0
             if (median == null) missing++ else total += median
             tracks.put(JSONObject().put("trackId", id).put("boxProjectionM2", median ?: JSONObject.NULL))
         }

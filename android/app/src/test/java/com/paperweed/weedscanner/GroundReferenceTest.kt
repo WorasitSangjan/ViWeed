@@ -1,14 +1,15 @@
 package com.paperweed.weedscanner
 
+import com.paperweed.weedscanner.measure.*
 import com.paperweed.weedscanner.ml.frameFovDegrees
+import kotlin.math.cos
+import kotlin.math.sin
+import kotlin.math.tan
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import kotlin.math.cos
-import kotlin.math.sin
-import kotlin.math.tan
 
 class GroundReferenceTest {
     private val width = 1080

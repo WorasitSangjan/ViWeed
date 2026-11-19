@@ -1,9 +1,9 @@
 package com.paperweed.weedscanner.ml
 
-import com.paperweed.weedscanner.AreaUnavailableCause
-
-import kotlin.math.hypot
+import com.paperweed.weedscanner.measure.*
+import com.paperweed.weedscanner.measure.AreaUnavailableCause
 import kotlin.math.abs
+import kotlin.math.hypot
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToLong
@@ -24,14 +24,18 @@ private const val MinimumAnchorAspectRatio = 0.20f
 private const val MinimumChangedBoxCoverage = 0.55f
 private const val MaxProvisionalMotionSteps = 2
 private const val MaxHeightAttempts = 2
+
 // One more attempt when the weed shows up clearly bigger than in its measured views (more of the plant seen).
 private const val MaxHeightAttemptsWithBiggerView = 3
 private const val BiggerViewRatio = 1.3f
+
 // Heights from views at least this share of the biggest measured view's box area are kept.
 private const val KeepViewAreaShare = 0.7f
+
 // Filling in heights for unmeasured weeds from similar measured weeds in the same video.
 internal const val MinMeasuredForFill = 10
 private const val SimilarWeedsForFill = 7
+
 // Bridged matches (unsure or frozen motion): strict overlap with the predicted box, same class.
 private const val BridgedMinimumIou = 0.30f
 private const val BridgedMinimumSizeRatio = 0.35f
@@ -224,6 +228,7 @@ internal class WeedTrackCounter(
     private val areaFailureCounts = mutableMapOf<AreaUnavailableCause, Int>()
     private var weedsWithVolume = 0
     private val countedWeeds = mutableMapOf<Int, CountedWeedSize>()
+
     // Ground shift per frame measured from weeds matched in consecutive frames (pixels).
     private var recentShift: Pair<Float, Float>? = null
     private var recentShiftFrame = Int.MIN_VALUE

@@ -1,6 +1,7 @@
 package com.paperweed.weedscanner.ml
 
-import com.paperweed.weedscanner.AreaUnavailableCause
+import com.paperweed.weedscanner.measure.*
+import com.paperweed.weedscanner.measure.AreaUnavailableCause
 import kotlin.math.max
 import kotlin.math.min
 
@@ -21,7 +22,7 @@ internal class TrackAreaMeasurements {
             val sorted = samples.map { it.areaM2 }.sorted()
             val middle = sorted.size / 2
             return if (sorted.size % 2 == 0) sorted[middle - 1] / 2.0 + sorted[middle] / 2.0
-                else sorted[middle]
+            else sorted[middle]
         }
 
     /** Standard deviation of the kept views' areas (how much this weed's size changed between frames); null below 2 views. */

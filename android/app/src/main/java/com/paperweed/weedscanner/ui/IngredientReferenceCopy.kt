@@ -1,6 +1,7 @@
 package com.paperweed.weedscanner.ui
 
-import com.paperweed.weedscanner.ProductReference
+import com.paperweed.weedscanner.reference.*
+import com.paperweed.weedscanner.reference.ProductReference
 
 internal val ProductReference.ingredientHeading: String
     get() = activeIngredientKey.ifBlank { ingredient }.replaceFirstChar { it.uppercaseChar() }

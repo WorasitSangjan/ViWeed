@@ -26,10 +26,13 @@ internal object ZoneFollower {
 
     /** Follow the zone in a video only when its sample frames match the reference this well (median score). */
     const val FollowVideoScore = 0.7
+
     /** A single frame's match below this is ignored (the lines hold still). */
     const val MinFrameScore = 0.6
+
     /** Neither line may move faster than this share of the picture height per second (checked per line). */
     const val MaxMovePerSecond = 0.08
+
     /** Neither line may end up further than this from where it was drawn (largest real drift seen: 12%). */
     const val MaxMoveFromDrawn = 0.2
 

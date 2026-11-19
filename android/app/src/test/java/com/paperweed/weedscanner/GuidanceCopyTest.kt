@@ -1,5 +1,6 @@
 package com.paperweed.weedscanner
 
+import com.paperweed.weedscanner.reference.*
 import com.paperweed.weedscanner.ui.guidanceCopy
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -37,5 +38,4 @@ class GuidanceCopyTest {
     @Test fun emptyNotesDoNotCreateEmptyBullets() {
         assertTrue(guidanceCopy(" ", emptyMap()).bullets.isEmpty())
     }
-
 }

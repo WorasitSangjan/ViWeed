@@ -4,9 +4,11 @@ import android.util.Log
 import androidx.test.platform.app.InstrumentationRegistry
 import com.paperweed.weedscanner.RowMetadata
 import com.paperweed.weedscanner.ScanQuality
+import com.paperweed.weedscanner.measure.*
+import com.paperweed.weedscanner.testOutput
+import java.io.File
 import org.json.JSONObject
 import org.junit.Test
-import java.io.File
 
 /**
  * Full Standard detection of one source video with its saved setup, reporting motion heights, volume and timing.
@@ -27,7 +29,7 @@ class MotionHeightRunTest {
             horizontalFovDegrees = "60.47", verticalFovDegrees = "47.22", fovSource = "Auto checked from this phone",
             phoneModel = "Samsung SM-S928U1", rowLengthMeters = args.getString("rowLengthMeters") ?: "55",
             underVineZone = args.getString("underVineZone").orEmpty().let { text ->
-                val zone = com.paperweed.weedscanner.UnderVineZone.parse(text)
+                val zone = com.paperweed.weedscanner.measure.UnderVineZone.parse(text)
                 val seconds = args.getString("zoneReferenceSeconds")?.toDoubleOrNull()
                 if (zone == null || seconds == null) text else {
                     val retriever = android.media.MediaMetadataRetriever().apply { setDataSource(source) }
@@ -58,8 +60,8 @@ class MotionHeightRunTest {
         measured.forEach { Log.i("MotionHeightRun", "#${it.getInt("id")}: top ${"%.1f".format(it.getDouble("topCm"))} cm, median ${"%.1f".format(it.getDouble("medianCm"))} cm") }
         heights.filter { it.has("notMeasured") }.groupingBy { it.getString("notMeasured") }.eachCount()
             .forEach { (reason, n) -> Log.i("MotionHeightRun", "not measured x$n: $reason") }
-        log.copyTo(File(context.filesDir, "${runName}_tracking.jsonl"), overwrite = true)
-        if (args.getString("keepVideo") == "true") video.copyTo(File(context.filesDir, "$runName.mp4"), overwrite = true)
+        log.copyTo(testOutput("${runName}_tracking.jsonl"), overwrite = true)
+        if (args.getString("keepVideo") == "true") video.copyTo(testOutput("$runName.mp4"), overwrite = true)
         video.delete(); log.delete()
     }
 }

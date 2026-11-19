@@ -1,17 +1,41 @@
 package com.paperweed.weedscanner
 
+import com.paperweed.weedscanner.measure.*
+import java.io.File
+import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Test
-import java.io.File
 
 class FrameTiltTest {
+    // The app no longer records tilt (videos come from the phone's camera app), but it still reads
+    // the readings saved with older videos. These helpers write that saved format for the tests.
+    private fun writeTiltSamples(videoPath: String, samples: List<Pair<Long, Double>>) {
+        tiltSamplesFile(videoPath).bufferedWriter().use { out ->
+            out.write("# downward rear-camera tilt in degrees; sensor=gravity\n")
+            out.write("video_time_ms,tilt_deg\n")
+            samples.forEach { (time, tilt) -> out.write("$time,$tilt\n") }
+        }
+    }
+
+    private fun Double.oneDecimal(): String = String.format(Locale.US, "%.1f", this)
+
+    private fun RowMetadata.withSensorTilt(summary: TiltSummary?): RowMetadata {
+        if (summary == null) return copy(tiltSource = "")
+        val measured = summary.medianDegrees.oneDecimal()
+        val source = listOf(
+            "sensor", measured, summary.lowDegrees.oneDecimal(), summary.highDegrees.oneDecimal(),
+            summary.sampleCount.toString(), summary.sensorLabel, tiltDegrees.trim(),
+        ).joinToString("|")
+        return copy(tiltDegrees = measured, tiltSource = source)
+    }
+
     /** Writes a readings file next to a fake video: 50 readings per second for [seconds]. */
     private fun videoWithReadings(seconds: Int, tiltAt: (Long) -> Double): String {
         val video = File.createTempFile("tilt", ".mp4").apply { deleteOnExit() }
         val samples = (0 until seconds * 50).map { i -> (i * 20L) to tiltAt(i * 20L) }
-        writeTiltSamples(video.absolutePath, samples, null)
+        writeTiltSamples(video.absolutePath, samples)
         tiltSamplesFile(video.absolutePath).deleteOnExit()
         return video.absolutePath
     }

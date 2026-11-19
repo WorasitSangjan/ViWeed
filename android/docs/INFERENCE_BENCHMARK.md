@@ -96,8 +96,8 @@ the bulk of time was inside delegated network execution, whose individual
 operators are not exposed by this trace. Removing selection alone cannot solve
 the latency. The private raw trace is not committed or uploaded.
 
-Reproduction tools: `tools/export_mobile_candidate.py`,
-`tools/normalize_attention_batches.py`, `tools/inference_profile.pbtxt`, and
+Reproduction tools: `tools/model/export_mobile_candidate.py`,
+`tools/model/normalize_attention_batches.py`, `tools/model/inference_profile.pbtxt`, and
 `InferenceBenchmarkTest`. Final measurements, including candidate SHA-256:
 `inference_mobile_candidate_20261012.json`.
 

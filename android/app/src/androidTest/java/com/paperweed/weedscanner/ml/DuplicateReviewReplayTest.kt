@@ -3,11 +3,12 @@ package com.paperweed.weedscanner.ml
 import android.media.MediaMetadataRetriever
 import android.util.Log
 import androidx.test.platform.app.InstrumentationRegistry
+import com.paperweed.weedscanner.testOutput
+import java.io.File
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.io.File
 
 /**
  * Replays the user-reviewed duplicate check of the 97-weed run (2026-11-12) through the current
@@ -68,11 +69,11 @@ class DuplicateReviewReplayTest {
                                 val target = sourceBoxes.first { it.getInt("id") == r.getInt("currentId") }
                                 Log.i("DuplicateReview", "diag ${r.getInt("previousId")}->${r.getInt("currentId")} f$number: " +
                                     if (state == null) "old track gone" else
-                                    "pred=(${state.prediction.centerX.toInt()},${state.prediction.centerY.toInt()}) " +
-                                    "size=${state.prediction.width.toInt()}x${state.prediction.height.toInt()} connected=${state.connected} " +
-                                    "steps=${state.steps} unc=${state.uncertainty} prov=${state.provisionalSteps} " +
-                                    "new=(${target.getDouble("x").toInt()},${target.getDouble("y").toInt()}) " +
-                                    "size=${target.getDouble("width").toInt()}x${target.getDouble("height").toInt()}")
+                                        "pred=(${state.prediction.centerX.toInt()},${state.prediction.centerY.toInt()}) " +
+                                            "size=${state.prediction.width.toInt()}x${state.prediction.height.toInt()} connected=${state.connected} " +
+                                            "steps=${state.steps} unc=${state.uncertainty} prov=${state.provisionalSteps} " +
+                                            "new=(${target.getDouble("x").toInt()},${target.getDouble("y").toInt()}) " +
+                                            "size=${target.getDouble("width").toInt()}x${target.getDouble("height").toInt()}")
                             }
                             val bitmap = checkNotNull(reader.getFrameAtTime(time, MediaMetadataRetriever.OPTION_CLOSEST))
                             try {
@@ -99,7 +100,7 @@ class DuplicateReviewReplayTest {
             Log.i("DuplicateReview", "${review.getString("kind")} ${review.getInt("previousId")}->${review.getInt("currentId")} " +
                 "same=${review.getBoolean("sameWeed")} got ${before == after}: ${if (passed) "PASS" else "FAIL"}")
         }
-        File(context.filesDir, "counting_duplicate_review.json").writeText(JSONObject().put("reviews", results).toString(2))
+        testOutput("counting_duplicate_review.json").writeText(JSONObject().put("reviews", results).toString(2))
         if (arguments.getString("enforceReview") == "true") {
             val enforced = (0 until results.length()).map { results.getJSONObject(it) }
                 .filter { it.getString("kind") != "same-frame split" && !it.optBoolean("notYetFixed", false) }
@@ -164,7 +165,7 @@ class DuplicateReviewReplayTest {
         val countWithout = withoutBridge.update(emptyList(), Int.MAX_VALUE, frameWidth, frameHeight, Long.MAX_VALUE / 2).weedCount
         val countWith = withBridge.update(emptyList(), Int.MAX_VALUE, frameWidth, frameHeight, Long.MAX_VALUE / 2).weedCount
         Log.i("DuplicateReview", "whole run: without bridge $countWithout, with bridge $countWith; joined original IDs $merged")
-        File(instrumentation.targetContext.filesDir, "counting_whole_run_20261112.json").writeText(JSONObject()
+        testOutput("counting_whole_run_20261112.json").writeText(JSONObject()
             .put("countWithout", countWithout).put("countWith", countWith).put("joined", JSONArray(merged.map { JSONArray(it) })).toString(2))
     }
 }

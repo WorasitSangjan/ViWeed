@@ -2,7 +2,10 @@ package com.paperweed.weedscanner.ml
 
 import android.media.MediaMetadataRetriever
 import androidx.test.platform.app.InstrumentationRegistry
-import com.paperweed.weedscanner.AnalysisHistoryStore
+import com.paperweed.weedscanner.data.ViWeedStorage
+import com.paperweed.weedscanner.testOutput
+import java.io.File
+import kotlinx.coroutines.runBlocking
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -10,7 +13,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Test
 import org.opencv.android.OpenCVLoader
-import java.io.File
 
 /** Read-only, frozen-ID comparison: no model execution, tracking updates or history writes. */
 class AreaSelectionReplayTest {
@@ -22,7 +24,7 @@ class AreaSelectionReplayTest {
         require(outputName.matches(Regex("area_selection_replay_[a-z0-9]+\\.json")))
         assertTrue(OpenCVLoader.initLocal())
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        val record = AnalysisHistoryStore(context).load().single { it.id == id }
+        val record = runBlocking { ViWeedStorage.get(context).loadDrives() }.single { it.id == id }
         val detected = File(requireNotNull(record.result.annotatedVideoPath))
         val diagnostics = File(detected.parentFile, detected.nameWithoutExtension + "_tracking.jsonl")
             .useLines { lines -> lines.filter(String::isNotBlank).map(::JSONObject).toList() }
@@ -82,7 +84,7 @@ class AreaSelectionReplayTest {
         selected.forEach { (trackId, current) ->
             val values = oldSamples.getValue(trackId).sorted()
             val old = if (values.isEmpty()) null else if (values.size % 2 == 1) values[values.size / 2]
-                else values[values.size / 2 - 1] / 2.0 + values[values.size / 2] / 2.0
+            else values[values.size / 2 - 1] / 2.0 + values[values.size / 2] / 2.0
             val next = current.areaM2
             if (old == null) oldMissing++ else oldTotal += old
             if (next == null) newMissing++ else newMeasuredSubtotal += next
@@ -101,6 +103,6 @@ class AreaSelectionReplayTest {
             .put("scope", "Frozen saved IDs and metadata; shared colour decoder. No inference or tracking rerun. " +
                 "Measured subtotal is not a complete result when tracks are unmeasured. Timing covers selection only, " +
                 "not end-to-end inference. This is not physical-area validation. No saved records changed.")
-        File(context.cacheDir, outputName).writeText(report.toString(2))
+        testOutput(outputName).writeText(report.toString(2))
     }
 }

@@ -1,5 +1,7 @@
 package com.paperweed.weedscanner
 
+import com.paperweed.weedscanner.guidance.*
+import com.paperweed.weedscanner.reference.*
 import java.time.LocalDate
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -95,10 +97,9 @@ class ScenarioRuleAssessmentTest {
                 val matches = if (operator == ScenarioOperator.In) code in restriction.values else code !in restriction.values
                 assertEquals("$operator $effect $region", matches, restriction.id in result.matchedRuleIds)
                 assertEquals(matches, restriction.message in result.reasons)
-                assertEquals(
-                    if (matches && effect == ScenarioEffect.Conflict) ProductCheckStatus.ConflictsWithAnswers
-                    else if (matches && effect == ScenarioEffect.Review) ProductCheckStatus.NeedsLabelReview
-                    else ProductCheckStatus.NeedsChecks, result.status)
+                assertEquals(if (matches && effect == ScenarioEffect.Conflict) ProductCheckStatus.ConflictsWithAnswers
+                else if (matches && effect == ScenarioEffect.Review) ProductCheckStatus.NeedsLabelReview
+                else ProductCheckStatus.NeedsChecks, result.status)
             }
         }
     }
@@ -131,10 +132,9 @@ class ScenarioRuleAssessmentTest {
                 val result = assess(listOf(restriction), context)
                 assertEquals(listOf("always"), result.matchedRuleIds)
                 assertEquals(listOf(restriction.message), result.reasons)
-                assertEquals(
-                    if (effect == ScenarioEffect.Conflict) ProductCheckStatus.ConflictsWithAnswers
-                    else if (effect == ScenarioEffect.Review) ProductCheckStatus.NeedsLabelReview
-                    else ProductCheckStatus.NeedsChecks, result.status)
+                assertEquals(if (effect == ScenarioEffect.Conflict) ProductCheckStatus.ConflictsWithAnswers
+                else if (effect == ScenarioEffect.Review) ProductCheckStatus.NeedsLabelReview
+                else ProductCheckStatus.NeedsChecks, result.status)
             }
         }
     }

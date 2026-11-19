@@ -1,6 +1,8 @@
 package com.paperweed.weedscanner.ml
 
 import android.graphics.Bitmap
+import com.paperweed.weedscanner.reference.*
+import kotlin.math.hypot
 import org.opencv.android.OpenCVLoader
 import org.opencv.android.Utils
 import org.opencv.calib3d.Calib3d
@@ -12,7 +14,6 @@ import org.opencv.core.MatOfPoint2f
 import org.opencv.core.Size
 import org.opencv.imgproc.Imgproc
 import org.opencv.video.Video
-import kotlin.math.hypot
 
 internal class CameraMotionEstimator : AutoCloseable {
     private var previous: Mat? = null

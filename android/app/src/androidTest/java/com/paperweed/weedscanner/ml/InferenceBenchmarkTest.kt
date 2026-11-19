@@ -5,17 +5,18 @@ import android.os.Build
 import android.os.PowerManager
 import android.util.Log
 import androidx.test.platform.app.InstrumentationRegistry
+import com.paperweed.weedscanner.testOutput
+import java.io.File
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+import java.security.MessageDigest
+import kotlin.math.abs
+import kotlin.math.max
+import kotlin.math.min
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.io.File
-import java.security.MessageDigest
-import java.nio.ByteBuffer
-import java.nio.ByteOrder
-import kotlin.math.abs
-import kotlin.math.max
-import kotlin.math.min
 
 class InferenceBenchmarkTest {
     @Test
@@ -71,7 +72,7 @@ class InferenceBenchmarkTest {
         check(File(sourcePath).isFile) { "Benchmark source video is missing" }
         val power = context.getSystemService(PowerManager::class.java)
         fun thermalStatus(): Int? = if (Build.VERSION.SDK_INT >= 29) power.currentThermalStatus else null
-        val reportFile = File(context.cacheDir, "inference_benchmark.json")
+        val reportFile = testOutput("inference_benchmark.json")
         val runs = JSONArray()
         val report = JSONObject()
             .put("device", "${Build.MANUFACTURER} ${Build.MODEL}")
@@ -116,7 +117,7 @@ class InferenceBenchmarkTest {
         val references = mutableListOf<List<ModelDetection>>()
 
         fun run(name: String, threads: Int? = null, xnnpack: Boolean? = null,
-                candidate: File? = null) {
+            candidate: File? = null) {
             val result = JSONObject().put("name", name).put("thermalBefore", thermalStatus())
             runs.put(result)
             save()

@@ -1,23 +1,24 @@
 package com.paperweed.weedscanner.ml
 
-import android.media.MediaMetadataRetriever
+import android.content.Context
 import android.media.MediaCodec
 import android.media.MediaExtractor
 import android.media.MediaFormat
+import android.media.MediaMetadataRetriever
 import android.media.MediaMuxer
-import android.content.Context
-import com.paperweed.weedscanner.ScanQuality
 import androidx.test.platform.app.InstrumentationRegistry
+import com.paperweed.weedscanner.ScanQuality
+import com.paperweed.weedscanner.testOutput
+import java.io.File
+import java.nio.ByteBuffer
+import kotlin.math.roundToLong
+import org.json.JSONArray
+import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Test
-import org.json.JSONArray
-import org.json.JSONObject
-import java.io.File
-import java.nio.ByteBuffer
-import kotlin.math.roundToLong
 import org.opencv.android.OpenCVLoader
 import org.opencv.android.Utils
 import org.opencv.core.Core
@@ -125,7 +126,7 @@ class CameraMotionReplayTest {
                     frame.recycle()
                 }
             }
-            File(context.getExternalFilesDir(null), "tracking_speed_result.json").writeText(report.toString(2))
+            testOutput("tracking_speed_result.json").writeText(report.toString(2))
         } finally { retriever.release() }
     }
 
@@ -134,7 +135,7 @@ class CameraMotionReplayTest {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val source = sourceFile(context)
         assumeTrue("Real-video fixture must be copied to the phone", source.isFile)
-        val clip = File(context.cacheDir, "tracking_pipeline_test.mp4")
+        val clip = testOutput("tracking_pipeline_test.mp4")
         copyVideoSection(source, clip, 29_000_000L, 32_000_000L)
         val report = JSONArray()
         try {
@@ -167,7 +168,7 @@ class CameraMotionReplayTest {
                             put(stage, records.sumOf { it.getJSONObject("timingMs").getDouble(stage) })
                         }
                     }))
-                File(context.getExternalFilesDir(null), "tracking_pipeline_result.json").writeText(report.toString(2))
+                testOutput("tracking_pipeline_result.json").writeText(report.toString(2))
             }
         } finally {
             clip.delete()
@@ -201,48 +202,48 @@ class CameraMotionReplayTest {
                 var previousTime: Long? = null
                 CameraMotionEstimator().use { estimator ->
                     TrackingFrameReader(source.absolutePath, rotation).use { reader ->
-                    for (index in 88..95) {
-                        val time = (((duration - 250L) * index.toDouble()) / 249).roundToLong() * 1000L
-                        val frame = retriever.getFrameAtTime(time, MediaMetadataRetriever.OPTION_CLOSEST)!!
-                        val previous = previousTime
-                        if (previous != null) {
-                            for (intermediate in intermediateMotionTimes(previous, time)) {
-                                val small = reader.frameAt(intermediate)!!
-                                try {
-                                    tracker.advanceMotion(estimator.update(small), frame.width, frame.height)
-                                } finally {
-                                    small.release()
+                        for (index in 88..95) {
+                            val time = (((duration - 250L) * index.toDouble()) / 249).roundToLong() * 1000L
+                            val frame = retriever.getFrameAtTime(time, MediaMetadataRetriever.OPTION_CLOSEST)!!
+                            val previous = previousTime
+                            if (previous != null) {
+                                for (intermediate in intermediateMotionTimes(previous, time)) {
+                                    val small = reader.frameAt(intermediate)!!
+                                    try {
+                                        tracker.advanceMotion(estimator.update(small), frame.width, frame.height)
+                                    } finally {
+                                        small.release()
+                                    }
                                 }
                             }
+                            val small = reader.frameAt(time)!!
+                            try {
+                                val motion = estimator.update(small)
+                                if (previousTime != null) tracker.advanceMotion(motion, frame.width, frame.height)
+                            } finally {
+                                small.release()
+                            }
+                            val detections = if (skipMiddle && index == 91) emptyList() else listOfNotNull(boxes[index])
+                            val motionStates = JSONArray(tracker.motionStates.map {
+                                JSONObject().put("id", it.id).put("x", it.prediction.centerX)
+                                    .put("y", it.prediction.centerY).put("connected", it.connected)
+                                    .put("steps", it.steps).put("uncertainty", it.uncertainty)
+                            })
+                            val counts = tracker.update(
+                                detections, index + 1, frame.width, frame.height, time / 1000L,
+                                frame.weedAppearances(detections),
+                            )
+                            tracker.lastFrameDetections.firstOrNull()?.let { ids[index] = it.trackId }
+                            records.put(JSONObject().put("skipMiddle", skipMiddle).put("frame", index)
+                                .put("timeUs", time).put("count", counts.weedCount)
+                                .put("motion", motionStates)
+                                .put("id", ids[index] ?: JSONObject.NULL))
+                            previousTime = time
+                            frame.recycle()
                         }
-                        val small = reader.frameAt(time)!!
-                        try {
-                            val motion = estimator.update(small)
-                            if (previousTime != null) tracker.advanceMotion(motion, frame.width, frame.height)
-                        } finally {
-                            small.release()
-                        }
-                        val detections = if (skipMiddle && index == 91) emptyList() else listOfNotNull(boxes[index])
-                        val motionStates = JSONArray(tracker.motionStates.map {
-                            JSONObject().put("id", it.id).put("x", it.prediction.centerX)
-                                .put("y", it.prediction.centerY).put("connected", it.connected)
-                                .put("steps", it.steps).put("uncertainty", it.uncertainty)
-                        })
-                        val counts = tracker.update(
-                            detections, index + 1, frame.width, frame.height, time / 1000L,
-                            frame.weedAppearances(detections),
-                        )
-                        tracker.lastFrameDetections.firstOrNull()?.let { ids[index] = it.trackId }
-                        records.put(JSONObject().put("skipMiddle", skipMiddle).put("frame", index)
-                            .put("timeUs", time).put("count", counts.weedCount)
-                            .put("motion", motionStates)
-                            .put("id", ids[index] ?: JSONObject.NULL))
-                        previousTime = time
-                        frame.recycle()
-                    }
                     }
                 }
-                File(context.getExternalFilesDir(null), "tracking_replay_result.json").writeText(records.toString(2))
+                testOutput("tracking_replay_result.json").writeText(records.toString(2))
                 if (!skipMiddle) assertEquals("Weed A changes ID at frame 91", ids[90], ids[91])
                 assertEquals("Weed A changes ID at frame 92", ids[90], ids[92])
                 assertEquals("Weed B changes ID at frame 94", ids[93], ids[94])
@@ -253,47 +254,46 @@ class CameraMotionReplayTest {
             retriever.release()
         }
     }
-
 }
 
 internal fun copyVideoSection(source: File, target: File, startUs: Long, endUs: Long) {
-        val extractor = MediaExtractor()
-        extractor.setDataSource(source.absolutePath)
-        val track = (0 until extractor.trackCount).first {
-            extractor.getTrackFormat(it).getString(MediaFormat.KEY_MIME)!!.startsWith("video/")
-        }
-        val format = extractor.getTrackFormat(track)
-        extractor.selectTrack(track)
-        extractor.seekTo(startUs, MediaExtractor.SEEK_TO_PREVIOUS_SYNC)
-        val firstTimeUs = extractor.sampleTime
-        val muxer = MediaMuxer(target.absolutePath, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
-        val metadata = MediaMetadataRetriever()
-        try {
-            metadata.setDataSource(source.absolutePath)
-            muxer.setOrientationHint(
-                metadata.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION)?.toIntOrNull() ?: 0,
-            )
-        } finally {
-            metadata.release()
-        }
-        val outputTrack = muxer.addTrack(format)
-        val buffer = ByteBuffer.allocate(8 * 1024 * 1024)
-        val info = MediaCodec.BufferInfo()
-        var started = false
-        try {
-            muxer.start()
-            started = true
-            while (extractor.sampleTime in firstTimeUs..endUs) {
-                buffer.clear()
-                val size = extractor.readSampleData(buffer, 0)
-                if (size < 0) break
-                info.set(0, size, extractor.sampleTime - firstTimeUs, extractor.sampleFlags)
-                muxer.writeSampleData(outputTrack, buffer, info)
-                if (!extractor.advance()) break
-            }
-        } finally {
-            extractor.release()
-            if (started) muxer.stop()
-            muxer.release()
-        }
+    val extractor = MediaExtractor()
+    extractor.setDataSource(source.absolutePath)
+    val track = (0 until extractor.trackCount).first {
+        extractor.getTrackFormat(it).getString(MediaFormat.KEY_MIME)!!.startsWith("video/")
     }
+    val format = extractor.getTrackFormat(track)
+    extractor.selectTrack(track)
+    extractor.seekTo(startUs, MediaExtractor.SEEK_TO_PREVIOUS_SYNC)
+    val firstTimeUs = extractor.sampleTime
+    val muxer = MediaMuxer(target.absolutePath, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
+    val metadata = MediaMetadataRetriever()
+    try {
+        metadata.setDataSource(source.absolutePath)
+        muxer.setOrientationHint(
+            metadata.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION)?.toIntOrNull() ?: 0,
+        )
+    } finally {
+        metadata.release()
+    }
+    val outputTrack = muxer.addTrack(format)
+    val buffer = ByteBuffer.allocate(8 * 1024 * 1024)
+    val info = MediaCodec.BufferInfo()
+    var started = false
+    try {
+        muxer.start()
+        started = true
+        while (extractor.sampleTime in firstTimeUs..endUs) {
+            buffer.clear()
+            val size = extractor.readSampleData(buffer, 0)
+            if (size < 0) break
+            info.set(0, size, extractor.sampleTime - firstTimeUs, extractor.sampleFlags)
+            muxer.writeSampleData(outputTrack, buffer, info)
+            if (!extractor.advance()) break
+        }
+    } finally {
+        extractor.release()
+        if (started) muxer.stop()
+        muxer.release()
+    }
+}

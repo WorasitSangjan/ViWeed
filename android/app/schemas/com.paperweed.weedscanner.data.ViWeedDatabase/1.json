@@ -1,0 +1,615 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "03f2bdbe4130d455154101d89b321784",
+    "entities": [
+      {
+        "tableName": "videos",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `file_path` TEXT NOT NULL, `duration_s` INTEGER NOT NULL, `block` TEXT NOT NULL, `row_name` TEXT NOT NULL, `camera_height_m` TEXT NOT NULL, `tilt_deg` TEXT NOT NULL, `tilt_source` TEXT NOT NULL, `paper_reference` TEXT NOT NULL, `row_length_m` TEXT NOT NULL, `phone_model` TEXT NOT NULL, `camera_position` TEXT NOT NULL, `zoom` TEXT NOT NULL, `lens` TEXT NOT NULL, `recording_mode` TEXT NOT NULL, `fov_horizontal_deg` TEXT NOT NULL, `fov_vertical_deg` TEXT NOT NULL, `fov_source` TEXT NOT NULL, `gps_location` TEXT NOT NULL, `gps_updated_at_ms` INTEGER, `gps_accuracy_m` REAL, `location_label` TEXT NOT NULL, `under_vine_zone` TEXT NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "filePath",
+            "columnName": "file_path",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "durationSeconds",
+            "columnName": "duration_s",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.block",
+            "columnName": "block",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.row",
+            "columnName": "row_name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.cameraHeightMeters",
+            "columnName": "camera_height_m",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.tiltDegrees",
+            "columnName": "tilt_deg",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.tiltSource",
+            "columnName": "tilt_source",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.referenceCalibration",
+            "columnName": "paper_reference",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.rowLengthMeters",
+            "columnName": "row_length_m",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.phoneModel",
+            "columnName": "phone_model",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.cameraPosition",
+            "columnName": "camera_position",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.zoomProfile",
+            "columnName": "zoom",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.lensProfile",
+            "columnName": "lens",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.recordingMode",
+            "columnName": "recording_mode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.horizontalFovDegrees",
+            "columnName": "fov_horizontal_deg",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.verticalFovDegrees",
+            "columnName": "fov_vertical_deg",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.fovSource",
+            "columnName": "fov_source",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.gpsLocation",
+            "columnName": "gps_location",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.gpsUpdatedAtMillis",
+            "columnName": "gps_updated_at_ms",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "setup.gpsAccuracyMeters",
+            "columnName": "gps_accuracy_m",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "setup.locationLabel",
+            "columnName": "location_label",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.underVineZone",
+            "columnName": "under_vine_zone",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "drives",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `video_id` INTEGER NOT NULL, `video_path` TEXT NOT NULL, `video_duration_s` INTEGER NOT NULL, `weeds` INTEGER NOT NULL, `grasses` INTEGER NOT NULL, `broadleaves` INTEGER NOT NULL, `area_m2` REAL, `area_lower_m2` REAL, `area_error_pct` REAL, `area_method` TEXT NOT NULL, `area_unavailable_causes` TEXT NOT NULL, `unmeasured_weeds` INTEGER NOT NULL, `area_filled_weeds` INTEGER NOT NULL, `volume_cm3` INTEGER, `volume_lower_cm3` INTEGER, `volume_method` TEXT NOT NULL, `weeds_with_volume` INTEGER NOT NULL, `weeds_with_estimated_height` INTEGER NOT NULL, `detection_mode` TEXT NOT NULL, `sampling_rate` TEXT NOT NULL, `frames_scanned` INTEGER NOT NULL, `video_s` INTEGER NOT NULL, `avg_detections_per_frame` REAL NOT NULL, `confidence_threshold` REAL NOT NULL, `counting_method` TEXT NOT NULL, `model_input` TEXT NOT NULL, `model_output` TEXT NOT NULL, `detected_video_path` TEXT, `counted_zone` TEXT NOT NULL, `counted_zone_followed` INTEGER NOT NULL, `counted_zone_match` REAL, `grower_answers_json` TEXT, `cover_target_pct` REAL, `references_json` TEXT, `setup_block` TEXT NOT NULL, `setup_row_name` TEXT NOT NULL, `setup_camera_height_m` TEXT NOT NULL, `setup_tilt_deg` TEXT NOT NULL, `setup_tilt_source` TEXT NOT NULL, `setup_paper_reference` TEXT NOT NULL, `setup_row_length_m` TEXT NOT NULL, `setup_phone_model` TEXT NOT NULL, `setup_camera_position` TEXT NOT NULL, `setup_zoom` TEXT NOT NULL, `setup_lens` TEXT NOT NULL, `setup_recording_mode` TEXT NOT NULL, `setup_fov_horizontal_deg` TEXT NOT NULL, `setup_fov_vertical_deg` TEXT NOT NULL, `setup_fov_source` TEXT NOT NULL, `setup_gps_location` TEXT NOT NULL, `setup_gps_updated_at_ms` INTEGER, `setup_gps_accuracy_m` REAL, `setup_location_label` TEXT NOT NULL, `setup_under_vine_zone` TEXT NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "videoId",
+            "columnName": "video_id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "videoPath",
+            "columnName": "video_path",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "videoDurationSeconds",
+            "columnName": "video_duration_s",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "weedCount",
+            "columnName": "weeds",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "monocotCount",
+            "columnName": "grasses",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dicotCount",
+            "columnName": "broadleaves",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "areaM2",
+            "columnName": "area_m2",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "areaLowerBoundM2",
+            "columnName": "area_lower_m2",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "areaErrorPercent",
+            "columnName": "area_error_pct",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "areaMethod",
+            "columnName": "area_method",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "areaUnavailableCauses",
+            "columnName": "area_unavailable_causes",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "unmeasuredWeedCount",
+            "columnName": "unmeasured_weeds",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "areaFilledWeeds",
+            "columnName": "area_filled_weeds",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "volumeCm3",
+            "columnName": "volume_cm3",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "volumeLowerBoundCm3",
+            "columnName": "volume_lower_cm3",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "volumeMethod",
+            "columnName": "volume_method",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "weedsWithVolume",
+            "columnName": "weeds_with_volume",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "weedsWithEstimatedHeight",
+            "columnName": "weeds_with_estimated_height",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "scanQuality",
+            "columnName": "detection_mode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "samplingRate",
+            "columnName": "sampling_rate",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "framesScanned",
+            "columnName": "frames_scanned",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "videoDurationAnalysedSeconds",
+            "columnName": "video_s",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "avgDetectionsPerFrame",
+            "columnName": "avg_detections_per_frame",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "confidenceThreshold",
+            "columnName": "confidence_threshold",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "countingMethod",
+            "columnName": "counting_method",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelInput",
+            "columnName": "model_input",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelOutput",
+            "columnName": "model_output",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "annotatedVideoPath",
+            "columnName": "detected_video_path",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "underVineZone",
+            "columnName": "counted_zone",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "underVineZoneFollowed",
+            "columnName": "counted_zone_followed",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "underVineZoneMatch",
+            "columnName": "counted_zone_match",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "growerAnswersJson",
+            "columnName": "grower_answers_json",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "coverTargetPercent",
+            "columnName": "cover_target_pct",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "referencesJson",
+            "columnName": "references_json",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "setup.block",
+            "columnName": "setup_block",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.row",
+            "columnName": "setup_row_name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.cameraHeightMeters",
+            "columnName": "setup_camera_height_m",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.tiltDegrees",
+            "columnName": "setup_tilt_deg",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.tiltSource",
+            "columnName": "setup_tilt_source",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.referenceCalibration",
+            "columnName": "setup_paper_reference",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.rowLengthMeters",
+            "columnName": "setup_row_length_m",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.phoneModel",
+            "columnName": "setup_phone_model",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.cameraPosition",
+            "columnName": "setup_camera_position",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.zoomProfile",
+            "columnName": "setup_zoom",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.lensProfile",
+            "columnName": "setup_lens",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.recordingMode",
+            "columnName": "setup_recording_mode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.horizontalFovDegrees",
+            "columnName": "setup_fov_horizontal_deg",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.verticalFovDegrees",
+            "columnName": "setup_fov_vertical_deg",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.fovSource",
+            "columnName": "setup_fov_source",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.gpsLocation",
+            "columnName": "setup_gps_location",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.gpsUpdatedAtMillis",
+            "columnName": "setup_gps_updated_at_ms",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "setup.gpsAccuracyMeters",
+            "columnName": "setup_gps_accuracy_m",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "setup.locationLabel",
+            "columnName": "setup_location_label",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setup.underVineZone",
+            "columnName": "setup_under_vine_zone",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_drives_video_id",
+            "unique": false,
+            "columnNames": [
+              "video_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_drives_video_id` ON `${TABLE_NAME}` (`video_id`)"
+          },
+          {
+            "name": "index_drives_setup_block_setup_row_name_id",
+            "unique": false,
+            "columnNames": [
+              "setup_block",
+              "setup_row_name",
+              "id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_drives_setup_block_setup_row_name_id` ON `${TABLE_NAME}` (`setup_block`, `setup_row_name`, `id`)"
+          }
+        ]
+      },
+      {
+        "tableName": "weeds",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`drive_id` INTEGER NOT NULL, `track_id` INTEGER NOT NULL, `class_index` INTEGER, `first_seen_s` REAL, `last_seen_s` REAL, `area_m2` REAL, `area_source` TEXT, `height_cm` REAL, `height_source` TEXT, `top_cm` REAL, PRIMARY KEY(`drive_id`, `track_id`), FOREIGN KEY(`drive_id`) REFERENCES `drives`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "driveId",
+            "columnName": "drive_id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "trackId",
+            "columnName": "track_id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "classIndex",
+            "columnName": "class_index",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "firstSeenSeconds",
+            "columnName": "first_seen_s",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "lastSeenSeconds",
+            "columnName": "last_seen_s",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "areaM2",
+            "columnName": "area_m2",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "areaSource",
+            "columnName": "area_source",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "heightCm",
+            "columnName": "height_cm",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "heightSource",
+            "columnName": "height_source",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "topCm",
+            "columnName": "top_cm",
+            "affinity": "REAL"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "drive_id",
+            "track_id"
+          ]
+        },
+        "foreignKeys": [
+          {
+            "table": "drives",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "drive_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "info",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`key` TEXT NOT NULL, `value` TEXT NOT NULL, PRIMARY KEY(`key`))",
+        "fields": [
+          {
+            "fieldPath": "key",
+            "columnName": "key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "value",
+            "columnName": "value",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "key"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '03f2bdbe4130d455154101d89b321784')"
+    ]
+  }
+}

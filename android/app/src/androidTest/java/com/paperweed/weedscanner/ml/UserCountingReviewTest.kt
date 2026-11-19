@@ -2,16 +2,17 @@ package com.paperweed.weedscanner.ml
 
 import android.media.MediaMetadataRetriever
 import androidx.test.platform.app.InstrumentationRegistry
+import com.paperweed.weedscanner.RowMetadata
+import com.paperweed.weedscanner.ScanQuality
+import com.paperweed.weedscanner.testOutput
+import java.io.File
+import kotlin.math.max
+import kotlin.math.min
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.io.File
-import com.paperweed.weedscanner.RowMetadata
-import com.paperweed.weedscanner.ScanQuality
-import kotlin.math.max
-import kotlin.math.min
 
 class UserCountingReviewTest {
     @Test
@@ -52,7 +53,7 @@ class UserCountingReviewTest {
             }
         }
         val reviews = reviewedRelations(fixture, observations)
-        File(context.filesDir, "counting_full_review.json").writeText(JSONObject()
+        testOutput("counting_full_review.json").writeText(JSONObject()
             .put("video", video.absolutePath).put("elapsedMs", elapsed)
             .put("frames", result.framesScanned).put("weedCount", result.weedCount)
             .put("countingMethod", result.countingMethod).put("reviews", reviews)
@@ -142,7 +143,7 @@ class UserCountingReviewTest {
         val results = reviewedRelations(fixture, observations)
         val report = JSONObject().put("reviews", results).put("records", records)
             .put("elapsedMs", (System.nanoTime() - started) / 1_000_000.0)
-        File(context.filesDir, "counting_user_review.json").writeText(report.toString(2))
+        testOutput("counting_user_review.json").writeText(report.toString(2))
         assertEquals(7, results.length())
         if (arguments.getString("enforceReview") == "true") {
             assertTrue("Reviewed identities differ: $results",

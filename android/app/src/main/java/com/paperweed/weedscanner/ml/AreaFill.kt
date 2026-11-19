@@ -4,6 +4,7 @@ import kotlin.math.sqrt
 
 /** Fill-in needs at least this many measured weeds of the same type. */
 internal const val MinMeasuredForAreaFill = 10
+
 /** Fill in only when at most this share of the weeds has no measured area. */
 internal const val MaxFilledAreaShare = 1.0 / 3.0
 

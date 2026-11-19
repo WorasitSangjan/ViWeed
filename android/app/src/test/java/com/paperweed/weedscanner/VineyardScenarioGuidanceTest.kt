@@ -1,5 +1,6 @@
 package com.paperweed.weedscanner
 
+import com.paperweed.weedscanner.guidance.*
 import java.time.LocalDate
 import org.junit.Assert.*
 import org.junit.Test

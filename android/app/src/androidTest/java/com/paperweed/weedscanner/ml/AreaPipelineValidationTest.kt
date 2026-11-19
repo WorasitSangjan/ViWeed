@@ -2,9 +2,12 @@ package com.paperweed.weedscanner.ml
 
 import android.media.MediaMetadataRetriever
 import androidx.test.platform.app.InstrumentationRegistry
-import com.paperweed.weedscanner.AreaUnavailableCause
 import com.paperweed.weedscanner.RowMetadata
 import com.paperweed.weedscanner.ScanQuality
+import com.paperweed.weedscanner.measure.*
+import com.paperweed.weedscanner.measure.AreaUnavailableCause
+import com.paperweed.weedscanner.testOutput
+import java.io.File
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -12,7 +15,6 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.io.File
 
 class AreaPipelineValidationTest {
     @Test
@@ -20,7 +22,7 @@ class AreaPipelineValidationTest {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val args = InstrumentationRegistry.getArguments()
         val source = File(checkNotNull(args.getString("sourceVideoPath")))
-        val clip = File(context.cacheDir, "area_validation_clip.mp4")
+        val clip = testOutput("area_validation_clip.mp4")
         val startUs = args.getString("clipStartUs")?.toLong() ?: 24_000_000L
         val endUs = args.getString("clipEndUs")?.toLong() ?: 26_000_000L
         require(startUs >= 0 && endUs > startUs)
@@ -89,7 +91,7 @@ class AreaPipelineValidationTest {
                         }))
                 } finally { output.delete(); diagnostics.delete() }
             }
-            File(context.filesDir, "area_pipeline_validation.json").writeText(JSONObject()
+            testOutput("area_pipeline_validation.json").writeText(JSONObject()
                 .put("sourceVideo", source.name).put("clipStartUs", startUs).put("clipEndUs", endUs)
                 .put("cases", reports).put("passed", true)
                 .put("note", "Synthetic calibration exercises implementation; not physical field accuracy.")

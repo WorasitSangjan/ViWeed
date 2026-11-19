@@ -17,7 +17,7 @@ Files:
 
 - `tools/depth_research.py`: prepare pinned assets, run selected original images,
   export aligned raw float32 predictions, previews and a structured report.
-- `tools/depth_research_requirements.txt`: tested Python dependencies, separate
+- `tools/research/depth_research_requirements.txt`: tested Python dependencies, separate
   from Android/Gradle. Python 3.11 was used for the actual runs.
 - `tools/test_depth_research.py`: seven offline wrapper tests.
 
@@ -128,7 +128,7 @@ not silently relabeled as a successful GPU run. Raw sources/results are not
 overwritten. The bounded tool accepts at most 50 frames, not a full long video.
 
 For a clean machine, create a Python 3.11 virtual environment under build and
-install `tools/depth_research_requirements.txt` there. Do not install the full
+install `tools/research/depth_research_requirements.txt` there. Do not install the full
 upstream Gradio/UI dependencies just to run this wrapper. After preparing assets,
 inference itself is local and does not need a network connection.
 

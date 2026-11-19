@@ -1,6 +1,6 @@
 package com.paperweed.weedscanner
 
-import androidx.compose.runtime.State
+import androidx.lifecycle.ViewModelProvider
 import androidx.test.core.app.ActivityScenario
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -12,10 +12,8 @@ class CameraCheckIsolationTest {
     fun actualCameraCheckUpdatesCallbackNotGlobalCaptureMetadata() {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             scenario.onActivity { activity ->
-                val field = MainActivity::class.java.getDeclaredField("rowMetadata").apply { isAccessible = true }
-                @Suppress("UNCHECKED_CAST")
-                val capture = field.get(activity) as State<RowMetadata>
-                val original = capture.value
+                val model = ViewModelProvider(activity)[AppViewModel::class.java]
+                val original = model.rowMetadata
                 val edited = RowMetadata(block = "Stored video", cameraHeightMeters = "1.2", tiltDegrees = "58",
                     recordingMode = RecordingVideoMode.Normal.label)
                 var checked: RowMetadata? = null
@@ -24,7 +22,7 @@ class CameraCheckIsolationTest {
                     RowMetadata::class.java, Function1::class.java).apply { isAccessible = true }
                 method.invoke(activity, edited, callback)
                 assertNotNull(checked)
-                assertEquals(original, capture.value)
+                assertEquals(original, model.rowMetadata)
                 assertEquals(edited.block, checked!!.block)
                 assertEquals(edited.cameraHeightMeters, checked!!.cameraHeightMeters)
                 assertEquals(edited.tiltDegrees, checked!!.tiltDegrees)

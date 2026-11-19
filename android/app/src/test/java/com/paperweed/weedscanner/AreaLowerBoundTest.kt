@@ -1,8 +1,10 @@
 package com.paperweed.weedscanner
 
+import com.paperweed.weedscanner.guidance.*
+import com.paperweed.weedscanner.measure.*
+import com.paperweed.weedscanner.ml.ModelDetection
 import com.paperweed.weedscanner.ml.WeedSizeEstimate
 import com.paperweed.weedscanner.ml.WeedTrackCounter
-import com.paperweed.weedscanner.ml.ModelDetection
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -14,8 +16,8 @@ class AreaLowerBoundTest {
         97, 2, 95, areaM2 = null, framesScanned = 416, videoDurationSeconds = 83, avgDetectionsPerFrame = 1f,
         countingMethod = "feature_motion_tracks_v19", scanQuality = "Standard", samplingRate = "5 fps",
         annotatedVideoPath = null, confidenceThreshold = 0.1f, modelInput = "input", modelOutput = "output",
-        treatment = TreatmentRecommendation("dicot", "Not classified", surveyedGroundAreaM2 = 50.0,
-            category = "c", outputWording = "w", activeIngredients = emptyList(), safetyGate = "s", globalSafetyNote = "n"),
+        treatment = TreatmentRecommendation("dicot", surveyedGroundAreaM2 = 50.0,
+            category = "c", outputWording = "w", activeIngredients = emptyList(), safetyGate = "s"),
         areaUnavailableCauses = causes, areaLowerBoundM2 = lowerBound, unmeasuredWeedCount = unmeasured)
 
     @Test fun edgeOnlyWeedsShowALowerLimitAndKeepCoverUnavailable() {
@@ -23,7 +25,8 @@ class AreaLowerBoundTest {
         val area = sentences.values.single { it.label == "Estimated weed area" }.value
         assertEquals("At least ${MeasurementUnits.Metric.area(0.47)}", area)
         assertNull(sentences.coverPercent)
-        assertTrue(sentences.areaWarning!!.startsWith("17 weeds were seen only at the image edge"))
+        assertTrue(sentences.areaWarning!!.startsWith("17 weeds touched the picture edge in every frame"))
+        assertTrue(sentences.areaWarning!!.contains("a minimum"))
     }
 
     @Test fun noLowerLimitWithoutAValueOrWhenEveryWeedIsUnmeasured() {
@@ -40,7 +43,7 @@ class AreaLowerBoundTest {
             listOf(ModelDetection(0, 0.8f, 200f, 300f, 120f, 120f), ModelDetection(0, 0.8f, 700f, 300f, 120f, 120f)),
             1, 1000, 1000, 0L,
             estimateSize = { box, _ -> if (box.centerX < 500f) WeedSizeEstimate(0.02)
-                else WeedSizeEstimate(areaUnavailableCause = AreaUnavailableCause.IncompleteView) })
+            else WeedSizeEstimate(areaUnavailableCause = AreaUnavailableCause.IncompleteView) })
         assertNull(counts.areaM2)
         assertEquals(0.02, counts.measuredAreaM2, 1e-9)
         assertEquals(1, counts.unmeasuredWeeds)

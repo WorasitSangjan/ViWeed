@@ -1,0 +1,32 @@
+# Runs the app's desktop checks on every push and pull request (same as android/scripts/check-all.sh):
+# code style, Android lint, desktop tests, reference-file tests and the app build. Phone tests stay manual.
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: All checks
+        run: android/scripts/check-all.sh
+      - name: Keep reports when something fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: |
+            android/app/build/reports/
+            android/app/build/test-results/

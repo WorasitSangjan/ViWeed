@@ -1,10 +1,10 @@
 package com.paperweed.weedscanner
 
 import com.paperweed.weedscanner.ui.*
+import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.util.Locale
 
 class ModelDetailDescriptionsTest {
     @Test fun inputSupportsCpuAndGpuLayoutsWithoutGuessingVideoResolution() {
@@ -30,13 +30,11 @@ class ModelDetailDescriptionsTest {
     @Test fun measurementDescriptionsRetainCaveatsAndHistoricalMethods() {
         val selected = describeAreaMethod("Estimated green ground-projected area v3: edge-safe selection")
         assertTrue(selected.contains("median"))
-        assertTrue(selected.contains("image edges"))
+        assertTrue(selected.contains("away from the picture edge"))
         assertTrue(selected.contains("non-weed"))
         assertTrue(describeAreaMethod("Estimated green ground-projected area v2: exact projection").contains("non-weed"))
-        assertTrue(describeVolumeMethod("Estimated area times assumed weed height (not measured)").contains("assumed"))
         assertEquals("old method", describeCountingMethod("old method"))
         assertEquals("old method", describeAreaMethod("old method"))
-        assertEquals("old method", describeVolumeMethod("old method"))
     }
 
     @Test fun averagesAreLocaleStableAndNotUniqueCounts() {

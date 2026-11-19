@@ -1,7 +1,10 @@
 package com.paperweed.weedscanner.ml
 
 import android.graphics.Bitmap
-import com.paperweed.weedscanner.ImagePoint
+import com.paperweed.weedscanner.measure.*
+import com.paperweed.weedscanner.measure.ImagePoint
+import kotlin.math.abs
+import kotlin.math.hypot
 import org.opencv.android.OpenCVLoader
 import org.opencv.android.Utils
 import org.opencv.core.Core
@@ -14,8 +17,6 @@ import org.opencv.core.Point
 import org.opencv.core.Scalar
 import org.opencv.core.Size
 import org.opencv.imgproc.Imgproc
-import kotlin.math.abs
-import kotlin.math.hypot
 
 private const val WorkingWidth = 540.0
 private const val MaxSaturation = 28.0

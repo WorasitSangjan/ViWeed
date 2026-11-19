@@ -1,8 +1,9 @@
 package com.paperweed.weedscanner.ml
 
 import com.paperweed.weedscanner.RowMetadata
-import com.paperweed.weedscanner.AreaUnavailableCause
-import com.paperweed.weedscanner.areaCalibrationIssues
+import com.paperweed.weedscanner.measure.*
+import com.paperweed.weedscanner.measure.AreaUnavailableCause
+import com.paperweed.weedscanner.measure.areaCalibrationIssues
 import kotlin.math.abs
 import kotlin.math.atan
 import kotlin.math.cos
@@ -159,6 +160,7 @@ internal fun groundWidthBetweenM(
     val sineTilt = sin(Math.toRadians(tilt))
     val cosineTilt = cos(Math.toRadians(tilt))
     val minimumDown = sin(Math.toRadians(MinimumGroundRayDegrees))
+
     // Ray through a picture height: down component and forward (away from the ATV) component; distance = H * fwd / down.
     fun groundDistance(share: Double): Double? {
         val ray = (2.0 * share - 1.0) * halfVertical

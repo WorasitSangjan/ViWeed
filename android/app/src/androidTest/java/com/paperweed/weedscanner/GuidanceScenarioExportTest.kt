@@ -1,9 +1,11 @@
 package com.paperweed.weedscanner
 
 import androidx.test.platform.app.InstrumentationRegistry
+import com.paperweed.weedscanner.guidance.*
+import com.paperweed.weedscanner.measure.*
+import com.paperweed.weedscanner.reference.*
 import com.paperweed.weedscanner.ui.guidanceCopy
-import com.paperweed.weedscanner.ui.loadGuidanceSummaries
-import com.paperweed.weedscanner.ui.recommendationOptions
+import java.util.Locale
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -15,10 +17,10 @@ class GuidanceScenarioExportTest {
     @Test fun exportCurrentGuidanceScenarios() {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         val context = instrumentation.targetContext
-        val store = HerbicideRecommendationStore(context)
-        val catalog = requireNotNull(ProductReferenceStore(context).catalog)
-        val scenarioCatalog = requireNotNull(VineyardScenarioStore(context).catalog)
-        val summaries = loadGuidanceSummaries(context)
+        val store = ReferenceData.herbicideMatrix(context)
+        val catalog = requireNotNull(ReferenceData.productCatalog(context))
+        val scenarioCatalog = requireNotNull(ReferenceData.scenarioCatalog(context))
+        val summaries = ReferenceData.guidanceSummaries(context)
         val scenarios = JSONArray()
         fun add(id: String, title: String, monocots: Int, dicots: Int, ground: Double?,
             grassArea: Double?, broadleafArea: Double?, age: VineAge, stage: VineGrowthStage,
@@ -59,8 +61,6 @@ class GuidanceScenarioExportTest {
                 .put("weedChecks", guidance.rules.single { it.topic == VineyardAdviceTopic.Weed }.text)
                 .put("localChecks", guidance.rules.single { it.topic == VineyardAdviceTopic.Location }.text)
                 .put("areaReason", recommendation.coverageBasis)
-                .put("safety", JSONArray(guidanceCopy(recommendation.globalSafetyNote, summaries).bullets))
-                .put("sources", JSONArray(guidanceCopy(recommendation.regionScopeNote, summaries).bullets))
                 .put("harvestPrecaution", guidance.rules.single { it.topic == VineyardAdviceTopic.Harvest }.text)
                 .put("productMessage", report.message)
                 .put("products", JSONArray(report.assessments.groupBy { it.product }.map { (product, assessments) ->
@@ -71,7 +71,6 @@ class GuidanceScenarioExportTest {
                             .put("reasons", JSONArray(assessment.reasons))
                         }))
                 })))
-            assertEquals(null, recommendation.estimatedCarrierVolumeLiters)
         }
         add("grass", "Grass weeds · established vines", 40, 0, 100.0, 3.0, 0.0,
             VineAge.FiveOrMore, VineGrowthStage.FruitDevelopment, HarvestExpectation.Yes)
@@ -94,3 +93,27 @@ class GuidanceScenarioExportTest {
         instrumentation.sendStatus(2, android.os.Bundle().apply { putString("scenario_json", scenarios.toString()) })
     }
 }
+
+/** Each weed-type option plus the overall one, as the old result card listed them (copied from app code, 2026-11-17). */
+private fun recommendationOptions(treatment: TreatmentRecommendation): List<TypeRecommendation> = treatment.typeBreakdown +
+    TypeRecommendation(
+        typeLabel = if (treatment.typeBreakdown.isEmpty()) when (treatment.weedProfile) {
+            "monocot" -> "Monocot (grass) weeds"
+            "dicot" -> "Dicot (broadleaf) weeds"
+            "mixed" -> "Mixed weeds"
+            else -> "Detection review"
+        } else "Combined alternative",
+        weedCanopyAreaM2 = treatment.weedCanopyAreaM2,
+        surveyedGroundAreaM2 = treatment.surveyedGroundAreaM2,
+        percentGroundCover = treatment.percentGroundCover,
+        coverageTier = treatment.coverageTier,
+        coverageBasis = treatment.coverageBasis,
+        category = treatment.category,
+        outputWording = treatment.outputWording,
+        activeIngredients = treatment.activeIngredients,
+        requiredInputsBeforeProductOrRate = treatment.requiredInputsBeforeProductOrRate,
+        safetyGate = treatment.safetyGate,
+    )
+
+private fun formatPercent(percent: Double?): String =
+    if (percent == null || !percent.isFinite()) "Unavailable" else "%.2f%%".format(Locale.US, percent)

@@ -1,15 +1,16 @@
 package com.paperweed.weedscanner.ml
 
-import com.paperweed.weedscanner.AreaUnavailableCause
 import com.paperweed.weedscanner.RowMetadata
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
-import org.junit.Assert.assertNotNull
-import org.junit.Test
+import com.paperweed.weedscanner.measure.*
+import com.paperweed.weedscanner.measure.AreaUnavailableCause
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.tan
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Test
 
 class GroundAreaGeometryTest {
     private val box = ModelDetection(0, 0.9f, 500f, 500f, 1000f, 1000f)
@@ -82,7 +83,7 @@ class GroundAreaGeometryTest {
         val result = WeedSizeEstimator(metadata("0")).estimate(box, 1000, 1000, 0,
             GreenVegetationSamples(1.0, listOf(GreenSampleRow(0.5, 0))))
         assertEquals(0.0, result.areaM2!!, 0.0)
-        assertEquals(0L, result.volumeCm3)
+        assertNull(result.volumeCm3) // volume needs a measured height (added by the tracker)
         assertNull(result.areaUnavailableCause)
     }
 

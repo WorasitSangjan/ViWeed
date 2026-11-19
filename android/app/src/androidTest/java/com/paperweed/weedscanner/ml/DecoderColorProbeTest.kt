@@ -2,11 +2,12 @@ package com.paperweed.weedscanner.ml
 
 import android.media.MediaMetadataRetriever
 import androidx.test.platform.app.InstrumentationRegistry
-import org.json.JSONObject
-import org.junit.Test
+import com.paperweed.weedscanner.testOutput
 import java.io.File
 import kotlin.math.abs
 import kotlin.math.roundToInt
+import org.json.JSONObject
+import org.junit.Test
 
 class DecoderColorProbeTest {
     @Test fun comparePlatformConversionRounding() {
@@ -78,8 +79,7 @@ class DecoderColorProbeTest {
                             }
                             count++
                         }
-                        File(context.cacheDir, "decoder_color_probe.json").writeText(
-                            JSONObject(errors.toList().sortedBy { it.second }.take(12).associate { it.first to it.second / (count * 3.0) }).toString(2))
+                        testOutput("decoder_color_probe.json").writeText(JSONObject(errors.toList().sortedBy { it.second }.take(12).associate { it.first to it.second / (count * 3.0) }).toString(2))
                     }
                 }
             } finally { expected.recycle() }

@@ -14,6 +14,6 @@ android {
 
 dependencies {
     // Keep the runtime's newer Kotlin metadata off the application's compile classpath.
-    implementation("com.google.ai.edge.litert:litert:2.3.0")
-    implementation("com.google.ai.edge.litert:litert-gpu:2.3.0")
+    implementation(libs.litert)
+    implementation(libs.litert.gpu)
 }

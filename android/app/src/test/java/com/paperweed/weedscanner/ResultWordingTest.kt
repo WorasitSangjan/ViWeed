@@ -1,5 +1,6 @@
 package com.paperweed.weedscanner
 
+import com.paperweed.weedscanner.guidance.*
 import java.io.StringReader
 import org.junit.Assert.*
 import org.junit.Test
@@ -13,8 +14,7 @@ class ResultWordingTest {
         assertTrue(ResultWording.text(ResultText.CoverTargetScope).contains("not a spraying threshold"))
     }
 
-    private fun catalogSource(): String = requireNotNull(javaClass.getResourceAsStream(
-        "/wording/result_wording.properties")).bufferedReader(Charsets.UTF_8).use { it.readText() }
+    private fun catalogSource(): String = requireNotNull(javaClass.getResourceAsStream("/wording/result_wording.properties")).bufferedReader(Charsets.UTF_8).use { it.readText() }
 
     @Test fun packagedCatalogIsCompleteAndEveryTemplateRenders() {
         assertTrue(ResultWording.isAvailable)

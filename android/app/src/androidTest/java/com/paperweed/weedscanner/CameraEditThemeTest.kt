@@ -26,22 +26,23 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.test.platform.app.InstrumentationRegistry
+import com.paperweed.weedscanner.measure.*
+import com.paperweed.weedscanner.reference.*
 import com.paperweed.weedscanner.ui.CameraSpecCheckBlock
 import com.paperweed.weedscanner.ui.LocalChangeMeasurementUnits
 import com.paperweed.weedscanner.ui.LocalMeasurementUnits
 import com.paperweed.weedscanner.ui.MeasurementUnitSelector
 import com.paperweed.weedscanner.ui.MountingSetupScreen
 import com.paperweed.weedscanner.ui.theme.WeedScannerTheme
+import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
-import java.io.File
 
 class CameraEditThemeTest {
     @get:Rule val compose = createComposeRule()
-    private val camera = CameraStatus(phoneModel = "This phone", lensProfiles = listOf(
-        LensProfile("Rear wide 1x", "0", 4f, 80f, 60f)))
+    private val camera = CameraStatus(phoneModel = "This phone", lensProfiles = listOf(LensProfile("Rear wide 1x", "0", 4f, 80f, 60f)))
 
     @Test
     fun phoneModelExplainsWhyFieldOfViewIsNeededBeforeSelection() {
@@ -183,6 +184,6 @@ class CameraEditThemeTest {
 
     private fun saveImage(name: String, bitmap: Bitmap) {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        File(context.cacheDir, name).outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        testOutput(name).outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 }

@@ -18,8 +18,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
@@ -33,14 +33,15 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.test.platform.app.InstrumentationRegistry
+import com.paperweed.weedscanner.measure.*
 import com.paperweed.weedscanner.ui.*
 import com.paperweed.weedscanner.ui.theme.WeedScannerTheme
+import java.io.File
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
-import java.io.File
 
 class ResponsiveAppLayoutTest {
     @get:Rule val compose = createComposeRule()
@@ -57,10 +58,9 @@ class ResponsiveAppLayoutTest {
         annotatedVideoPath = "/fixture/detected_row_124.mp4", confidenceThreshold = 0.1f,
         modelInput = "[1, 960, 960, 3]", modelOutput = "[1, 300, 6]",
         areaUnavailableCauses = setOf(AreaUnavailableCause.CameraHeight, AreaUnavailableCause.FieldOfView),
-        treatment = TreatmentRecommendation(weedProfile = "mixed", pressure = "Not classified",
+        treatment = TreatmentRecommendation(weedProfile = "mixed",
             category = "Preliminary category guidance", outputWording = "Review detection and local field conditions before treatment.",
-            activeIngredients = emptyList(), safetyGate = "Confirm the current product label before use.",
-            globalSafetyNote = "Preliminary guidance only.", requiredInputsBeforeProductOrRate = listOf("Original camera and mounting data")))
+            activeIngredients = emptyList(), safetyGate = "Confirm the current product label before use.", requiredInputsBeforeProductOrRate = listOf("Original camera and mounting data")))
     private val record = SavedAnalysisRecord(2, video.id, video.filePath, video.durationSeconds, original, result)
 
     @Test
@@ -133,7 +133,7 @@ class ResponsiveAppLayoutTest {
             }
             val bitmap = compose.onNodeWithTag("viewport").captureToImage().asAndroidBitmap()
             val name = "responsive_${key}_${surface.replace(' ', '_')}.png"
-            File(context.cacheDir, name).outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            testOutput(name).outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
             images += surface to bitmap
         }
         val contact = Bitmap.createBitmap(960, ((images.size + 2) / 3) * 670, Bitmap.Config.ARGB_8888)
@@ -150,10 +150,10 @@ class ResponsiveAppLayoutTest {
             canvas.drawBitmap(preview, x + (320 - preview.width) / 2f, y + 28, null)
             preview.recycle()
         }
-        File(context.cacheDir, "responsive_${key}_contact.png").outputStream().use { contact.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        testOutput("responsive_${key}_contact.png").outputStream().use { contact.compress(Bitmap.CompressFormat.PNG, 100, it) }
         val report = JSONObject().put("widthDp", width).put("heightDp", height).put("fontScale", font)
             .put("observations", reports).put("issues", JSONArray(issues.distinct()))
-        File(context.filesDir, "responsive_${key}.json").writeText(report.toString(2))
+        testOutput("responsive_$key.json").writeText(report.toString(2))
         if (args.getString("enforce") == "true") assertTrue("Responsive issues: $issues", issues.isEmpty())
     }
 

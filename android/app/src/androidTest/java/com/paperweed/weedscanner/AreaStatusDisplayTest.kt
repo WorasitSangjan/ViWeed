@@ -16,20 +16,22 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.test.platform.app.InstrumentationRegistry
+import com.paperweed.weedscanner.data.encodeLegacyRecordText
+import com.paperweed.weedscanner.measure.*
 import com.paperweed.weedscanner.ui.EstimatedAreaExplanation
 import com.paperweed.weedscanner.ui.EstimatedAreaMetric
 import com.paperweed.weedscanner.ui.theme.WeedScannerTheme
+import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
-import java.io.File
 
 class AreaStatusDisplayTest {
     @get:Rule
@@ -74,24 +76,18 @@ class AreaStatusDisplayTest {
 
     @Test
     fun reasonsRoundTripAndOldHistoryStillLoads() {
-        // The test package has its own preferences; never replace the user's history.
-        val context = InstrumentationRegistry.getInstrumentation().context
-        val preferences = context.getSharedPreferences("weedscanner_analysis_history", 0)
-        try {
-            val store = AnalysisHistoryStore(context)
-            val result = result().copy(areaUnavailableCauses = setOf(
-                AreaUnavailableCause.CameraHeight, AreaUnavailableCause.NearHorizon, AreaUnavailableCause.IncompleteView,
-            ))
-            store.save(listOf(SavedAnalysisRecord(1L, 2L, "test.mp4", 1L, RowMetadata(), result)))
-            assertEquals(result.areaUnavailableCauses, store.load().single().result.areaUnavailableCauses)
-            val raw = preferences.getString("saved_analysis_records", "")!!
-            preferences.edit().putString("saved_analysis_records", raw.split('\u001F').take(61).joinToString("\u001F")).commit()
-            val old = store.load().single().result
-            assertTrue(old.areaUnavailableCauses.isEmpty())
-            assertTrue(old.areaUnavailableExplanation()!!.contains("no recorded area failure reason"))
-        } finally {
-            preferences.edit().clear().commit()
-        }
+        val storage = testStorage()
+        val result = result().copy(areaUnavailableCauses = setOf(
+            AreaUnavailableCause.CameraHeight, AreaUnavailableCause.NearHorizon, AreaUnavailableCause.IncompleteView,
+        ))
+        val record = SavedAnalysisRecord(1L, 2L, "test.mp4", 1L, RowMetadata(), result)
+        storage.saveDrive(record)
+        assertEquals(result.areaUnavailableCauses, storage.blocking { loadDrives() }.single().result.areaUnavailableCauses)
+        // A save from before the reasons were stored (61 slots).
+        val raw = encodeLegacyRecordText(record).split('\u001F').take(61).joinToString("\u001F")
+        val old = importedOldSaves(drivesText = raw).blocking { loadDrives() }.single().result
+        assertTrue(old.areaUnavailableCauses.isEmpty())
+        assertTrue(old.areaUnavailableExplanation()!!.contains("no recorded area failure reason"))
     }
 
     private fun show(result: AnalysisResult, fontScale: Float = 1f) {
@@ -134,7 +130,7 @@ class AreaStatusDisplayTest {
     private fun screenshot(name: String) {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
-        File(context.cacheDir, name).outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        testOutput(name).outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
     private fun result() = AnalysisResult(

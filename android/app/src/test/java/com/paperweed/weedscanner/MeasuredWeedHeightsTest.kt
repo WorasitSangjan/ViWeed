@@ -1,5 +1,7 @@
 package com.paperweed.weedscanner
 
+import com.paperweed.weedscanner.guidance.*
+import com.paperweed.weedscanner.reference.*
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

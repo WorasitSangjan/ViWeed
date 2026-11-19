@@ -1,5 +1,8 @@
 package com.paperweed.weedscanner
 
+import com.paperweed.weedscanner.guidance.*
+import com.paperweed.weedscanner.measure.*
+import com.paperweed.weedscanner.reference.*
 import java.time.LocalDate
 import org.junit.Assert.*
 import org.junit.Test
@@ -10,9 +13,8 @@ class DetectionGuidanceEvidenceTest {
         avgDetectionsPerFrame = 1f, countingMethod = "unchanged", scanQuality = "Standard",
         samplingRate = "5 fps", annotatedVideoPath = null, confidenceThreshold = 0.1f,
         modelInput = "input", modelOutput = "output")
-    private val treatment = TreatmentRecommendation("mixed", "High", category = "Mixed reference",
-        outputWording = "Historical wording", activeIngredients = emptyList(), safetyGate = "Check label",
-        globalSafetyNote = "Not permission to apply", weedCanopyAreaM2 = 2.0, surveyedGroundAreaM2 = 100.0)
+    private val treatment = TreatmentRecommendation("mixed", category = "Mixed reference",
+        outputWording = "Historical wording", activeIngredients = emptyList(), safetyGate = "Check label", weedCanopyAreaM2 = 2.0, surveyedGroundAreaM2 = 100.0)
 
     @Test fun mixedCountsRetainTheMinorityAndDoNotClaimCoverageOrPressure() {
         for ((mono, dicot) in listOf(90 to 10, 10 to 90, 50 to 50)) {
@@ -81,22 +83,5 @@ class DetectionGuidanceEvidenceTest {
         assertFalse(original.copy(areaM2 = 2.0000001).detectionGuidanceEvidence().measurementsInconsistent)
         assertEquals(0.0, original.copy(areaM2 = 0.0, treatment = treatment.copy(weedCanopyAreaM2 = 0.0))
             .detectionGuidanceEvidence().estimatedWeedAreaM2!!, 0.0)
-    }
-
-    @Test fun referenceRelevanceDistinguishesPartialCoverageFromPrevention() {
-        val date = LocalDate.of(2026, 10, 20)
-        val use = ProductUseReference(ReferenceUse.GrapeGrassControl, "Reference", "Section", null, null, emptySet())
-        val product = ProductReference("id", "Source", "1-2", "Ingredient", "Formulation", ReferenceWeedGroup.Grass,
-            date, "https://example.org/label", "https://example.org", LabelCurrency.ReferenceSnapshot, listOf(use))
-        val assessment = ProductUseAssessment(product, use, ProductCheckStatus.NeedsChecks, emptyList())
-        assertTrue(assessment.detectionRelevance(90, 10).contains("does not cover the 10"))
-        assertTrue(assessment.copy(product = product.copy(weedGroup = ReferenceWeedGroup.Broadleaf))
-            .detectionRelevance(90, 10).contains("does not cover the 90"))
-        assertTrue(assessment.copy(product = product.copy(weedGroup = ReferenceWeedGroup.GrassAndBroadleaf))
-            .detectionRelevance(90, 10).contains("90 monocot and 10 dicot"))
-        val prevention = assessment.copy(use = use.copy(purpose = ReferencePurpose.BeforeEmergence))
-            .detectionRelevance(90, 10)
-        assertTrue(prevention.contains("not control of the weeds counted"))
-        assertTrue(prevention.contains("Future weed emergence was not measured"))
     }
 }

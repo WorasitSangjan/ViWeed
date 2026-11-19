@@ -18,12 +18,12 @@ internal fun AdaptivePair(
 ) {
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         if (maxWidth < 300.dp || LocalDensity.current.fontScale > 1.15f) {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(AppSpace.M)) {
                 first(Modifier.fillMaxWidth())
                 second(Modifier.fillMaxWidth())
             }
         } else {
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(AppSpace.M)) {
                 first(Modifier.weight(1f))
                 second(if (equalWidths) Modifier.weight(1f) else Modifier)
             }

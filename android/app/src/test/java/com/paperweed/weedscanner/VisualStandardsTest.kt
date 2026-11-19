@@ -26,10 +26,11 @@ class VisualStandardsTest {
             WeedPrimary to WeedSelectedContainer, WeedError to WeedErrorContainer,
             WeedError to WeedWarningContainer,
             WeedWarning to WeedWarningContainer,
-            WeedCaptureText.copy(alpha = 0.86f) to WeedCaptureContainer,
-            WeedText to WeedCaptureContainer,
-            WeedInfoText.copy(alpha = 0.86f) to WeedInfoContainer,
-            WeedText to WeedInfoContainer,
+            WeedMutedText to WeedSurface, WeedMutedText to WeedSelectedContainer,
+            WeedWarning to WeedSurface, WeedWarning to WeedControlGuidanceContainer,
+            // Blue guidance pages: grey text is the blue-grey, on the blue block and on its white cards.
+            WeedControlGuidanceMutedText to WeedSurface,
+            WeedInfoText to WeedSurface,
             WeedText to WeedDetectionResultsContainer,
             WeedMutedText to WeedDetectionResultsContainer,
             WeedPrimary to WeedDetectionResultsContainer,
@@ -37,7 +38,6 @@ class VisualStandardsTest {
             WeedText to WeedControlGuidanceContainer,
             WeedControlGuidanceMutedText to WeedControlGuidanceContainer,
             WeedError to WeedControlGuidanceContainer,
-            WeedInfoText to WeedControlEmphasisContainer,
             WeedInfoText to WeedControlGuidanceContainer,
             WeedInfoText to WeedBackground,
             WeedError to WeedBackground,
@@ -58,9 +58,11 @@ class VisualStandardsTest {
 
     @Test fun videoTextKeepsContrastAgainstTheBrightestPossibleBackdrop() {
         val dark = WeedOverlaySurface.compositeOver(WeedSurface)
-        for (text in listOf(WeedSurface, WeedOverlayMuted, WeedOverlaySuccess, WeedOverlayError, WeedOverlayWarning)) {
+        for (text in listOf(WeedSurface, WeedOverlayError, WeedOverlayWarning, WeedZoneLine)) {
             assertTrue(contrast(text, dark) >= 4.5)
         }
+        // Overlay buttons (Back, Analysis) sit on a 62% black plate over any frame, including a white one.
+        assertTrue(contrast(WeedSurface, WeedVideoBackground.copy(alpha = 0.62f).compositeOver(WeedSurface)) >= 4.5)
     }
 
     @Test fun typographyHasStableRolesAndRespectsNativeFontScaling() {
@@ -70,11 +72,10 @@ class VisualStandardsTest {
         assertEquals(16f, Typography.bodyLarge.fontSize.value)
         assertEquals(14f, Typography.bodyMedium.fontSize.value)
         assertEquals(13f, Typography.bodySmall.fontSize.value)
-        assertEquals(18f, Typography.recommendationBody.fontSize.value)
         assertEquals(FontWeight.Bold, Typography.headlineLarge.fontWeight)
         assertEquals(FontFamily.Default, Typography.bodyLarge.fontFamily)
         for (style in listOf(Typography.headlineLarge, Typography.titleLarge, Typography.titleMedium,
-            Typography.bodyLarge, Typography.bodyMedium, Typography.bodySmall, Typography.recommendationBody)) {
+            Typography.bodyLarge, Typography.bodyMedium, Typography.bodySmall)) {
             assertTrue(style.fontSize.isSp)
             assertTrue(style.lineHeight.value > style.fontSize.value)
             assertEquals(0f, style.letterSpacing.value)
@@ -89,6 +90,24 @@ class VisualStandardsTest {
             val source = file.readText()
             assertTrue("Inline hex color in ${file.name}", !Regex("Color\\(0x").containsMatchIn(source))
             assertTrue("Inline type size in ${file.name}", !Regex("(fontSize|lineHeight)\\s*=").containsMatchIn(source))
+        }
+    }
+
+    // The standard set on 2026-11-16: screens take text roles from AppText and gaps and corners from AppSpace.
+    @Test fun screenFilesUseSharedTextRolesSpacingAndCorners() {
+        val roots = listOf(File("src/main/java/com/paperweed/weedscanner/ui"),
+            File("app/src/main/java/com/paperweed/weedscanner/ui"))
+        val root = roots.first { it.isDirectory }
+        root.walkTopDown().filter { it.extension == "kt" && it.parentFile?.name != "theme" && it.name != "AppStyle.kt" }.forEach { file ->
+            val source = file.readText()
+            assertTrue("Direct Material text style in ${file.name}: use an AppText role",
+                !source.contains("MaterialTheme.typography"))
+            assertTrue("Font weight set beside a style in ${file.name}: use the AppText role with that weight",
+                !Regex("fontWeight = FontWeight\\.(Bold|SemiBold)").containsMatchIn(source))
+            assertTrue("Off-scale gap in ${file.name}: use AppSpace",
+                !Regex("spacedBy\\((?!0\\.dp)\\d+\\.dp\\)").containsMatchIn(source))
+            assertTrue("Raw corner radius in ${file.name}: use AppSpace.CardRadius or InnerRadius",
+                !Regex("RoundedCornerShape\\(\\d+\\.dp\\)").containsMatchIn(source))
         }
     }
 }

@@ -35,18 +35,6 @@ internal fun describeAreaMethod(method: String): String = when {
     else -> method.ifBlank { "Not recorded for this analysis." }
 }
 
-internal fun describeVolumeMethod(method: String): String = when (method) {
-    "Estimated area times assumed weed height (not measured)" ->
-        "Estimated area multiplied by an assumed weed height; not measured volume."
-    "Weed area times weed height measured from ATV motion (experimental; not yet checked against ruler heights)" ->
-        "Experimental: area times weed height measured from the ATV's movement; not yet checked against ruler heights."
-    "Weed area times weed height measured from ATV motion, with similar-weed heights for unmeasured weeds (experimental; not yet checked against ruler heights)" ->
-        "Experimental: area times weed height measured from the ATV's movement; weeds without a measured height use " +
-            "the typical height of the most similar-sized measured weeds of the same type in this video. Not yet " +
-            "checked against ruler heights."
-    else -> method.ifBlank { "Not recorded for this analysis." }
-}
-
 internal fun describeAverageDetections(value: Float): String =
     if (value.isFinite() && value >= 0f) String.format(Locale.US, "%.1f per checked frame; not unique weeds.", value)
     else "Not recorded for this analysis."
@@ -62,4 +50,4 @@ private fun parseStoredShape(text: String): List<Int>? {
 }
 
 private fun unavailableShape(text: String): String = if (text.isBlank()) "Not recorded for this analysis."
-    else "Technical dimensions: $text (format not recognized)."
+else "Technical dimensions: $text (format not recognized)."

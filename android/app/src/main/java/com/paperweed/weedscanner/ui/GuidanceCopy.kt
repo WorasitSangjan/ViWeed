@@ -1,25 +1,22 @@
 package com.paperweed.weedscanner.ui
 
-import android.content.Context
-import android.util.Log
-import org.json.JSONObject
+import com.paperweed.weedscanner.reference.requireCheckedFileHeader
 import java.text.BreakIterator
 import java.util.Locale
+import org.json.JSONObject
 
 internal data class GuidanceCopy(val bullets: List<String>, val original: String, val isSummary: Boolean)
 
-internal fun loadGuidanceSummaries(context: Context): Map<String, List<String>> = runCatching {
-    val data = context.assets.open("guidance_summaries.json").bufferedReader().use { JSONObject(it.readText()) }
-    val entries = data.getJSONArray("entries")
-    (0 until entries.length()).associate { index ->
+internal fun parseGuidanceSummaries(text: String): Map<String, List<String>> {
+    val json = JSONObject(text)
+    requireCheckedFileHeader(json, "guidance_summaries.json")
+    val entries = json.getJSONArray("entries")
+    return (0 until entries.length()).associate { index ->
         val entry = entries.getJSONObject(index)
         val bullets = entry.getJSONArray("bullets")
         entry.getString("sourceText").trim() to (0 until bullets.length()).map { bullets.getString(it) }
             .also { require(it.isNotEmpty() && it.all(String::isNotBlank)) }
     }
-}.getOrElse {
-    Log.w("GuidanceCopy", "Summary copy unavailable; displaying saved text", it)
-    emptyMap()
 }
 
 internal fun guidanceCopy(text: String, summaries: Map<String, List<String>>): GuidanceCopy {
@@ -38,4 +35,3 @@ internal fun guidanceCopy(text: String, summaries: Map<String, List<String>>): G
     }
     return GuidanceCopy(bullets, original, false)
 }
-

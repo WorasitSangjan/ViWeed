@@ -1,6 +1,7 @@
 package com.paperweed.weedscanner.ml
 
-import com.paperweed.weedscanner.AreaUnavailableCause
+import com.paperweed.weedscanner.measure.*
+import com.paperweed.weedscanner.measure.AreaUnavailableCause
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

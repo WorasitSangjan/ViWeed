@@ -1,6 +1,7 @@
 package com.paperweed.weedscanner.ml
 
 import com.paperweed.weedscanner.RowMetadata
+import com.paperweed.weedscanner.measure.*
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -33,8 +34,9 @@ class WeedSizeEstimatorTest {
 
         assertEquals(0.014, dicot.areaM2!!, 0.000001)
         assertEquals(dicot.areaM2!!, monocot.areaM2!!, 0.000001)
-        assertEquals(2_240L, dicot.volumeCm3)
-        assertEquals(1_820L, monocot.volumeCm3)
+        // Volume needs a measured height (MotionHeight, added by the tracker); no assumed class heights since 2026-11.
+        assertNull(dicot.volumeCm3)
+        assertNull(monocot.volumeCm3)
     }
 
     @Test
@@ -52,18 +54,17 @@ class WeedSizeEstimatorTest {
 
         assertNull(estimate.areaM2)
         assertNull(estimate.volumeCm3)
-        assertEquals(com.paperweed.weedscanner.AreaUnavailableCause.InvalidFrame, estimate.areaUnavailableCause)
+        assertEquals(com.paperweed.weedscanner.measure.AreaUnavailableCause.InvalidFrame, estimate.areaUnavailableCause)
     }
 
     @Test
-    fun greenCoverageChangesAreaAndVolumeTogether() {
+    fun greenCoverageScalesArea() {
         val estimator = WeedSizeEstimator(metadata)
 
         val sparse = estimator.estimate(detection, 1000, 1000, 0, samples(500.0, 2_500.0))
         val dense = estimator.estimate(detection, 1000, 1000, 0, samples(500.0, 5_000.0))
 
         assertEquals(sparse.areaM2!! * 2, dense.areaM2!!, 0.000001)
-        assertEquals(sparse.volumeCm3!! * 2, dense.volumeCm3)
     }
 
     @Test
@@ -82,7 +83,7 @@ class WeedSizeEstimatorTest {
 
         assertNull(estimate.areaM2)
         assertNull(estimate.volumeCm3)
-        assertEquals(com.paperweed.weedscanner.AreaUnavailableCause.NearHorizon, estimate.areaUnavailableCause)
+        assertEquals(com.paperweed.weedscanner.measure.AreaUnavailableCause.NearHorizon, estimate.areaUnavailableCause)
     }
 
     @Test

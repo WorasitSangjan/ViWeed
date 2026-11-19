@@ -1,5 +1,7 @@
 package com.paperweed.weedscanner
 
+import com.paperweed.weedscanner.measure.*
+import com.paperweed.weedscanner.reference.*
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -34,8 +36,8 @@ class AreaEstimationStatusTest {
     fun incompleteViewExplainsMissingAreaWithoutAskingForInventedCalibration() {
         val explanation = result().copy(areaUnavailableCauses = setOf(AreaUnavailableCause.IncompleteView))
             .areaUnavailableExplanation()!!
-        assertTrue(explanation.contains("image edge"))
-        assertTrue(explanation.contains("fully in frame"))
+        assertTrue(explanation.contains("picture edge"))
+        assertTrue(explanation.contains("could not be measured"))
         assertEquals(false, explanation.contains("Edit setup"))
     }
 

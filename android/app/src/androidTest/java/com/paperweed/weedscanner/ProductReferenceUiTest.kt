@@ -14,14 +14,14 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsMatcher
-import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
@@ -38,15 +38,16 @@ import androidx.compose.ui.unit.sp
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
 import androidx.test.runner.lifecycle.Stage
-import com.paperweed.weedscanner.ui.ProductReferenceContent
+import com.paperweed.weedscanner.guidance.*
+import com.paperweed.weedscanner.reference.*
 import com.paperweed.weedscanner.ui.FieldGuidanceScreen
+import com.paperweed.weedscanner.ui.ProductReferenceContent
 import com.paperweed.weedscanner.ui.guidanceCopy
-import com.paperweed.weedscanner.ui.loadGuidanceSummaries
 import com.paperweed.weedscanner.ui.ingredientReferenceText
+import com.paperweed.weedscanner.ui.theme.WeedError
+import com.paperweed.weedscanner.ui.theme.WeedMutedText
 import com.paperweed.weedscanner.ui.theme.WeedScannerTheme
 import com.paperweed.weedscanner.ui.theme.WeedText
-import com.paperweed.weedscanner.ui.theme.WeedMutedText
-import com.paperweed.weedscanner.ui.theme.WeedError
 import com.paperweed.weedscanner.ui.theme.WeedWarning
 import java.io.File
 import java.time.LocalDate
@@ -58,7 +59,8 @@ import org.junit.Test
 class ProductReferenceUiTest {
     @get:Rule val compose = createComposeRule()
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
-    private val catalog = ProductReferenceStore(context).catalog!!
+    private val catalog = ReferenceData.productCatalog(context)!!
+
     // The catalog review date: an earlier "today" makes every row start with an out-of-date warning.
     private val today = catalog.reviewedOn
     private val answers = GrowerContext(VineAge.TwoYears, VineGrowthStage.FruitDevelopment,
@@ -73,12 +75,17 @@ class ProductReferenceUiTest {
     }
 
     @Test fun referenceChecksFitNormalPhone() = checkLayout(414, 1f)
+
     @Test fun referenceChecksFitSmallPhoneWithLargeText() = checkLayout(320, 1.5f)
+
     @Test fun scenarioChecksFitNormalPhone() = checkScenarioLayout(414, 1f)
+
     @Test fun scenarioChecksFitSmallPhoneWithLargeText() = checkScenarioLayout(320, 1.5f)
 
     @Test fun californiaWorkedExampleFitsNormalPhone() = checkWorkedExample(414, 780, 1f)
+
     @Test fun californiaWorkedExampleFitsSmallPhoneWithLargeText() = checkWorkedExample(320, 640, 1.5f)
+
     @Test fun californiaWorkedExampleFitsLandscape() = checkWorkedExample(640, 360, 1f)
 
     private fun checkWorkedExample(width: Int, height: Int, font: Float) {
@@ -157,7 +164,7 @@ class ProductReferenceUiTest {
     }
 
     private fun checkScenarioLayout(width: Int, font: Float) {
-        val scenarioCatalog = VineyardScenarioStore(context).catalog!!
+        val scenarioCatalog = ReferenceData.scenarioCatalog(context)!!
         val result = AnalysisResult(5, 2, 3, framesScanned = 20, videoDurationSeconds = 10,
             avgDetectionsPerFrame = 1f, countingMethod = "unchanged", scanQuality = "Standard", samplingRate = "5 fps",
             annotatedVideoPath = null, confidenceThreshold = 0.1f, modelInput = "input", modelOutput = "output")
@@ -176,7 +183,7 @@ class ProductReferenceUiTest {
         }
         fun assertRule(id: String) {
             val rule = scenarioCatalog.rules.single { it.id == id }
-            guidanceCopy(rule.text, loadGuidanceSummaries(context)).bullets.forEach {
+            guidanceCopy(rule.text, ReferenceData.guidanceSummaries(context)).bullets.forEach {
                 compose.onNodeWithText(it).performScrollTo().assertIsDisplayed()
             }
         }
@@ -309,7 +316,7 @@ class ProductReferenceUiTest {
             // The card shows the short plain-language form of the catalog warning.
             compose.onNode(hasText(ingredientReferenceText(warning)) and hasAnyAncestor(hasTestTag(tag))).performScrollTo().assertIsDisplayed()
             checkText()
-            capture("cdms_review_${width}_${key}.png")
+            capture("cdms_review_${width}_$key.png")
         }
     }
 
@@ -413,6 +420,7 @@ class ProductReferenceUiTest {
         if (toggle.isNotEmpty() && compose.onAllNodes(hasText("Hide other options")).fetchSemanticsNodes().isEmpty()) {
             compose.onNodeWithTag("other-options").performScrollTo().performClick()
         }
+        openReferenceRows(compose)
     }
 
     private fun assertTextRole(matcher: SemanticsMatcher, color: Color, size: Int) {
@@ -518,7 +526,7 @@ class ProductReferenceUiTest {
     }
 
     private fun capture(name: String) {
-        File(context.cacheDir, name).outputStream().use {
+        testOutput(name).outputStream().use {
             compose.onNodeWithTag("reference-page").captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it)
         }
     }

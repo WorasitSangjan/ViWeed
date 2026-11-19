@@ -22,8 +22,8 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
@@ -87,7 +87,7 @@ class RecordingIdentityLayoutTest {
         compose.onNodeWithText("Block").assertIsDisplayed()
         compose.onNodeWithText("Row").assertIsDisplayed()
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        File(context.cacheDir, "location_label_${width}.png").outputStream().use {
+        testOutput("location_label_$width.png").outputStream().use {
             compose.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it)
         }
         val textNodes = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult),

@@ -94,7 +94,3 @@ val Typography = Typography(
         letterSpacing = 0.sp,
     ),
 )
-
-// Important recommendation text is intentionally larger than supporting prose.
-val Typography.recommendationBody: TextStyle
-    get() = bodyLarge.copy(fontSize = 18.sp, lineHeight = 26.sp)

@@ -1,5 +1,6 @@
 package com.paperweed.weedscanner
 
+import com.paperweed.weedscanner.reference.*
 import com.paperweed.weedscanner.ui.ingredientHeading
 import com.paperweed.weedscanner.ui.ingredientReferenceText
 import java.time.LocalDate

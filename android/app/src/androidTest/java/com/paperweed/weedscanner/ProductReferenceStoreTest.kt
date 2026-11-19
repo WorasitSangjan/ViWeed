@@ -1,6 +1,8 @@
 package com.paperweed.weedscanner
 
 import androidx.test.platform.app.InstrumentationRegistry
+import com.paperweed.weedscanner.guidance.*
+import com.paperweed.weedscanner.reference.*
 import java.time.LocalDate
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -13,8 +15,8 @@ class ProductReferenceStoreTest {
     private fun json() = JSONObject(context.assets.open("product_references.json").bufferedReader().use { it.readText() })
 
     @Test fun allVineyardScenariosHaveExactShortBulletCopyWithoutChangingRules() {
-        val catalog = VineyardScenarioStore(context).catalog!!
-        val summaries = com.paperweed.weedscanner.ui.loadGuidanceSummaries(context)
+        val catalog = ReferenceData.scenarioCatalog(context)!!
+        val summaries = ReferenceData.guidanceSummaries(context)
         val data = JSONObject(context.assets.open("guidance_summaries.json").bufferedReader().use { it.readText() })
             .getJSONArray("entries")
         val sources = (0 until data.length()).map { data.getJSONObject(it).getString("sourceText").trim() }
@@ -91,7 +93,7 @@ class ProductReferenceStoreTest {
     }
 
     @Test fun realCatalogUsesSavedConditionsWithoutModifyingThem() {
-        val catalog = ProductReferenceStore(context).catalog!!
+        val catalog = ReferenceData.productCatalog(context)!!
         val saved = GrowerContext(VineAge.TwoYears, VineGrowthStage.FruitDevelopment, HarvestExpectation.No,
             1000, vineyardCountry = "USA", vineyardRegion = "or")
         val snapshot = saved.toStoredGrowerContext()
@@ -104,7 +106,7 @@ class ProductReferenceStoreTest {
     }
 
     @Test fun newProductsKeepExactIdentityAndPurposeAndCurrentAgeRule() {
-        val catalog = ProductReferenceStore(context).catalog!!
+        val catalog = ReferenceData.productCatalog(context)!!
         val liberty = catalog.products.single { it.epaRegistration == "7969-448" }
         assertEquals("Liberty 280 SL", liberty.name)
         assertEquals(LocalDate.of(2026, 8, 26), liberty.labelAcceptedOn)
@@ -126,7 +128,7 @@ class ProductReferenceStoreTest {
     }
 
     @Test fun everyBundledAnswerCombinationIsHandledWithoutApprovingOrMutating() {
-        val catalog = ProductReferenceStore(context).catalog!!
+        val catalog = ReferenceData.productCatalog(context)!!
         for (state in listOf("CA", "ID", "MI", "NY", "OR", "PA", "WA", "")) for (age in VineAge.entries)
             for (stage in VineGrowthStage.entries) for (harvest in HarvestExpectation.entries) {
                 val saved = GrowerContext(age, stage, harvest, 1L, vineyardCountry = "US", vineyardRegion = state)
@@ -180,13 +182,13 @@ class ProductReferenceStoreTest {
     }
 
     @Test fun everyIngredientHasAnExactReferenceAndMatrixUsesTheSameEvidence() {
-        val catalog = ProductReferenceStore(context).catalog!!
+        val catalog = ReferenceData.productCatalog(context)!!
         val matrix = JSONObject(context.assets.open("herbicide_rules.json").bufferedReader().use { it.readText() })
         val entries = matrix.getJSONArray("activeIngredientMatrix")
         val keys = (0 until entries.length()).map { entries.getJSONObject(it).getString("activeIngredient") }
         assertEquals(18, keys.size)
         assertEquals(keys.toSet(), catalog.products.map { it.activeIngredientKey }.toSet())
-        assertEquals(21, matrix.getInt("version"))
+        assertEquals(22, matrix.getInt("version"))
         val summaries = JSONObject(context.assets.open("guidance_summaries.json").bufferedReader().use { it.readText() })
         assertEquals(matrix.getInt("version"), summaries.getInt("sourceDatabaseVersion"))
         for (i in 0 until entries.length()) {
@@ -202,7 +204,7 @@ class ProductReferenceStoreTest {
     }
 
     @Test fun expandedRulesKeepProductSpecificHarvestAndMissingIntervalsDistinct() {
-        val products = ProductReferenceStore(context).catalog!!.products.associateBy { it.activeIngredientKey }
+        val products = ReferenceData.productCatalog(context)!!.products.associateBy { it.activeIngredientKey }
         assertEquals(70, products.getValue("napropamide").uses.single().preharvestDays)
         assertEquals(100, products.getValue("2,4-D").uses.single().preharvestDays)
         assertEquals(48, products.getValue("paraquat").uses.single().restrictedEntryHours)
@@ -216,7 +218,7 @@ class ProductReferenceStoreTest {
     }
 
     @Test fun comparedSpecimenGapsRequireReviewAndCaliforniaRevisionChecksStayLocal() {
-        val catalog = ProductReferenceStore(context).catalog!!
+        val catalog = ReferenceData.productCatalog(context)!!
         // Washington: oryzalin is not in Oregon's registry (2026-11-08 check), so it is hidden there.
         val saved = GrowerContext(VineAge.FiveOrMore, VineGrowthStage.AfterHarvest, HarvestExpectation.No,
             1L, vineyardCountry = "US", vineyardRegion = "WA")
@@ -236,7 +238,7 @@ class ProductReferenceStoreTest {
     }
 
     @Test fun youngVinesBearingStageAndResidualReferencesRemainConservative() {
-        val catalog = ProductReferenceStore(context).catalog!!
+        val catalog = ReferenceData.productCatalog(context)!!
         val young = GrowerContext(VineAge.FirstYear, VineGrowthStage.FruitDevelopment, HarvestExpectation.Yes,
             1L, vineyardCountry = "US", vineyardRegion = "CA")
         val rows = catalog.assess(young, 2, 3, catalog.reviewedOn).assessments.associateBy { it.product.activeIngredientKey to it.use.type }

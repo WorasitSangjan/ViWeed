@@ -1,7 +1,5 @@
 package com.paperweed.weedscanner.ml
 
-import com.paperweed.weedscanner.usesPaperReference
-import com.paperweed.weedscanner.underVineZoneOrNull
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -17,19 +15,23 @@ import android.os.Build
 import android.util.Log
 import com.paperweed.weedscanner.AnalysisResult
 import com.paperweed.weedscanner.HeightSource
-import com.paperweed.weedscanner.WeedRecord
-import com.paperweed.weedscanner.HerbicideRecommendationStore
 import com.paperweed.weedscanner.ScanQuality
-import com.paperweed.weedscanner.AreaUnavailableCause
+import com.paperweed.weedscanner.WeedRecord
+import com.paperweed.weedscanner.measure.*
+import com.paperweed.weedscanner.measure.AreaUnavailableCause
+import com.paperweed.weedscanner.measure.underVineZoneOrNull
+import com.paperweed.weedscanner.measure.usesPaperReference
+import com.paperweed.weedscanner.reference.*
+import com.paperweed.weedscanner.reference.ReferenceData
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Locale
-import org.json.JSONArray
-import org.json.JSONObject
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.math.roundToLong
+import org.json.JSONArray
+import org.json.JSONObject
 
 private const val ConfidenceThreshold = 0.10f
 private const val CountingMethod = "feature_motion_tracks_v19"
@@ -38,10 +40,11 @@ private const val FrameTiltAreaNote = "tilt per frame from the phone sensor"
 private const val PaperHeightAreaNote = "camera height from paper reference"
 private const val AreaFillNote = "weeds seen only at the picture edge given the typical area of measured weeds of their type"
 private const val SegmentationAreaNote = "weed outline from the segmentation model"
+
 // Missing weeds, not a wrong camera setup: the measured weeds still give an honest lower limit.
 private val LowerBoundCauses = setOf(
-    com.paperweed.weedscanner.AreaUnavailableCause.IncompleteView,
-    com.paperweed.weedscanner.AreaUnavailableCause.NoMeasurement,
+    com.paperweed.weedscanner.measure.AreaUnavailableCause.IncompleteView,
+    com.paperweed.weedscanner.measure.AreaUnavailableCause.NoMeasurement,
 )
 private const val VolumeMethod = "Weed area times weed height measured from ATV motion (experimental; not yet checked against ruler heights)"
 private const val VolumeMethodFilled = "Weed area times weed height measured from ATV motion, with similar-weed heights for unmeasured weeds (experimental; not yet checked against ruler heights)"
@@ -63,6 +66,10 @@ class VideoFrameAnalyzer(
         videoPath: String,
         quality: ScanQuality = ScanQuality.Standard,
         metadata: com.paperweed.weedscanner.RowMetadata? = null,
+        /** Called before each sampled frame with (frames done, frames in total). */
+        onProgress: (Int, Int) -> Unit = { _, _ -> },
+        /** Checked before each frame; true stops the analysis with a CancellationException and removes its files. */
+        isStopped: () -> Boolean = { false },
     ): AnalysisResult {
         WeedModel(context, preferGpu = useGpu).use { model ->
             val retriever = MediaMetadataRetriever()
@@ -76,8 +83,8 @@ class VideoFrameAnalyzer(
             val sizeEstimator = WeedSizeEstimator(metadata)
             // Optional weed-outline model; null (no bundled model) keeps the green-colour rule.
             val segmenter = if (sizeEstimator.canEstimateArea) WeedSegmenter.openIfBundled(context) else null
-            val frameTilt = com.paperweed.weedscanner.frameTiltProvider(
-                metadata, com.paperweed.weedscanner.TiltTimeline.load(videoPath),
+            val frameTilt = com.paperweed.weedscanner.measure.frameTiltProvider(
+                metadata, com.paperweed.weedscanner.measure.TiltTimeline.load(videoPath),
             )
             val tracker = WeedTrackCounter()
             val motionEstimator = CameraMotionEstimator()
@@ -196,8 +203,10 @@ class VideoFrameAnalyzer(
                 } finally { trackingTimeNs += System.nanoTime() - started }
             }
 
-            try {
-                frameTimes.forEach { timeUs ->
+            try { try {
+                frameTimes.forEachIndexed { frameIndex, timeUs ->
+                    if (isStopped()) throw kotlinx.coroutines.CancellationException("Analysis stopped")
+                    onProgress(frameIndex, frameTimes.size)
                     val startedNs = System.nanoTime()
                     trackingTimeNs = 0L
                     val previousTimeUs = previousDetectionTimeUs
@@ -238,7 +247,7 @@ class VideoFrameAnalyzer(
                         motionEstimator.close()
                         null
                     } else null
-                    val frame = decoded?.bitmap ?: extractFrame(retriever, timeUs) ?: return@forEach
+                    val frame = decoded?.bitmap ?: extractFrame(retriever, timeUs) ?: return@forEachIndexed
                     try {
                         val decodeTimeNs = System.nanoTime() - startedNs - trackingTimeNs
                         if (writer == null) {
@@ -416,6 +425,16 @@ class VideoFrameAnalyzer(
                     }
                 }
             }
+            } catch (error: Throwable) {
+                // Stopped or failed: remove the half-written detection video and its log.
+                annotatedVideoPath?.let { path ->
+                    val video = File(path)
+                    video.delete()
+                    File(video.parentFile, video.nameWithoutExtension + "_tracking.jsonl").delete()
+                }
+                throw error
+            }
+            onProgress(frameTimes.size, frameTimes.size)
 
             val surveyedGroundAreaM2 = estimateSurveyedGroundAreaM2(
                 metadata = metadata,
@@ -429,7 +448,7 @@ class VideoFrameAnalyzer(
                 framesScanned > 0 && sizeEstimator.calibrationIssues.isEmpty() &&
                     runningCounts.areaUnavailableCauses.all { cause -> cause in LowerBoundCauses }
             }
-            val recommendation = HerbicideRecommendationStore(context).recommend(
+            val recommendation = ReferenceData.herbicideMatrix(context).recommend(
                 monocotCount = runningCounts.monocotCount,
                 dicotCount = runningCounts.dicotCount,
                 totalCount = runningCounts.weedCount,
@@ -552,7 +571,7 @@ class VideoFrameAnalyzer(
             val timeUs = (durationMillis * (0.05 + 0.9 * i / 14.0)).toLong() * 1000L
             val picture = (if (Build.VERSION.SDK_INT >= 27) retriever.getScaledFrameAtTime(timeUs,
                 MediaMetadataRetriever.OPTION_CLOSEST_SYNC, ZoneFollower.ProfileWidth * 2, ZoneFollower.ProfileHeight * 2)
-                else retriever.getFrameAtTime(timeUs, MediaMetadataRetriever.OPTION_CLOSEST_SYNC)) ?: return@mapNotNull null
+            else retriever.getFrameAtTime(timeUs, MediaMetadataRetriever.OPTION_CLOSEST_SYNC)) ?: return@mapNotNull null
             try { ZoneFollower.align(reference, ZoneFollower.profile(picture)).score } finally { picture.recycle() }
         }.sorted()
         return ZoneCheck(reference, if (scores.isEmpty()) 0.0 else scores[scores.size / 2])
@@ -611,7 +630,7 @@ private class DetectionVideoWriter(
     private val width: Int,
     private val height: Int,
     private val frameIntervalUs: Long,
-    private val zone: com.paperweed.weedscanner.UnderVineZone? = null,
+    private val zone: com.paperweed.weedscanner.measure.UnderVineZone? = null,
 ) : AutoCloseable {
     private val outsideZonePaint = Paint().apply { color = Color.argb(140, 0, 0, 0) }
     private val zoneLinePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -639,6 +658,7 @@ private class DetectionVideoWriter(
         textSize = 42f
         typeface = android.graphics.Typeface.DEFAULT_BOLD
     }
+
     // The encoder must be configured before its input surface can be created.
     private val inputSurface = run {
         val format = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, width, height).apply {
@@ -658,10 +678,15 @@ private class DetectionVideoWriter(
         frameNumber: Int,
         totalFrames: Int,
         timeSeconds: Float,
-        zoneNow: com.paperweed.weedscanner.UnderVineZone? = zone,
+        zoneNow: com.paperweed.weedscanner.measure.UnderVineZone? = zone,
     ) {
-        drainEncoder(false)
-        val canvas = inputSurface.lockCanvas(null)
+        // The encoder reports a refused frame only as a bare IllegalStateException (seen on an Android 10 emulator).
+        val canvas = try {
+            drainEncoder(false)
+            inputSurface.lockCanvas(null)
+        } catch (error: IllegalStateException) {
+            throw IllegalStateException("this phone could not make the marked video", error)
+        }
         try {
             canvas.drawColor(Color.BLACK)
             val imageRect = canvas.drawFittedBitmap(bitmap)

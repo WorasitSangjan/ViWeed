@@ -68,7 +68,7 @@ test('matrix entries use the same product identities and sources as detailed rul
     assert.deepEqual(entry.sourceUrls, products.map(product => product.labelUrl));
     assert.ok(entry.restrictionsSafetyFlags.includes(products[0].uses[0].scenarioRules[0].message));
   }
-  assert.equal(matrix.version, 21);
+  assert.equal(matrix.version, 22);
   assert.equal(read('../shared/reference-data/guidance_summaries.json').sourceDatabaseVersion, matrix.version);
 });
 
@@ -77,7 +77,12 @@ test('historical source is preserved and narrow/restricted uses do not become ge
   assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'), 'd36d66cca6e25d0df1dcd46f716ba2dbecb4def4c0ddb90a316d11f0d9e1341b');
   assert.deepEqual(matrix.rules, archive.rules.map(rule => rule.candidateActiveIngredients ?
     { ...rule, candidateActiveIngredients: rule.candidateActiveIngredients.filter(key => key !== 'diuron') } : rule));
-  assert.deepEqual(matrix.coverageThresholds, archive.coverageThresholds);
+  // Version 22 rewrote the cover texts with sources (docs/REFERENCE_REVIEW_20261116.md); the numbers and tiers stay.
+  for (const key of ['metric', 'lowMaximumPercent', 'highMinimumPercent']) {
+    assert.equal(matrix.coverageThresholds[key], archive.coverageThresholds[key], key);
+  }
+  assert.deepEqual(Object.keys(matrix.coverageThresholds.tierExplanations).sort(),
+    Object.keys(archive.coverageThresholds.tierExplanations).sort());
   assert.ok(!matrix.rules.find(rule => rule.id === 'dicot').candidateActiveIngredients.includes('2,4-D'));
   for (const ingredient of ['clethodim', 'paraquat', 'oryzalin', 'simazine']) {
     assert.equal(catalog.products.find(product => product.activeIngredientKey === ingredient).uses[0].preharvestDays, null);

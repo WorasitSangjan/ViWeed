@@ -52,6 +52,8 @@ internal data class YuvPlane(val buffer: ByteBuffer, val rowStride: Int, val pix
     fun sample(x: Int, y: Int): Int = buffer.get(base + y * rowStride + x * pixelStride).toInt() and 0xff
 }
 
+/** Plain per-pixel conversion; the app decodes with VideoColorConverter. Kept as the reference that the colour
+ * tests (YuvColorTransformTest, DecoderColorProbeTest) compare the app's decoding against. */
 internal fun yuv420Pixels(
     planes: List<YuvPlane>, left: Int, top: Int, width: Int, height: Int,
     transform: YuvColorTransform,

@@ -14,7 +14,8 @@ class WeedMaskTest {
     @Test fun cropAddsTheTrainingBorderAndStaysInsideTheFrame() {
         // 15% of 200 x 100 = 30 x 15 px on each side, as in tools/export_weed_crops.py.
         assertArrayEquals(intArrayOf(370, 435, 630, 565), segmentationCrop(box, 1080, 1920))
-        assertArrayEquals(intArrayOf(0, 0, 130, 65), segmentationCrop(ModelDetection(0, 0.9f, 50f, 25f, 100f, 50f), 1080, 1920))
+        // Box 0..100 x 0..50: + 15 x 7.5 px, clipped at the frame's top-left corner.
+        assertArrayEquals(intArrayOf(0, 0, 115, 58), segmentationCrop(ModelDetection(0, 0.9f, 50f, 25f, 100f, 50f), 1080, 1920))
         assertNull(segmentationCrop(box.copy(centerX = Float.NaN), 1080, 1920))
     }
 

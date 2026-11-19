@@ -1,5 +1,7 @@
 # Under-Vine Weed Inspection Mobile App: Start Here
 
+> Status 2026-11-16: the Android app is built. It uses a LiteRT model (not ONNX), records with the phone's camera app (not CameraX) and keeps saves in a Room database. The plan below is the original roadmap; for the current code see `android/app/README.md` and `AGENTS.md`.
+
 ## Recommended Path
 
 Build Android first for ATV-mounted under-vine inspection, but keep the model and app logic portable so iPhone can follow without redesigning everything.
@@ -76,7 +78,7 @@ Recommended for this project:
 
 This gives the best control over camera, video files, image buffers, and inference performance.
 
-Record Video should use the app's own CameraX screen, not the external phone Camera app. Add familiar camera controls inside the app: pinch or preset zoom, tap/focus lock, exposure adjustment, portrait recording, and the upper-frame under-vine target guide.
+Record Video opens the phone's own camera app (Super Steady; user decision 2026-11-14). The in-app CameraX screen was removed. Under-vine lines are set per video in Detection setup.
 
 Flutter is still a good later option if sharing UI code becomes more important than low-level camera/model control.
 

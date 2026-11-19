@@ -1,5 +1,7 @@
 package com.paperweed.weedscanner
 
+import com.paperweed.weedscanner.measure.*
+import com.paperweed.weedscanner.reference.*
 import java.time.LocalDate
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

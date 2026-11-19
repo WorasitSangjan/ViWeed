@@ -1516,3 +1516,300 @@ Open findings (need a decision or field data):
   under Area to treat when "Weedy parts" is chosen, the type split by area is on the results page.
 - Checked on the phone (78-weed run): six rows fit on one screen; Carfentrazone-ethyl opens to its full card.
 - Later the same day (user): the flag line under closed rows was removed; warnings show when a row is opened. The card has two groups: "Area to treat" (buttons + one line) and "N ingredients fit equally" (one line + rows).
+
+## Design standard for the whole app (2026-11-16, /impeccable polish colorize typeset layout)
+
+Written standard: DESIGN.md at the repo root. Source of truth in code: ui/AppStyle.kt and ui/theme/. Refinement only:
+same look, copy and behaviour; the drift between screens was removed.
+
+- Text: every Text takes an AppText role. Removed all 80 direct MaterialTheme.typography uses and all weight overrides
+  outside AppStyle. New roles: subheading (14 bold), bodyStrong (14 semibold), control, primaryButton. Scale is six
+  sizes: 24, 21, 17, 16, 14, 13 (the 15sp heading size is no longer used).
+- Spacing and corners: AppSpace gained Xxs (2), CardInset (14), InnerRadius (8), Icon (24). Off-scale gaps (5, 6, 7, 9,
+  10, 18) and radii (6, 14) were moved onto the scale. Card geometry is unchanged (14 x 12).
+- Colour: grey text is AppMuted, which is blue-grey on guidance pages (LocalAppMutedColor) and green-grey elsewhere.
+  Selected states use the page colour (AppLink); filled actions use WeedSecondary. Zone line and shade are theme
+  tokens. Removed 8 unused colour tokens. Color.kt is grouped by role.
+- Shared components replacing one-off code: AppCardActionButton (Detect, Analysis), AppChoiceTile (capture method,
+  detection mode; unselected tiles now have an outline), AppChoiceButton (Auto check / Manual), AppSegmentedChoice
+  (units, area to treat), AppConfirmDialog (3 delete dialogs, recording-phone dialog), AppOverlayButton (Back and
+  Analysis over video), AppPagerDots, appFieldColors (all text fields and drop-downs).
+- Guidance pages now use AppScreen (16dp gutter, was 18) with the step line inside the blue block above the title.
+- Paper reference cards use the numbered badge (NumberedResultCard) instead of "1." typed in the title.
+- Ingredient rows are 48dp high (were 40). Under-vine line labels sit on a dark plate (yellow on straw was unreadable).
+- VisualStandardsTest: contrast pairs updated to the current tokens, plus a new test that fails when a screen file
+  uses a direct Material text style, a weight override, an off-scale gap or a raw corner radius. 6 of 6 pass.
+- Checked on the phone the same day (Setup, Mounting, Camera settings, Capture, Record Video, Videos, Prepare this
+  video, Under-vine lines, Paper reference, Detection mode, Analysis list, Analysis result, Detailed guidance with an
+  ingredient opened): Prepare this video still fits one screen, no clipped buttons. Found and fixed during the check:
+  the phone's Back gesture left the app from sub-pages (AppBackButton now handles system Back too); no tab was
+  highlighted on Detection setup pages (now Video); Paper reference had no step line (now "Prepare this video");
+  camera recommendations were red (now amber: a recommendation, not an error). Phone tests not run
+  (CameraEditThemeTest inspects the Auto check button and may need updating).
+- Left as is, to decide: the "ViWeed" line above the four tab titles; the text-only bottom tabs (Material would use a
+  navigation bar with icons); the unused dark colour scheme.
+
+## Open-decision answers (2026-11-16)
+
+- Bottom tabs stay text only (no icons). The "ViWeed" line above the tabs stays.
+- Dark colour scheme deleted: WeedScannerTheme takes no darkTheme/dynamicColor arguments and always uses the light
+  scheme; WeedDark* tokens removed (WeedInversePrimary keeps Material's inversePrimary). No night resources existed.
+- Old tilt recording code deleted: PhoneTiltRecorder, writeTiltSamples and withSensorTilt are gone from the app.
+  Reading the tilt files saved with older videos (TiltTimeline, sensorTiltNear, recordedSensorTilt) and the live
+  "Phone tilt now" reading (rearCameraDownwardTiltDegrees) stay. FrameTiltTest writes that file format with its own
+  helpers. FrameTiltTest 6/6 and VisualStandardsTest 6/6 pass; installed on the phone.
+- Tall-weed area correction (open finding 3): approved; build after the field day measures a sheet at a known height.
+- Zone-following lines: user likes the idea and asked how it works without a drip pipe (it matches the whole strip's
+  look, not the pipe; the pipe was only used to grade it). Not built; needs a confidence floor + fixed-line fallback
+  and a test on a video without a visible pipe.
+- Label weed-size review: already done on 2026-11-14 (all 18 products covered: 2 earlier rules, 6 new rules, 3 with
+  no height limit, 7 pre-emergence). The "16 labels not reviewed" note above is out of date.
+
+## Saved drives and videos use named fields (2026-11-16, user request)
+
+- Was open finding 5 (one record_text of 77 position-numbered fields). New SavedRecordJson.kt writes drives
+  (drives.record_text) and the saved-video list (prefs saved_videos) as JSON with a name for every value
+  ("format": 2). Unknown names are ignored and missing ones take the default, so adding a field cannot shift others.
+  Non-finite numbers are left out instead of written as text.
+- Old saves still load: decodeRecord / VideoHistoryStore pick the format by the first character. The old writers
+  remain only as encodeLegacyRecordText / encodeLegacyVideos for tests that build old saves.
+- One-time conversion on start: a drive row is rewritten only if the JSON reads back equal to the old record; the
+  old text is kept in table record_text_before_names (meta key record_text_named_fields). The video list converts
+  only if every entry reads and round-trips; the old text stays in prefs key saved_videos_before_named_fields.
+- On the user's phone: 5 of 5 drives converted (0 left), 4 of 4 videos, every video field identical to the backup.
+  Backups before/after: scratchpad/backups/before_named_fields_20261116 and after_named_fields_20261116.
+- New phone test SavedRecordFormatTest 6/6 (throwaway database; does not touch the user's saves).
+- Warning for the final test pass: RecordingLabelsPersistenceTest and AreaCalibrationPersistenceTest use the real
+  stores and clear() the real video list; run only after a backup (or move them to isolated stores). They also
+  still edit the analysis prefs, which the app no longer reads since the database (2026-11-13), so their analysis
+  checks need rewriting. Their video halves now build old saves with encodeLegacyVideos.
+- Desktop tests at this point: 297 run, 11 fail in AreaEstimationStatusTest, AreaLowerBoundTest,
+  GuidanceSentencePatternsTest, ModelDetailDescriptionsTest, GroundAreaGeometryTest, WeedMaskTest,
+  WeedSizeEstimatorTest, WeedTrackCounterTest (stale after the accuracy work; none touch storage). Fix at the final pass.
+
+## One Room database for all saves (2026-11-16, user request: organised, standard, faster, easy to fix)
+
+- Replaces the same-day named-JSON step above. All saves are in databases/viweed.db (Room 2.8.4, KSP 2.3.10),
+  code in app/.../data/: StorageTables.kt (tables), StorageQueries.kt (SQL), ViWeedDatabase.kt, ViWeedStorage.kt
+  (the only entry point the app uses), LegacyImport.kt, LegacyFormats.kt + SavedRecordJson.kt (old formats, read only).
+  Table layout exported to app/schemas/ (version 1).
+- Tables: videos (one column per setup value), drives (setup_* columns + counts, area, volume, methods, detection
+  mode, counted zone; grower answers and herbicide references as JSON columns), weeds (per weed, linked to its drive),
+  info. Units in column names (_m, _m2, _cm3, _s, _deg, _pct).
+- Faster: each save writes only its own row (before: the whole video list, and every drive, on every change); all
+  database work is off the screen thread, through one strict queue (reads see every earlier save). Found by the
+  tests: a plain single-thread dispatcher let a later save run while an earlier Room transaction was suspended.
+- Removed: VideoHistoryStore, AnalysisHistoryStore, WeedDatabase. MainActivity updates the screen at once and hands
+  the save to ViWeedStorage; ProductReferencesSection loads weeds with produceState.
+- Cover target: an invalid value is ignored (keeps the saved one), as before.
+- First start imports the old saves once (prefs saved_videos; old weedscanner.db drives + weeds, or pre-2026-11-13
+  prefs), reads everything back and records the outcome in info.imported_old_saves. Old files are only read.
+- On the user's phone: "videos 4 (differences 0), drives 5 (differences 0, unreadable 0), weeds 221 (drives with
+  differences 0)". weedscanner.db and weedscanner_history.xml byte-identical to the backup before the switch
+  (scratchpad/backups/before_room_20261116). The old files can be deleted in a later version.
+- Phone tests moved to in-memory storage (StorageTestSupport.kt): storage tests 20/20 pass (SavedRecordFormatTest,
+  RecordingLabels-, CoverTarget-, GrowerContext-, AreaCalibrationPersistenceTest, AreaStatusDisplayTest storage case).
+  UI tests that were edited (GrowerQuestionsFlowTest, RowLengthSetupTest, SetupUnitsTest) compile but were not run.
+- Correction to the warning above: those older persistence tests used the test package's own preferences, not the
+  user's; they now use in-memory storage anyway.
+
+## Backend tidy-up: reference loader, settings, code folders, tools (2026-11-16, user request)
+
+- Reference files: one loader, reference/ReferenceData.kt, reads each of the four files once per app start and keeps
+  it in memory (before: four loaders in four styles; the 100 KB product catalog was re-read and re-fingerprinted
+  every time a guidance screen opened). ProductReferenceStore / VineyardScenarioStore classes removed (parse
+  functions kept); HerbicideRecommendationStore renamed HerbicideMatrix (the app shows references, not
+  recommendations); loadGuidanceSummaries -> parseGuidanceSummaries. No reference file was changed.
+- Settings: data/AppSettings.kt, one file viweed_settings (measurement_units, under_vine_zone). The two old files
+  are copied in once (settings_version) and left unchanged. On the phone: Metric and the 1297-character zone
+  copied exactly. MeasurementUnitStore and UnderVineZoneStore removed.
+- Code folders (packages): reference/, guidance/, measure/, capture/, data/, ml/, ui/; top level keeps MainActivity
+  and AppModels.kt (was CameraModels.kt). Map and rules in app/README.md. Files moved by script; contents
+  unchanged apart from package and import lines.
+- tools/ sorted into model/, validation/, research/ (tools/README.md). Paths fixed (parents[2]; research scripts
+  find export_weed_crops in model/). All scripts compile; find_hard_frames and parallax_height_research --help run;
+  test_depth_research 7/7. README.md, INFERENCE_BENCHMARK.md and DEPTH_ANYTHING_EXPERIMENT_20261017.md updated;
+  older log entries above keep the old tools/ paths.
+- Checks: desktop tests 297 run, the same 11 known failures as before (none new). Phone: 43/43 (storage, settings,
+  ProductReferenceStoreTest, VineyardScenarioStoreTest, PreliminaryGuidanceStoreTest). Saves on the phone intact
+  (4 videos, 5 drives, 221 weeds). Code backup: scratchpad/backups/code_before_reorg_20261116.tgz.
+- Still to do (Claude, step 5): herbicide_rules.json and guidance_summaries.json have no review header. Claude
+  checks each item against its sources, then adds schemaVersion / reviewedOn / reviewAfter / fingerprint, stating
+  "checked by Claude against the cited sources", not a person's review (user decision 2026-11-16).
+
+## Reference files checked and sealed (2026-11-16)
+
+- Claude checked herbicide_rules.json and guidance_summaries.json against their sources (18/18 ingredient rows match
+  the EPA labels; CDMS findings for Liberty, Weedar 64 and Roundup rechecked; 39/39 summaries faithful). Five general
+  notes lacked sources; the app no longer shows them (PreliminaryGuidancePolicy), but they were corrected with sources
+  and plain wording (version 22). Both files now carry the same review header and fingerprint as the other two.
+  Details: docs/REFERENCE_REVIEW_20261116.md. Old backups: scratchpad/backups/reference_before_v22.
+- Pre-launch list (user, 2026-11-16): redo the full CDMS pass for all products right before release (marketed
+  specimens can change); same again at the 2027-02-14 re-check date of the reference files.
+
+## Tidy-up: leftovers, guides, code style (2026-11-16, user request items 4-6)
+
+- Removed result fields that were saved but never read: pressure, weedDensityPerM2, pressureBasis, spray-volume
+  fields (TreatmentRecommendation and TypeRecommendation), detectionSummary, globalSafetyNote,
+  densityAssessmentNote, regionScopeNote, vineAgeCaveat, multiTypeTreatmentNote, databaseVersion. Older saves still
+  load (extra keys ignored); the old numbered-slot writer keeps empty slots so slot positions are unchanged.
+  Also removed: CameraStatus.rearCamera + CheckState, LensProfile.displayLine, RecordingState.isRecording/isPaused,
+  RowMetadata.gpsSetupStatusLine, SensorTiltInfo.typedDegrees, HerbicideMatrix.detectionSummary().
+- Version catalog: OpenCV, LiteRT (litert, litert-gpu) and ktlint moved into gradle/libs.versions.toml; unused
+  tensorflow-lite entry removed. No dependency is pinned in a build file any more.
+- AGENTS.md and docs/START_HERE.md updated (LiteRT not ONNX, phone camera app not CameraX, Room storage, code map,
+  reference sealing, simple user text). START_HERE keeps the original roadmap under a status note.
+- Code style: android/.editorconfig + ktlint 1.8.0 (android_studio style) as root Gradle tasks ktlintCheck /
+  ktlintFormat. Layout rules that would rewrite the project's compact style are off; indentation, import order,
+  spacing and blank lines are enforced. ktlintFormat reformatted 152 files (indentation/imports/spacing only);
+  ktlintCheck now passes. Line length: 140 is the editor guide, but the check is off until 231 older long lines are
+  wrapped (do it as files are edited).
+- Checks after all of this: desktop 297 run, same 11 known failures; node catalog 6/6; phone 46/46 (storage,
+  settings, reference files); app opens with the user's saves, no errors.
+- Still used only by tests (decide later whether to delete with their tests): formatPercent, recommendationOptions,
+  describeVolumeMethod, recommendationBody, differencePercentagePoints, groupComparison, detectionRelevance,
+  yuv420Pixels, matchedRuleIds.
+
+## Standardisation still to do (agreed with the user 2026-11-16)
+
+| # | Step | When |
+|---|---|---|
+| 1 | All user text in res/values/strings.xml (ResultWording, guidance, ingredient and model-detail copy, ~79 hard-coded screen texts), rewritten simple and short | Before the screen-by-screen look check |
+| 2 | App state into a ViewModel (out of MainActivity) | Before the look check |
+| 3 | One all-checks command + GitHub Actions on every push; fix the 11 stale tests | Final test pass |
+| 7 | Split SetupScreens, VideoFrameAnalyzer, WeedTrackCounter, AppModels | After launch |
+| 8 | Navigation Compose instead of custom tab/back handling | After launch |
+
+## Phone-only build (2026-11-16)
+
+- app/build.gradle.kts: ndk abiFilters arm64-v8a + armeabi-v7a. Debug APK 300 MB -> 192 MB (x86/x86_64 OpenCV and
+  LiteRT libraries, about 107 MB, no longer packaged). Checked on the Samsung with import_20261113_142207.mp4:
+  RuntimePipelineTest#captureOriginalPipeline (CPU) and #validateGpuAgainstOriginalPipeline (GPU matches CPU) pass,
+  PaperFinderDeviceTest (OpenCV) passes. Their report files were removed afterwards.
+- Storage clean-up done 2026-11-16 (user approved both groups): deleted Claude's test leftovers in internal files/
+  and cache/ (~590 MB) and the detected videos no saved drive referenced (Aug 30-31 set, scan_20261011_170721,
+  scan_20261013_233319; ~360 MB). Checked against viweed.db first; kept row_videos, the 5 referenced detected
+  videos and their tracking files.
+- Phone tests clean up after themselves (2026-11-17): runner ViWeedTestRunner (androidTest) adds TestOutputCleanup.
+  Tests write screenshots/reports/clips through testOutput(name) into cache/test_outputs; after each run that folder,
+  new scan_videos files made by the run and "*_test_*" settings files are deleted. `-e keepTestOutputs true` keeps
+  them for review. Run with: am instrument -w -e class <classes>
+  com.paperweed.weedscanner.test/com.paperweed.weedscanner.ViWeedTestRunner. Checked on the phone: SetupUnitsTest
+  6/6, nothing left behind, saves unchanged.
+- Background detection + ViewModel (2026-11-17; performance item A, standardisation item 2):
+  AppViewModel holds screen state and all data changes (survives rotation/background); MainActivity keeps camera
+  app, GPS and open/share. AnalysisRunner runs one detection at a time outside any screen; AnalysisService
+  (foreground service, dataSync below Android 15, mediaProcessing from 15; partial wake lock) shows "Detecting
+  weeds N%" with Stop, and a "Detection finished" notice when the app is not on screen. VideoFrameAnalyzer got
+  onProgress/isStopped; a stopped or failed run removes its half-written video. Running screen shows percent, a
+  short "you can lock the phone" line and Stop. Checked: build, ktlint, Android lint; desktop 297 tests / same 11
+  known failures; phone BackgroundAnalysisTest (stop path only, nothing saved) passes; CameraCheckIsolationTest
+  moved to the ViewModel. Release note: Play Console needs the foreground-service declaration (data sync / media
+  processing, with a short video of the progress notification).
+- Phone UI tests out of date (found 2026-11-17, fix at the test pass): 21 of 114 app tests fail on old layouts and
+  the 2026-11-16 reference wording (ProductReferenceUiTest 9, RecommendationPresentationUiTest 5,
+  ResultConditionsPolishTest 3, DetectionModeCopyTest 2, RowLengthSetupTest 2). Not caused by the ViewModel move:
+  these tests draw screens directly. RecommendationPresentationUiTest wording checks updated for the new notes.
+- Screen text in strings.xml (2026-11-17; standardisation item 1, agreed scope): 301 fixed texts from ui/*.kt
+  (titles, buttons, labels, short notes) moved to res/values/strings.xml and read with stringResource. Every value
+  checked to read back exactly as before; phone screen tests give the same 114 run / same 21 known failures. Left in
+  code on purpose: sentences built from results (ResultWording, guidance copy, model-detail descriptions), text in
+  click handlers/helpers outside screens, and IngredientReferenceCopy (reference wording). Keys are named
+  <screen>_<first words>; new screen text goes in strings.xml.
+- Training scripts checked end to end (2026-11-17), ready for the user's data:
+  train_weed_segmentation.py ran 2 epochs on the colour-rule drafts (pipeline, colour-rule comparison and .tflite
+  export all work; export matches PyTorch to 6e-6; same [1,256,256,3] -> [1,256,256,1] format as the app's
+  MaskModel test model, MaskModelDeviceTest 2/2 on the phone). retrain_detector.py ran 1 epoch on a 10-frame
+  stand-in for the original set; fixed: YOLO scoring files now go to <out>/scoring instead of android/runs/.
+  When the labels arrive: run each script with the commands in its header, then compare report.json.
+- All tests up to date + one check command (2026-11-17; standardisation item 3):
+  Desktop 297/297 and phone app tests 114/114 pass. Tests were updated, not the app, after checking each against
+  intended changes: volume now needs a measured height (no 16/13 cm assumed heights in new results), plain-wording
+  changes ("picture edge"), two-page Detection setup, notes grouped under headings, ingredient rows that open on tap,
+  blue-grey text on guidance pages (DESIGN.md). Two tests had wrong arithmetic/heights and were corrected (crop
+  border 15% = 115 px; old split heights dicot 16 / monocot 13 cm). New: android/scripts/check-all.sh (style, lint,
+  desktop tests, reference-file tests, build; --phone adds the phone app tests) and .github/workflows/checks.yml
+  (same desktop checks on every push; first real run after the next push). ml/ phone tests (need videos) stay manual.
+- Release paperwork drafted (2026-11-17), in android/docs/release/: PRIVACY_POLICY.md (needs a public URL and the
+  contact email), STORE_LISTING.md (name, short/full description, graphics list), PLAY_CONSOLE_FORMS.md (Data safety:
+  no data collected, as the app has no INTERNET permission; foreground-service declaration text + video steps;
+  permissions; content rating; target audience 18+; 12-tester closed test). Facts checked against the merged manifest.
+  Note: android:allowBackup=true with the template backup rules, so Android backup may copy viweed.db (with GPS) to
+  the user's Google account; the policy says so. Decide before release whether to exclude the database.
+- Test-only code cleaned up (2026-11-17, user approved): old-save writers (encodeLegacyRecordText,
+  encodeLegacyVideos, encodeRecordJson, encodeVideosJson, NamedRecordFormat) moved to androidTest/data/OldSaveWriters.kt;
+  deleted from the app with their tests: formatPercent, detectionRelevance, describeVolumeMethod,
+  recommendationOptions (GuidanceScenarioExportTest keeps a private copy), Typography.recommendationBody. Kept and
+  labelled: yuv420Pixels, the reference the colour tests compare decoding against. Checks: desktop 293/293 (4 tests
+  of deleted code removed), phone app tests 114/114 via scripts/check-all.sh --phone.
+- Bug from the strings.xml move found and fixed (2026-11-17): in ProductReferencesSection.isHarvestIntervalCheck the
+  script took the code `) || startsWith(` between two template strings as text (resource product_references_startswith),
+  so the harvest-interval check compared against a wrong string. Restored from the pre-move backup and the resource
+  removed. Full re-check: every stringResource put back into the screen code reproduces the pre-move files exactly
+  (only \u escapes and the approved deletions differ). check-all --phone: all pass.
+- Junk removed (2026-11-17, user approved): unused template colours (colors.xml now gone), 7 unused drawables
+  (fov_ground_row, ic_brain_thinking, ic_field_view, ic_flow_down, ic_phone_model, ic_row_details,
+  notification_action_background) and notification_icon_background; the full logo moved out of the app to
+  docs/release/graphics/viweed_logo_full.png (for the Play icon/feature graphic). "WS" badge (old Weed Scanner
+  initials) in the Return-to-ViWeed notification replaced by the ViWeed icon (NotificationLayoutTest checks both
+  layouts load). Also: 3 "..." -> "…", 2 needless Android-version checks removed. Lint now reports no unused
+  resources; what remains are library-version and style hints (UseKtx, GradleDependency, IconLocation) and two
+  intentional modifier designs. All in git history if needed.
+- File splits + page memory (2026-11-17, standardisation items 7 and 8, done before launch at the user's request):
+  SetupScreens.kt split into SetupScreens (pages), CameraCheck, TiltFields, SetupFields, SetupGuide; AppModels.kt into
+  AppModels (RowMetadata, saved video/analysis), AnalysisModels, CameraModels, Formatting. Code moved only (every
+  line checked). VideoFrameAnalyzer and WeedTrackCounter are split after the field-day changes, still before launch.
+  Navigation Compose dropped (user agreed): its history-based Back would change today's parent-page Back and
+  need rewiring of every page. Instead: page, selections and opened result are saveable (rememberSaveable + ids),
+  so ViWeed reopens on the same page after Android closes it; tapping "Detection finished" opens that result
+  (ResultNavigationRequest, MainActivity.ExtraOpenAnalysisId). PageRestoreTest 3/3; all checks: desktop 293,
+  phone app 118 pass. The real notification tap still to be seen on the phone.
+- Labelling help (2026-11-17): tools/model/draft_outlines_sam.py wrote SAM 2.1 (box-guided) starting outlines for all
+  377 crops to crops_20261112/drafts_sam/ (6 empty) with review_drafts_sam.jpg; weights in data/models/sam2.1_b.pt.
+  Much closer than the colour rule (whole grass blades and pale leaves); known faults: fills soil gaps inside dense
+  clumps, can include the drip pipe where it crosses a plant, and a few include neighbouring leaves. drafts/ and
+  labels/ untouched. Field sheet: android/docs/field/FIELD_SHEET.html (paper test, tilt check, field day with
+  numbered sticks), printable.
+- Older-Android check (2026-11-18): emulators viweed_api26 (Android 8.0, the minimum), viweed_api29 (10) and
+  viweed_api34 (14), Google APIs arm64, in ~/.android/avd. Phone app tests per version: 8 = 117/118, 10 = 116/118,
+  14 = 115/116; the camera check fails on every emulator (fake camera, no lens size: "Auto check unavailable").
+  Fixed from what they found:
+  1. Crash: the 6 setup/guide pictures were in drawable/ (read as low-density art) and up to 4000 px, so Android
+     enlarged them about 7.5x in memory (363 MB for fov_wide_row) and refused to draw them on Android 8. Moved to
+     drawable-nodpi/ and shrunk to at most 1800 px (originals in git, first commit). Pictures 43 MB -> 19 MB.
+  2. Out of memory: the 38 MB CPU model was copied into app memory (peak about 76 MB; Android 8 allowed 48 MB).
+     InferenceBackend now memory-maps it from the APK (stored uncompressed), so no copy. Same bytes, same results.
+  3. Live "Phone tilt now" redrew the page on every sensor event (about 60 a second); now only when the shown whole
+     degree changes. This kept the screen permanently busy on Android 8 (two tests timed out) and wasted battery.
+  4. Marked-video encoder failure showed "Analysis failed: unknown error"; DetectionVideoWriter now reports "this
+     phone could not make the marked video" and the runner logs the error. Seen only with Android 10's software
+     encoder on the emulator (rejects the drawn frames); real phones use their hardware encoder.
+  Emulator-only, not app faults: Android 14 emulator on Apple M4 reports SVE2, which the M4 cannot run outside
+  streaming mode, so OpenCV 4.12 (KleidiCV) crashes with SIGILL (cnth); skip BackgroundAnalysisTest and
+  ResponsiveVideoPlayerTest there. Tests needing a row video get demo_row.mp4 (25 s, metadata removed) pushed as
+  row_videos/import_20261113_152724.mp4 and import_20260831_231130.mp4. Test-only: dialog screenshots skipped
+  below Android 9 (test tool limit). BackgroundAnalysisTest now stops at once with the app's message if detection
+  ends early. Run on an emulator with ANDROID_SERIAL=emulator-5554 so nothing installs on the phone.
+  Real phone afterwards: check-all --phone 118/118, ml.RuntimePipelineTest 6/6 (CPU fallback uses the mapped model;
+  GPU matches the original pipeline). check-all now holds portrait during phone tests and restores the rotation
+  setting (a phone lying sideways turned the app to landscape and 9 layout tests failed).
+- Play graphics (2026-11-18): 8 screenshots (1080 x 1920, Play allows at most 2:1) in docs/release/graphics/screenshots
+  and feature_graphic_draft.png, from a real run on emulator viweed_shots (Android 8, Pixel 1080 x 1920) with a
+  metadata-free clip of Weed_VDO_5/20250801_085149.mp4: 115 dicots, 16.64 ft2, cover 11.1%. Found on the way: four
+  strings.xml entries lost their edge space (Android trims unquoted spaces), so "counted,not", "size,so" and
+  "GPS:  Not captured"; now quoted, and ScreenTextResourcesTest stops it happening again. Note: the setup on the
+  Setup tab is kept only while the app runs (not saved between starts); each video keeps its own copy.
+- R8 (2026-11-18): release build now shrinks code (app/proguard-rules.pro keeps LiteRT, TensorFlow Lite, OpenCV and
+  com.paperweed.inference whole, since native code calls them by name; line numbers kept for crash reports).
+  App code 37 MB (debug) -> 3.8 MB. Checked on the screenshot emulator with the release build signed with the debug
+  key: detection (Quick, 89 weeds), saving, results and detailed herbicide guidance all work, no crash. Keep the
+  mapping file app/build/outputs/mapping/release/mapping.txt for each Play upload (Play Console takes it).
+  Baseline profile: the release app already carries the library profiles (Compose etc., assets/dexopt/baseline.prof)
+  and profileinstaller. A profile for ViWeed's own screens needs a generator module and a device run; small gain
+  (detection speed is native code and unaffected), so not added. APK size left: the model is in twice (CPU 38 MB +
+  GPU 38 MB, same weights); Play's app bundle sends only one chip type's native libraries.
+- Planned after the field day (user agreed 2026-11-18): ship one model file. Keep the GPU-compatible copy
+  (weed_yolo26s_960_gpu.tflite) and run it on the CPU when a phone's GPU cannot, with the same NHWC reordering and
+  raw-head decoding as the GPU path; drop weed_yolo26s_960.tflite from the app (-38 MB). Prove parity with the
+  existing pipeline checks (same frames, counts, boxes, area) on the phone with GPU off and on the Android 8 emulator.
+  The original export stays reproducible from shared/model/weed_yolo26s_960.pt.

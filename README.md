@@ -10,7 +10,7 @@ Android first; iPhone later from the same model and reference data.
 
 | Folder | What it holds | In git |
 |---|---|---|
-| `android/` | Android app (Kotlin, Jetpack Compose, CameraX, LiteRT). Open this folder in Android Studio. Also `tools/` (Python: training data, retraining, export, research) and `scripts/` (Node: reference-catalog checks). Project notes in `android/docs/` (start with `PROJECT_FOLLOW_UPS.md`). | yes |
+| `android/` | Android app (Kotlin, Jetpack Compose, CameraX, LiteRT). Open this folder in Android Studio. Also `tools/` (Python, in `model/`, `validation/`, `research/`; see `tools/README.md`) and `scripts/` (Node: reference-catalog checks). App code map: `android/app/README.md`. Project notes in `android/docs/` (start with `PROJECT_FOLLOW_UPS.md`). | yes |
 | `ios/` | Future iPhone app. See `ios/README.md` for what it must reuse. | yes |
 | `shared/model/` | Model contract, labels, and the source weights (`weed_yolo26s_960.pt`) that every phone model is exported from. | yes |
 | `shared/reference-data/` | Herbicide label references, vineyard scenarios and guidance text (JSON). The Android app packages these as assets; the iPhone app must use the same files. Fingerprinted: do not edit reviewed text by hand. | yes |
@@ -35,7 +35,7 @@ cd android
 cd android
 uv venv .model-export-venv --python 3.11
 uv pip install --python .model-export-venv/bin/python -r tools/requirements.txt
-.model-export-venv/bin/python tools/find_hard_frames.py --help
+.model-export-venv/bin/python tools/model/find_hard_frames.py --help
 ```
 
 Tool defaults read the source weights from `../shared/model/` and data from `../data/`.

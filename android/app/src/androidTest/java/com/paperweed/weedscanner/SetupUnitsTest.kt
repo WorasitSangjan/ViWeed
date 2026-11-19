@@ -18,6 +18,8 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.unit.dp
 import androidx.test.platform.app.InstrumentationRegistry
+import com.paperweed.weedscanner.data.AppSettings
+import com.paperweed.weedscanner.measure.*
 import com.paperweed.weedscanner.ui.FieldOfViewSetupFields
 import com.paperweed.weedscanner.ui.LengthSetupField
 import com.paperweed.weedscanner.ui.LocalChangeMeasurementUnits
@@ -26,11 +28,11 @@ import com.paperweed.weedscanner.ui.MeasurementUnitSelector
 import com.paperweed.weedscanner.ui.MountingSetupScreen
 import com.paperweed.weedscanner.ui.ScanQualitySelector
 import com.paperweed.weedscanner.ui.theme.WeedScannerTheme
+import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
-import java.io.File
 
 class SetupUnitsTest {
     @get:Rule val compose = createComposeRule()
@@ -55,12 +57,9 @@ class SetupUnitsTest {
         compose.runOnIdle {
             assertEquals(original.copy(horizontalFovDegrees = "62.5", verticalFovDegrees = "45.25",
                 fovSource = "Manual input"), saved)
-            val context = InstrumentationRegistry.getInstrumentation().context
-            try {
-                val store = VideoHistoryStore(context)
-                store.save(listOf(SavedRowVideo(1, "test-original.mp4", saved!!, 10)))
-                assertEquals(saved, store.load().single().metadata)
-            } finally { context.getSharedPreferences("weedscanner_history", 0).edit().clear().commit() }
+            val storage = testStorage()
+            storage.saveVideo(SavedRowVideo(1, "test-original.mp4", saved!!, 10))
+            assertEquals(saved, storage.blocking { loadVideos() }.single().metadata)
         }
     }
 
@@ -90,16 +89,44 @@ class SetupUnitsTest {
 
     @Test
     fun unitPreferenceDefaultsToUsAndPersists() {
-        val context = InstrumentationRegistry.getInstrumentation().context
-        val preferences = context.getSharedPreferences("viweed_measurement_units", 0)
-        preferences.edit().clear().commit()
+        val target = InstrumentationRegistry.getInstrumentation().targetContext
+        val tag = "settings_test_${System.nanoTime()}"
+        val isolated = object : android.content.ContextWrapper(target) {
+            override fun getSharedPreferences(name: String, mode: Int) = target.getSharedPreferences("${tag}_$name", mode)
+        }
         try {
-            assertEquals(MeasurementUnits.US, MeasurementUnitStore(context).load())
-            MeasurementUnitStore(context).save(MeasurementUnits.Metric)
-            assertEquals(MeasurementUnits.Metric, MeasurementUnitStore(context).load())
-            MeasurementUnitStore(context).save(MeasurementUnits.US)
-            assertEquals(MeasurementUnits.US, MeasurementUnitStore(context).load())
-        } finally { preferences.edit().clear().commit() }
+            assertEquals(MeasurementUnits.US, AppSettings(isolated).measurementUnits)
+            AppSettings(isolated).measurementUnits = MeasurementUnits.Metric
+            assertEquals(MeasurementUnits.Metric, AppSettings(isolated).measurementUnits)
+            AppSettings(isolated).measurementUnits = MeasurementUnits.US
+            assertEquals(MeasurementUnits.US, AppSettings(isolated).measurementUnits)
+        } finally {
+            listOf(AppSettings.FileName, "viweed_measurement_units", "viweed_under_vine_zone")
+                .forEach { target.deleteSharedPreferences("${tag}_$it") }
+        }
+    }
+
+    @Test
+    fun oldSettingsFilesAreCopiedOnce() {
+        val target = InstrumentationRegistry.getInstrumentation().targetContext
+        val tag = "settings_test_${System.nanoTime()}"
+        val isolated = object : android.content.ContextWrapper(target) {
+            override fun getSharedPreferences(name: String, mode: Int) = target.getSharedPreferences("${tag}_$name", mode)
+        }
+        try {
+            val zone = UnderVineZone(0.1f, 0.66f)
+            isolated.getSharedPreferences("viweed_measurement_units", 0).edit().putString("units", "Metric").commit()
+            isolated.getSharedPreferences("viweed_under_vine_zone", 0).edit().putString("zone", zone.encode()).commit()
+            val settings = AppSettings(isolated)
+            assertEquals(MeasurementUnits.Metric, settings.measurementUnits)
+            assertEquals(zone.encode(), settings.underVineZone?.encode())
+            // Later changes to the old files are not copied again.
+            isolated.getSharedPreferences("viweed_measurement_units", 0).edit().putString("units", "US").commit()
+            assertEquals(MeasurementUnits.Metric, AppSettings(isolated).measurementUnits)
+        } finally {
+            listOf(AppSettings.FileName, "viweed_measurement_units", "viweed_under_vine_zone")
+                .forEach { target.deleteSharedPreferences("${tag}_$it") }
+        }
     }
 
     @Test
@@ -140,6 +167,6 @@ class SetupUnitsTest {
     private fun screenshot(name: String) {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
-        File(context.cacheDir, name).outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        testOutput(name).outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 }

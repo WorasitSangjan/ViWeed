@@ -4,6 +4,8 @@ import android.graphics.Bitmap
 import android.media.MediaMetadataRetriever
 import android.os.PowerManager
 import androidx.test.platform.app.InstrumentationRegistry
+import com.paperweed.weedscanner.testOutput
+import java.io.File
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -11,7 +13,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.io.File
 
 class ModelInputPreprocessorTest {
     @Test(timeout = 180_000)
@@ -38,8 +39,7 @@ class ModelInputPreprocessorTest {
             } finally { processor.close() }
             processor.close()
             val source = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888)
-            try { assertTrue(runCatching { processor.prepare(source) }.exceptionOrNull() is IllegalStateException) }
-            finally { source.recycle() }
+            try { assertTrue(runCatching { processor.prepare(source) }.exceptionOrNull() is IllegalStateException) } finally { source.recycle() }
         }
     }
 
@@ -75,8 +75,7 @@ class ModelInputPreprocessorTest {
                             pooled = processor.prepare(frame)
                             pooledTimes += (System.nanoTime() - tick) / 1_000_000.0
                         }
-                        if (round % 2 == 0) { prepareOriginal(); preparePooled() }
-                        else { preparePooled(); prepareOriginal() }
+                        if (round % 2 == 0) { prepareOriginal(); preparePooled() } else { preparePooled(); prepareOriginal() }
                         assertIdenticalInput(original, pooled)
                     }
                 }
@@ -84,7 +83,7 @@ class ModelInputPreprocessorTest {
                     .put("originalMeanMs", originalTimes.average()).put("pooledMeanMs", pooledTimes.average())
                     .put("exactByteComparisons", originalTimes.size)
                     .put("thermalAfter", power.currentThermalStatus)
-                File(context.filesDir, "preprocessor_benchmark.json").writeText(report.toString(2))
+                testOutput("preprocessor_benchmark.json").writeText(report.toString(2))
             }
         } finally {
             frames.forEach { it.recycle() }

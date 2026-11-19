@@ -1,20 +1,20 @@
 package com.paperweed.weedscanner.ml
 
+import android.graphics.Bitmap
+import android.graphics.ImageFormat
+import android.graphics.Matrix
 import android.media.Image
 import android.media.MediaCodec
 import android.media.MediaCodecInfo
 import android.media.MediaExtractor
 import android.media.MediaFormat
-import android.graphics.Bitmap
-import android.graphics.ImageFormat
-import android.graphics.Matrix
 import android.os.SystemClock
-import org.opencv.core.Core
-import org.opencv.core.CvType
-import org.opencv.core.Mat
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.roundToInt
+import org.opencv.core.Core
+import org.opencv.core.CvType
+import org.opencv.core.Mat
 
 /** Decodes forward once, sharing the nearest output buffer between detection and motion samples. */
 internal class TrackingFrameReader(videoPath: String, private val rotation: Int) : AutoCloseable {

@@ -25,14 +25,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import com.paperweed.weedscanner.R
 import com.paperweed.weedscanner.SavedRowVideo
-import com.paperweed.weedscanner.UnderVineZone
-import com.paperweed.weedscanner.underVineZoneOrNull
+import com.paperweed.weedscanner.measure.*
+import com.paperweed.weedscanner.measure.UnderVineZone
+import com.paperweed.weedscanner.measure.underVineZoneOrNull
 import com.paperweed.weedscanner.ml.ZoneFollower
-import com.paperweed.weedscanner.ui.theme.WeedMutedText
-import com.paperweed.weedscanner.ui.theme.WeedPrimary
 import com.paperweed.weedscanner.ui.theme.WeedText
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -61,28 +60,28 @@ internal fun VideoUnderVineZoneEditor(video: SavedRowVideo, onSave: (UnderVineZo
             (1..CheckFrames).map { i -> readFrame(video.filePath, durationMs * 1000L * i / (CheckFrames + 1), 160) }
         }
     }
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(AppSpace.S)) {
         val current = draft
         ExplainerText(when {
-            current == null -> "Now: whole picture, so weeds in the driving lane are counted too. Tap Set lines to count under the vines only."
-            else -> "Drag the yellow lines to the top and bottom edges of the under-vine zone. Then tap Save lines."
+            current == null -> stringResource(R.string.video_under_vine_zone_now_whole_picture_so_weeds)
+            else -> stringResource(R.string.video_under_vine_zone_drag_the_yellow_lines_to)
         })
         if (current != null) {
             Text("Frame to draw on: ${formatClock((pickedShare * durationMs).toLong())}", color = WeedText,
-                style = AppText.label, fontWeight = FontWeight.SemiBold)
+                style = AppText.sectionLabel)
             Slider(pickedShare, { pickedShare = it }, onValueChangeFinished = { loadedShare = pickedShare },
                 modifier = Modifier.testTag("under-vine-frame-slider"),
-                colors = SliderDefaults.colors(thumbColor = WeedPrimary, activeTrackColor = WeedPrimary))
-            ExplainerText("Pick a frame inside the row, not the start or end of the drive.")
+                colors = SliderDefaults.colors(thumbColor = AppLink, activeTrackColor = AppLink))
+            ExplainerText(stringResource(R.string.video_under_vine_zone_pick_a_frame_inside_the))
         }
         val bitmap = frame
         if (bitmap == null) {
-            ExplainerText("Loading a frame of this video...")
+            ExplainerText(stringResource(R.string.video_under_vine_zone_loading_a_frame_of_this))
         } else {
             val aspect = bitmap.width.toFloat() / bitmap.height
             Box(Modifier.fillMaxWidth(0.75f).align(Alignment.CenterHorizontally).aspectRatio(aspect)
                 .testTag("video-under-vine-zone")) {
-                Image(bitmap.asImageBitmap(), contentDescription = "Frame of this video",
+                Image(bitmap.asImageBitmap(), contentDescription = stringResource(R.string.video_under_vine_zone_frame_of_this_video),
                     modifier = Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
                 if (current != null) UnderVineZoneOverlay(current, editable = true, cropToFill = false,
                     sourceAspect = aspect, onZoneChange = { draft = it })
@@ -98,8 +97,8 @@ internal fun VideoUnderVineZoneEditor(video: SavedRowVideo, onSave: (UnderVineZo
         }
         val followsZone = follow?.map { it.score }?.sorted()?.let { it[it.size / 2] >= ZoneFollower.FollowVideoScore }
         if (current != null && strip.isNotEmpty()) {
-            Text("Check across the whole video", color = WeedText, style = AppText.label, fontWeight = FontWeight.SemiBold)
-            Row(Modifier.fillMaxWidth().testTag("under-vine-check-strip"), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(stringResource(R.string.video_under_vine_zone_check_across_the_whole_video), color = WeedText, style = AppText.sectionLabel)
+            Row(Modifier.fillMaxWidth().testTag("under-vine-check-strip"), horizontalArrangement = Arrangement.spacedBy(AppSpace.Xs)) {
                 strip.forEachIndexed { index, thumb ->
                     val p = follow?.getOrNull(index)?.takeIf { followsZone == true && it.score >= ZoneFollower.MinFrameScore }
                     val shown = if (p == null) current else current.copy(top = p.move(current.top), bottom = p.move(current.bottom))
@@ -114,21 +113,21 @@ internal fun VideoUnderVineZoneEditor(video: SavedRowVideo, onSave: (UnderVineZo
                 }
             }
             Text(when (followsZone) {
-                null -> "Checking whether the lines can follow the zone..."
-                true -> "The lines follow the zone as the ATV moves, as shown above. If they leave the zone in several frames, move them and save again."
-                false -> "The zone looks too similar across this video to follow, so the lines stay fixed. If the zone leaves the lines in several frames, widen them a little."
+                null -> stringResource(R.string.video_under_vine_zone_checking_whether_the_lines_can)
+                true -> stringResource(R.string.video_under_vine_zone_the_lines_follow_the_zone)
+                false -> stringResource(R.string.video_under_vine_zone_the_zone_looks_too_similar)
             }, color = WeedText, style = AppText.label, modifier = Modifier.fillMaxWidth().testTag("under-vine-follow-note"))
         }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp),
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AppSpace.S),
             verticalAlignment = Alignment.CenterVertically) {
-            if (current == null) AppPillButton("Set lines", { draft = UnderVineZone.Default },
+            if (current == null) AppPillButton(stringResource(R.string.video_under_vine_zone_set_lines), { draft = UnderVineZone.Default },
                 Modifier.testTag("set-under-vine-lines"))
-            else AppPrimaryButton("Save lines", {
+            else AppPrimaryButton(stringResource(R.string.video_under_vine_zone_save_lines), {
                 // Keep the look of the frame the lines were drawn on, so the analysis can follow the zone.
                 val drawn = frame
                 onSave(if (drawn == null) current else current.copy(referenceProfile = ZoneFollower.encode(ZoneFollower.profile(drawn))))
             }, Modifier.weight(1f).testTag("save-under-vine-lines"))
-            AppPillButton("Use whole picture", { onSave(null) }, Modifier.testTag("use-whole-picture"))
+            AppPillButton(stringResource(R.string.video_under_vine_zone_use_whole_picture), { onSave(null) }, Modifier.testTag("use-whole-picture"))
         }
     }
 }
@@ -151,9 +150,9 @@ private fun formatClock(ms: Long): String = "%d:%02d".format(ms / 60_000, (ms / 
 internal fun UnderVineLinesScreen(video: SavedRowVideo?, onBack: () -> Unit, onSave: (SavedRowVideo, UnderVineZone?) -> Unit) {
     AppScreen {
         AppBackButton(onBack)
-        AppScreenTitle("Under-vine lines", overline = "Prepare this video")
+        AppScreenTitle(stringResource(R.string.video_under_vine_lines), overline = stringResource(R.string.paper_reference_prepare_this_video))
         if (video == null) {
-            AppCard { ExplainerText("Open Video and tap Detect on a saved row video.") }
+            AppCard { ExplainerText(stringResource(R.string.video_open_video_and_tap_detect)) }
             return@AppScreen
         }
         AppCard { VideoUnderVineZoneEditor(video) { zone -> onSave(video, zone) } }

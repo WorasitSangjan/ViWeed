@@ -10,16 +10,12 @@ The detector should separate weeds into monocot and dicot classes. Later decisio
 
 ## Current Decision
 
-Start with a native Android MVP:
+Native Android app (built and running; updated 2026-11-16):
 
-- Kotlin.
-- Android Studio.
-- CameraX.
-- Recorded video capture and system video picker import.
-- Automatic phone/camera metadata capture.
-- In-app CameraX controls for zoom, focus lock, exposure adjustment, portrait recording, and under-vine overlay.
-- ONNX Runtime Mobile first, unless TensorFlow Lite becomes clearly better.
-- On-device inference.
+- Kotlin, Jetpack Compose, Android Studio.
+- Recording opens the phone's own camera app (Super Steady); the earlier in-app CameraX camera was removed. Videos can also be imported with the system video picker.
+- Automatic phone/camera metadata capture; camera tilt typed in setup, camera height from the paper reference.
+- LiteRT (TensorFlow Lite format) model, on-device; keep the export portable so iPhone can use Core ML.
 - Offline operation.
 - Monocot/dicot output.
 - Row-level reports.
@@ -31,7 +27,7 @@ Keep the model path portable so a future iPhone version can use Core ML.
 
 Repository layout (reorganised 2026-11-13; see `README.md`):
 
-- `android/`: the Android app (Gradle project; open in Android Studio), Python `tools/`, Node `scripts/`, and project notes in `android/docs/` (`PROJECT_FOLLOW_UPS.md` is the running log).
+- `android/`: the Android app (Gradle project; open in Android Studio), Python `tools/` (model/, validation/, research/), Node `scripts/`, and project notes in `android/docs/` (`PROJECT_FOLLOW_UPS.md` is the running log).
 - `ios/README.md`: plan for the future iPhone app and what it must reuse from `shared/`.
 - `shared/model/`: `MODEL_CONTRACT.md`, `labels.txt`, and the source weights `weed_yolo26s_960.pt` (every phone model is exported from it).
 - `shared/reference-data/`: herbicide label references, vineyard scenarios and guidance JSON. Packaged into the Android app from here. Review-fingerprinted: never edit reviewed wording by hand (the catalog then refuses to load).
@@ -43,9 +39,9 @@ Repository layout (reorganised 2026-11-13; see `README.md`):
 
 ## Current Workspace State
 
-As of 2026-11-13:
+As of 2026-11-16:
 
-- The Android app (ViWeed) is built and runs on the user's phone: YOLO26s detector (LiteRT), tracking and counting, area, experimental motion-height volume, under-vine zone lines, SQLite storage, label-based herbicide references.
+- The Android app (ViWeed) is built and runs on the user's phone: YOLO26s detector (LiteRT), tracking and counting, area, experimental motion-height volume, under-vine zone lines, Room database storage, label-based herbicide references (checked against EPA labels and CDMS).
 - The trained checkpoint is `shared/model/weed_yolo26s_960.pt`; its training runs are in `data/training_runs/`.
 - Build with `android/gradlew` using Android Studio's JBR as JAVA_HOME. Python tools use `android/.model-export-venv` (rebuild from `android/tools/requirements.txt`).
 - Keep `data/` and `research/` out of git; keep shared files in `shared/`, not copied into a platform folder.
@@ -54,10 +50,12 @@ Check again before acting, because the user may add files later.
 
 ## How To Proceed
 
+Steps 1-10 are done (the model ships as LiteRT, not ONNX); this list is the original plan, kept for order.
+
 1. Find or ask for the trained YOLO26 model checkpoint.
-2. Export the model to ONNX.
+2. Export the model for the phone (now LiteRT via `android/tools/model/export_mobile_candidate.py`).
 3. Fill in `shared/model/MODEL_CONTRACT.md`.
-4. Validate the ONNX model on desktop with fixed sample images.
+4. Validate the phone model on desktop with fixed sample images.
 5. Create the Android app under `android/`.
 6. Build the operation mode selector first: Record video, Import video, and Live detect.
 7. Build recorded-video capture/import.
@@ -97,6 +95,14 @@ Defer:
 Treatment recommendations should move from "deferred" to "included" only when a verified product/rate database is available.
 
 ## Engineering Rules
+
+- App code map: `android/app/README.md` (folders data/, reference/, guidance/, measure/, capture/, ml/, ui/). Saves go
+  through `data/ViWeedStorage` (Room database viweed.db), settings through `data/AppSettings`, reference files through
+  `reference/ReferenceData`; screens never read files or the database directly.
+- Screen styling follows `DESIGN.md` and `ui/AppStyle.kt` (VisualStandardsTest enforces it). Text shown to users is
+  simple, short and plain; every shown fact has a source link.
+- Reference files in `shared/reference-data` are fingerprinted; reseal only after a source check
+  (`android/scripts/seal-*.mjs`).
 
 - Keep Android and future iPhone behavior aligned through the model contract.
 - Do not assume a single universal camera frame; use device camera metadata and user-entered height/tilt calibration.

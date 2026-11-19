@@ -1,6 +1,5 @@
 package com.paperweed.weedscanner.ui
 
-import com.paperweed.weedscanner.ui.theme.WeedSelectedContainer
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
@@ -15,13 +14,13 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -30,33 +29,40 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
-import com.paperweed.weedscanner.CameraStatus
 import com.paperweed.weedscanner.AnalysisResult
 import com.paperweed.weedscanner.AnalysisState
-import com.paperweed.weedscanner.RowMetadata
-import com.paperweed.weedscanner.ScanQuality
-import com.paperweed.weedscanner.GrowerContext
-import com.paperweed.weedscanner.GpsRefreshResult
-import com.paperweed.weedscanner.ui.theme.WeedBackground
-import com.paperweed.weedscanner.ui.theme.WeedMutedText
-import com.paperweed.weedscanner.ui.theme.WeedPrimary
-import com.paperweed.weedscanner.ui.theme.WeedSurface
-import com.paperweed.weedscanner.SavedAnalysisRecord
-import com.paperweed.weedscanner.SavedRowVideo
+import com.paperweed.weedscanner.CameraStatus
 import com.paperweed.weedscanner.CoarseLocationPermission
 import com.paperweed.weedscanner.FineLocationPermission
 import com.paperweed.weedscanner.PostNotificationsPermission
 import com.paperweed.weedscanner.ReadExternalStoragePermission
 import com.paperweed.weedscanner.ReadMediaVideoPermission
+import com.paperweed.weedscanner.ResultNavigationRequest
+import com.paperweed.weedscanner.RowMetadata
+import com.paperweed.weedscanner.SavedAnalysisRecord
+import com.paperweed.weedscanner.SavedRowVideo
+import com.paperweed.weedscanner.ScanQuality
+import com.paperweed.weedscanner.capture.*
+import com.paperweed.weedscanner.capture.GpsRefreshResult
+import com.paperweed.weedscanner.guidance.*
+import com.paperweed.weedscanner.guidance.GrowerContext
+import com.paperweed.weedscanner.measure.*
+import com.paperweed.weedscanner.ui.theme.WeedBackground
+import com.paperweed.weedscanner.ui.theme.WeedPrimary
+import com.paperweed.weedscanner.ui.theme.WeedSelectedContainer
+import com.paperweed.weedscanner.ui.theme.WeedSurface
 
 internal enum class AppTab {
     Setup,
@@ -123,6 +129,7 @@ fun WeedScannerApp(
     savedAnalyses: List<SavedAnalysisRecord>,
     analysisState: AnalysisState,
     historyNavigationRequest: Long,
+    resultNavigationRequest: ResultNavigationRequest? = null,
     onRowMetadataChange: (RowMetadata) -> Unit,
     onCheckPhoneCamera: (RowMetadata, (RowMetadata) -> Unit) -> Unit,
     onRefreshGps: ((GpsRefreshResult) -> Unit) -> Unit,
@@ -135,25 +142,42 @@ fun WeedScannerApp(
     onOpenAnalysisRecord: (SavedAnalysisRecord) -> Unit,
     onDeleteAnalysisRecord: (SavedAnalysisRecord) -> Unit,
     onAnalyzeVideo: (SavedRowVideo, ScanQuality) -> Unit,
+    onStopAnalysis: () -> Unit = {},
     onSaveVideoSetup: (SavedRowVideo) -> Unit,
     onDeleteVideo: (SavedRowVideo) -> Unit,
     onImportVideo: (Uri) -> Unit,
     onSaveGrowerContext: (SavedAnalysisRecord, GrowerContext) -> Boolean = { _, _ -> false },
     onSaveCoverTarget: (SavedAnalysisRecord, Double?) -> Boolean = { _, _ -> false },
-    onUnderVineZoneChange: (com.paperweed.weedscanner.UnderVineZone?) -> Unit = {},
+    onUnderVineZoneChange: (com.paperweed.weedscanner.measure.UnderVineZone?) -> Unit = {},
 ) {
     val context = LocalContext.current
-    var selectedTab by remember { mutableStateOf(AppTab.Setup) }
+    // Page state is saveable: when Android closes ViWeed in the background, it reopens on the same page.
+    var selectedTab by rememberSaveable { mutableStateOf(AppTab.Setup) }
     var selectedAnalysisVideo by remember { mutableStateOf<SavedRowVideo?>(null) }
     var editingVideoSetup by remember { mutableStateOf<SavedRowVideo?>(null) }
     // Where Edit setup returns to for a saved video (Detection setup, or the paper page that opened it).
-    var videoSetupReturnTab by remember { mutableStateOf(AppTab.ScanSetup) }
-    var setupScrollToPhoneModel by remember { mutableStateOf(false) }
-    var selectedScanQuality by remember { mutableStateOf(ScanQuality.Standard) }
-    var growerContextRecordId by remember { mutableStateOf<Long?>(null) }
+    var videoSetupReturnTab by rememberSaveable { mutableStateOf(AppTab.ScanSetup) }
+    var setupScrollToPhoneModel by rememberSaveable { mutableStateOf(false) }
+    var selectedScanQuality by rememberSaveable { mutableStateOf(ScanQuality.Standard) }
+    var growerContextRecordId by rememberSaveable { mutableStateOf<Long?>(null) }
+    // Videos and results are kept by id and found again in the saved lists after a restart.
+    var selectedVideoId by rememberSaveable { mutableStateOf<Long?>(null) }
+    var editingVideoId by rememberSaveable { mutableStateOf<Long?>(null) }
+    var openedAnalysisId by rememberSaveable { mutableStateOf<Long?>(null) }
+    LaunchedEffect(selectedAnalysisVideo) { selectedAnalysisVideo?.let { selectedVideoId = it.id } }
+    LaunchedEffect(editingVideoSetup) { editingVideoSetup?.let { editingVideoId = it.id } }
+    LaunchedEffect(analysisState.selectedAnalysisId) { analysisState.selectedAnalysisId?.let { openedAnalysisId = it } }
+    LaunchedEffect(savedVideos, savedAnalyses) {
+        if (selectedAnalysisVideo == null) selectedAnalysisVideo = selectedVideoId?.let { id -> findVideo(id, savedVideos, savedAnalyses) }
+        if (editingVideoSetup == null) editingVideoSetup = editingVideoId?.let { id -> savedVideos.firstOrNull { it.id == id } }
+        // A fresh start shows no result; reopen the one that was on screen (unedited answers are not kept).
+        if (analysisState == AnalysisState()) {
+            savedAnalyses.firstOrNull { it.id == openedAnalysisId }?.let(onOpenAnalysisRecord)
+        }
+    }
     val currentAnalysisRecord = savedAnalyses.firstOrNull { it.id == analysisState.selectedAnalysisId }
         ?.takeIf { it.sourceVideoId == selectedAnalysisVideo?.id }
-    var activeScanMode by remember { mutableStateOf<ScanMode?>(null) }
+    var activeScanMode by rememberSaveable { mutableStateOf<ScanMode?>(null) }
     var pendingGpsRefresh by remember { mutableStateOf<((GpsRefreshResult) -> Unit)?>(null) }
     var hasLocationPermission by remember {
         mutableStateOf(
@@ -201,6 +225,19 @@ fun WeedScannerApp(
             selectedTab = AppTab.History
         }
     }
+    // Tapped "Detection finished": open that result once it is in the saved list.
+    var handledResultRequest by rememberSaveable { mutableStateOf(0L) }
+    LaunchedEffect(resultNavigationRequest, savedAnalyses) {
+        val request = resultNavigationRequest ?: return@LaunchedEffect
+        if (request.requestedAtMillis == handledResultRequest) return@LaunchedEffect
+        val record = savedAnalyses.firstOrNull { it.id == request.analysisId } ?: return@LaunchedEffect
+        handledResultRequest = request.requestedAtMillis
+        editingVideoSetup = null
+        editingVideoId = null
+        selectedAnalysisVideo = record.sourceVideo()
+        onOpenAnalysisRecord(record)
+        selectedTab = AppTab.AnalysisResult
+    }
     LaunchedEffect(historyNavigationRequest) {
         if (historyNavigationRequest > 0L) {
             selectedTab = AppTab.History
@@ -222,6 +259,7 @@ fun WeedScannerApp(
                     AppTab.Setup -> SetupScreen(
                         onOpenMountingSetup = {
                             editingVideoSetup = null
+                            editingVideoId = null
                             selectedTab = AppTab.MountingSetup
                         },
                     )
@@ -236,6 +274,7 @@ fun WeedScannerApp(
                         onBackToSetup = {
                             selectedTab = if (editingVideoSetup == null) AppTab.Setup else videoSetupReturnTab
                             editingVideoSetup = null
+                            editingVideoId = null
                         },
                         onOpenCameraSettings = {
                             val video = editingVideoSetup
@@ -245,6 +284,7 @@ fun WeedScannerApp(
                                 onSaveVideoSetup(video)
                                 selectedAnalysisVideo = video
                                 editingVideoSetup = null
+                                editingVideoId = null
                                 selectedTab = videoSetupReturnTab
                             }
                         },
@@ -292,7 +332,7 @@ fun WeedScannerApp(
                         onBackToMethods = { activeScanMode = null },
                         onOpenPhoneCamera = onOpenPhoneCamera,
                     )
- 
+
                     AppTab.History -> HistoryScreen(
                         savedVideos = savedVideos,
                         onOpenVideo = onOpenVideo,
@@ -358,17 +398,13 @@ fun WeedScannerApp(
                         analysisState = analysisState,
                         onBackToSetup = { selectedTab = AppTab.ScanSetup },
                         onContinueToAnalysis = { selectedTab = AppTab.AnalysisResult },
+                        onStopAnalysis = onStopAnalysis,
                     )
 
                     AppTab.Analysis -> AnalysisScreen(
                         savedAnalyses = savedAnalyses,
                         onOpenAnalysisRecord = { record ->
-                            selectedAnalysisVideo = SavedRowVideo(
-                                id = record.sourceVideoId,
-                                filePath = record.sourceVideoPath,
-                                metadata = record.metadata,
-                                durationSeconds = record.sourceVideoDurationSeconds,
-                            )
+                            selectedAnalysisVideo = record.sourceVideo()
                             onOpenAnalysisRecord(record)
                             selectedTab = AppTab.AnalysisResult
                         },
@@ -417,6 +453,7 @@ fun WeedScannerApp(
                 selectedTab = selectedTab,
                 onSelect = { tab ->
                     editingVideoSetup = null
+                    editingVideoId = null
                     selectedTab = tab
                     if (tab == AppTab.Scan) activeScanMode = null
                 },
@@ -435,20 +472,22 @@ internal fun BottomTabs(
             .fillMaxWidth()
             .background(WeedSurface)
             .navigationBarsPadding()
-            .padding(horizontal = 4.dp, vertical = 8.dp),
+            .padding(horizontal = AppSpace.Xs, vertical = AppSpace.S),
     ) {
         val tabs = listOf("Setup" to AppTab.Setup, "Capture" to AppTab.Scan,
             "Video" to AppTab.History, "Analysis" to AppTab.Analysis)
         val activeTab = when (selectedTab) {
             AppTab.MountingSetup, AppTab.CameraSettings -> AppTab.Setup
             AppTab.AnalysisResult, AppTab.GrowerQuestions, AppTab.FieldGuidance -> AppTab.Analysis
+            // Detection setup and its sub-pages start from a saved video, so they belong to the Video tab.
+            AppTab.ScanSetup, AppTab.PaperReference, AppTab.UnderVineLines, AppTab.ScanningVideo -> AppTab.History
             else -> selectedTab
         }
         val rows = if (maxWidth < 360.dp && LocalDensity.current.fontScale > 1.15f) tabs.chunked(2)
-            else listOf(tabs)
+        else listOf(tabs)
         Column {
             rows.forEach { row ->
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AppSpace.Xxs)) {
                     row.forEach { (label, tab) ->
                         TabButton(label, activeTab == tab, Modifier.weight(1f)) { onSelect(tab) }
                     }
@@ -466,16 +505,27 @@ private fun TabButton(
     onClick: () -> Unit,
 ) {
     TextButton(
-        modifier = modifier,
+        modifier = modifier.heightIn(min = AppSpace.MinTouch)
+            .semantics { this.selected = selected; role = Role.Tab },
         onClick = onClick,
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(AppSpace.CardRadius),
         colors = ButtonDefaults.textButtonColors(
             containerColor = if (selected) WeedSelectedContainer else Color.Transparent,
-            contentColor = if (selected) WeedPrimary else WeedMutedText,
+            contentColor = if (selected) WeedPrimary else AppMuted,
         ),
-        contentPadding = PaddingValues(vertical = 12.dp),
+        contentPadding = PaddingValues(vertical = AppSpace.M),
     ) {
-        Text(text = label, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelLarge,
-            maxLines = 1, softWrap = false)
+        Text(text = label, style = AppText.button, maxLines = 1, softWrap = false)
     }
 }
+
+/** The video of a saved analysis, as the result pages show it (the video file itself may have been deleted). */
+private fun SavedAnalysisRecord.sourceVideo() = SavedRowVideo(
+    id = sourceVideoId,
+    filePath = sourceVideoPath,
+    metadata = metadata,
+    durationSeconds = sourceVideoDurationSeconds,
+)
+
+private fun findVideo(id: Long, videos: List<SavedRowVideo>, analyses: List<SavedAnalysisRecord>): SavedRowVideo? =
+    videos.firstOrNull { it.id == id } ?: analyses.firstOrNull { it.sourceVideoId == id }?.sourceVideo()

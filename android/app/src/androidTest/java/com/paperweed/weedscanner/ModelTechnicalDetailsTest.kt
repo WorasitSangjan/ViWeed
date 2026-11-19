@@ -32,11 +32,11 @@ import androidx.compose.ui.unit.dp
 import androidx.test.platform.app.InstrumentationRegistry
 import com.paperweed.weedscanner.ui.ModelTechnicalDetailsSection
 import com.paperweed.weedscanner.ui.theme.WeedScannerTheme
+import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Rule
 import org.junit.Test
-import java.io.File
 
 class ModelTechnicalDetailsTest {
     @get:Rule val compose = createComposeRule()
@@ -98,7 +98,7 @@ class ModelTechnicalDetailsTest {
     private fun screenshot(position: String, width: Int, font: Float) {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val bitmap = compose.onNodeWithTag("details").captureToImage().asAndroidBitmap()
-        File(context.cacheDir, "model_details_${width}_${(font * 100).toInt()}_$position.png").outputStream().use {
+        testOutput("model_details_${width}_${(font * 100).toInt()}_$position.png").outputStream().use {
             bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
         }
     }

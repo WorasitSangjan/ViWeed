@@ -1,5 +1,7 @@
 package com.paperweed.weedscanner
 
+import com.paperweed.weedscanner.guidance.*
+import com.paperweed.weedscanner.measure.*
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -8,9 +10,9 @@ class CoverTargetTest {
         areaM2 = area, volumeCm3 = 600_000, framesScanned = 20, videoDurationSeconds = 10,
         avgDetectionsPerFrame = 1f, countingMethod = "unchanged", scanQuality = "Standard", samplingRate = "5 fps",
         annotatedVideoPath = null, confidenceThreshold = 0.1f, modelInput = "input", modelOutput = "output",
-        treatment = TreatmentRecommendation("mixed", "Not classified", weedCanopyAreaM2 = area,
+        treatment = TreatmentRecommendation("mixed", weedCanopyAreaM2 = area,
             surveyedGroundAreaM2 = ground, category = "Saved", outputWording = "Saved", activeIngredients = emptyList(),
-            safetyGate = "Saved", globalSafetyNote = "Saved"))
+            safetyGate = "Saved"))
 
     @Test fun targetIsOptionalAndNeverDefaultsToTenOrZero() {
         for (target in listOf(null, -1.0, 100.1, Double.NaN, Double.POSITIVE_INFINITY)) {

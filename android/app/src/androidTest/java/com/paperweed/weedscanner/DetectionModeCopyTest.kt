@@ -37,6 +37,7 @@ class DetectionModeCopyTest {
     @get:Rule val compose = createComposeRule()
 
     @Test fun namesAndSelectionsAtNormalSize() = checkModes(414, 1f)
+
     @Test fun namesAndSelectionsAtSmallSizeWithLargeText() = checkModes(320, 1.5f)
 
     private fun checkModes(width: Int, font: Float) {
@@ -61,6 +62,8 @@ class DetectionModeCopyTest {
                 }
             }
         }
+        // Detection setup has two pages since 2026-11; the mode choice is on page 2.
+        compose.onNodeWithText("Next: Detection mode").performScrollTo().performClick()
         compose.onNodeWithText("Detection mode").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Choose detection quality").assertDoesNotExist()
         checkText()
@@ -95,7 +98,7 @@ class DetectionModeCopyTest {
 
     private fun screenshot(name: String) {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        File(context.cacheDir, name).outputStream().use {
+        testOutput(name).outputStream().use {
             compose.onNodeWithTag("mode_page").captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it)
         }
     }

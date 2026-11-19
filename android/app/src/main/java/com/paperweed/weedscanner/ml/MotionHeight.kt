@@ -1,17 +1,18 @@
 package com.paperweed.weedscanner.ml
 
-import org.opencv.calib3d.Calib3d
-import org.opencv.core.CvType
-import org.opencv.core.Mat
-import org.opencv.core.MatOfPoint2f
-import org.opencv.core.Point
-import org.opencv.video.DISOpticalFlow
+import com.paperweed.weedscanner.reference.*
 import kotlin.math.abs
 import kotlin.math.floor
 import kotlin.math.hypot
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
+import org.opencv.calib3d.Calib3d
+import org.opencv.core.CvType
+import org.opencv.core.Mat
+import org.opencv.core.MatOfPoint2f
+import org.opencv.core.Point
+import org.opencv.video.DISOpticalFlow
 
 /**
  * Weed height from the ATV's own motion (plane + parallax), ported from tools/parallax_height_research.py.
@@ -26,7 +27,7 @@ import kotlin.math.roundToInt
  */
 internal object MotionHeight {
     val GapsUs = longArrayOf(33_000L, 50_000L, 67_000L, 83_000L)
-    private const val MinGroundShiftPx = 5.0     // about 20 px at full resolution: ATV nearly stopped below this
+    private const val MinGroundShiftPx = 5.0 // about 20 px at full resolution: ATV nearly stopped below this
     private const val MaxForwardBackwardPx = 1.0 // as tested at quarter size (tools/parallax_height_research.py)
     private const val MinInlierShare = 0.2
     private const val RansacThresholdPx = 1.0

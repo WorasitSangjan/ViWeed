@@ -1,5 +1,7 @@
 package com.paperweed.weedscanner
 
+import com.paperweed.weedscanner.guidance.*
+import com.paperweed.weedscanner.measure.*
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -8,11 +10,9 @@ class GuidanceSentencePatternsTest {
         category = "Saved category", outputWording = "Saved wording", activeIngredients = emptyList(),
         safetyGate = "Saved safety check")
     private fun result(grass: Double? = 1.0, broadleaf: Double? = 3.0): AnalysisResult {
-        val treatment = TreatmentRecommendation("mixed", "Not classified", weedCanopyAreaM2 = 4.0,
+        val treatment = TreatmentRecommendation("mixed", weedCanopyAreaM2 = 4.0,
             surveyedGroundAreaM2 = 100.0, category = "Saved category", outputWording = "Saved wording",
-            activeIngredients = listOf("unchanged ingredient"), safetyGate = "Saved safety check",
-            globalSafetyNote = "Saved disclaimer", typeBreakdown = listOf(
-                group("Monocot (grass) weeds", grass), group("Dicot (broadleaf) weeds", broadleaf)))
+            activeIngredients = listOf("unchanged ingredient"), safetyGate = "Saved safety check", typeBreakdown = listOf(group("Monocot (grass) weeds", grass), group("Dicot (broadleaf) weeds", broadleaf)))
         return AnalysisResult(100, 70, 30, areaM2 = 4.0, volumeCm3 = 600_000,
             volumeMethod = "Estimated area times assumed weed height (not measured)",
             framesScanned = 100, videoDurationSeconds = 20, avgDetectionsPerFrame = 1f,
@@ -22,11 +22,11 @@ class GuidanceSentencePatternsTest {
     }
 
     @Test fun groupVolumesSplitTheSavedTotalByAreaTimesClassHeight() {
-        // 1 m2 monocot at 16 cm and 3 m2 dicot at 13 cm weigh 160,000 and 390,000; the saved 600,000 cm3 total
-        // splits 174,545 and 425,455, which add back to the total exactly.
+        // Old assumed heights (volumeCm3ForArea): dicot 16 cm, monocot 13 cm. 1 m2 monocot and 3 m2 dicot weigh
+        // 130,000 and 480,000; the saved 600,000 cm3 total splits 127,869 and 472,131, which add back to the total.
         val volumes = result().measurementSentences(MeasurementUnits.Metric).groupVolumes
-        assertEquals(listOf(ResultMeasurement("Monocot weed volume", MeasurementUnits.Metric.volume(174_545)),
-            ResultMeasurement("Dicot weed volume", MeasurementUnits.Metric.volume(425_455))), volumes)
+        assertEquals(listOf(ResultMeasurement("Monocot weed volume", MeasurementUnits.Metric.volume(127_869)),
+            ResultMeasurement("Dicot weed volume", MeasurementUnits.Metric.volume(472_131))), volumes)
         assertTrue(result().copy(volumeCm3 = null).measurementSentences(MeasurementUnits.Metric).groupVolumes.isEmpty())
     }
 
@@ -84,8 +84,7 @@ class GuidanceSentencePatternsTest {
                 .any { it.startsWith("Grass-type weed area:") })
         }
         val original = result()
-        val duplicate = original.copy(treatment = original.treatment!!.copy(
-            typeBreakdown = original.treatment.typeBreakdown + group("Monocot (grass) weeds", 1.0)))
+        val duplicate = original.copy(treatment = original.treatment!!.copy(typeBreakdown = original.treatment.typeBreakdown + group("Monocot (grass) weeds", 1.0)))
         assertFalse(duplicate.measurementSentences(MeasurementUnits.US).area.any { it.startsWith("Grass-type weed area:") })
         val stale = original.copy(treatment = original.treatment.copy(weedProfile = "monocot"))
         assertFalse(stale.measurementSentences(MeasurementUnits.US).area.any { it.startsWith("Grass-type weed area:") })
@@ -260,5 +259,4 @@ class GuidanceSentencePatternsTest {
 
     private fun conditions(age: VineAge) = GrowerContext(age, VineGrowthStage.BeforeBudbreak,
         HarvestExpectation.Unknown, 1000)
-
 }

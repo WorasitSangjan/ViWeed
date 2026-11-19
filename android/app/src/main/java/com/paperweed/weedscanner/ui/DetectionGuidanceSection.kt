@@ -1,9 +1,8 @@
 package com.paperweed.weedscanner.ui
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,29 +14,31 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.ui.Modifier
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -47,31 +48,32 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.paperweed.weedscanner.AnalysisResult
 import com.paperweed.weedscanner.R
-import com.paperweed.weedscanner.ResultText
-import com.paperweed.weedscanner.ResultWording
-import com.paperweed.weedscanner.CompositionBasis
-import com.paperweed.weedscanner.WeedComposition
-import com.paperweed.weedscanner.weedComposition
-import com.paperweed.weedscanner.detectionGuidanceEvidence
-import com.paperweed.weedscanner.detectionHeadline
-import com.paperweed.weedscanner.weedsPer100Area
-import com.paperweed.weedscanner.measurementSentences
-import com.paperweed.weedscanner.areaUnavailableExplanation
-import com.paperweed.weedscanner.areaLowerBound
-import com.paperweed.weedscanner.ui.theme.WeedError
-import com.paperweed.weedscanner.ui.theme.WeedMutedText
-import com.paperweed.weedscanner.ui.theme.WeedText
-import com.paperweed.weedscanner.ui.theme.WeedOutlineVariant
-import com.paperweed.weedscanner.ui.theme.WeedDetectionResultsContainer
-import com.paperweed.weedscanner.ui.theme.WeedCompositionGrass
+import com.paperweed.weedscanner.guidance.*
+import com.paperweed.weedscanner.guidance.CompositionBasis
+import com.paperweed.weedscanner.guidance.ResultText
+import com.paperweed.weedscanner.guidance.ResultWording
+import com.paperweed.weedscanner.guidance.WeedComposition
+import com.paperweed.weedscanner.guidance.areaLowerBound
+import com.paperweed.weedscanner.guidance.detectionGuidanceEvidence
+import com.paperweed.weedscanner.guidance.detectionHeadline
+import com.paperweed.weedscanner.guidance.measurementSentences
+import com.paperweed.weedscanner.guidance.weedComposition
+import com.paperweed.weedscanner.guidance.weedsPer100Area
+import com.paperweed.weedscanner.measure.*
+import com.paperweed.weedscanner.measure.areaUnavailableExplanation
+import com.paperweed.weedscanner.reference.*
 import com.paperweed.weedscanner.ui.theme.WeedCompositionBroadleaf
-import com.paperweed.weedscanner.ui.theme.WeedPrimary
+import com.paperweed.weedscanner.ui.theme.WeedCompositionGrass
+import com.paperweed.weedscanner.ui.theme.WeedDetectionResultsContainer
+import com.paperweed.weedscanner.ui.theme.WeedError
+import com.paperweed.weedscanner.ui.theme.WeedOutlineVariant
 import com.paperweed.weedscanner.ui.theme.WeedSelectedContainer
 import com.paperweed.weedscanner.ui.theme.WeedSurface
+import com.paperweed.weedscanner.ui.theme.WeedText
 
 // Tight inside a group, generous between groups; hairlines carry the separation, not nested containers.
-private val RowGap = 2.dp
-private val GroupGap = 12.dp
+private val RowGap = AppSpace.Xxs
+private val GroupGap = AppSpace.M
 
 @Composable
 internal fun DetectionGuidanceSection(result: AnalysisResult, modifier: Modifier = Modifier,
@@ -91,21 +93,20 @@ internal fun DetectionGuidanceSection(result: AnalysisResult, modifier: Modifier
     val weedDensity = remember(result, units) { result.weedsPer100Area(units) }
     val areaNotCalculated = evidence.countsConsistent && areaValue == null && groundValue == null &&
         sentences.coverPercent == null
-    Column(modifier.testTag("detection-guidance-basis"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(modifier.testTag("detection-guidance-basis"), verticalArrangement = Arrangement.spacedBy(AppSpace.M)) {
         Column(Modifier.fillMaxWidth().testTag("preliminary-detection-summary")
             .background(WeedDetectionResultsContainer, RoundedCornerShape(AppSpace.CardRadius)).padding(AppSpace.L),
             verticalArrangement = Arrangement.spacedBy(GroupGap)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(horizontalArrangement = Arrangement.spacedBy(AppSpace.S), verticalAlignment = Alignment.CenterVertically) {
                 Icon(painterResource(R.drawable.ic_treatment_recommendation), contentDescription = null,
-                    tint = Color.Unspecified, modifier = Modifier.size(24.dp))
-                Text("Detection results", Modifier.semantics { heading() }, style = AppText.blockTitle,
-                    fontWeight = FontWeight.Bold, color = WeedText)
+                    tint = Color.Unspecified, modifier = Modifier.size(AppSpace.Icon))
+                Text(stringResource(R.string.detection_guidance_detection_results), Modifier.semantics { heading() }, style = AppText.blockTitle, color = WeedText)
             }
             // The four figures a grower looks for first. Every value here is an estimate from the video.
-            Column(Modifier.testTag("key-figures"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(ResultWording.text(ResultText.KeyFiguresHeading), color = WeedMutedText,
-                    style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.testTag("key-figures"), verticalArrangement = Arrangement.spacedBy(AppSpace.S)) {
+                Text(ResultWording.text(ResultText.KeyFiguresHeading), color = AppMuted,
+                    style = AppText.sectionLabel)
+                Row(horizontalArrangement = Arrangement.spacedBy(AppSpace.S)) {
                     KeyFigureTile(ResultWording.text(ResultText.TotalCountLabel),
                         if (evidence.countsConsistent) result.weedCount.toString() else null, evidence.summary, Modifier.weight(1f))
                     KeyFigureTile(ResultWording.text(ResultText.GroundCoverLabel),
@@ -113,7 +114,7 @@ internal fun DetectionGuidanceSection(result: AnalysisResult, modifier: Modifier
                         if (!evidence.countsConsistent) evidence.summary else areaProblem ?: ResultWording.text(ResultText.GroundMissing),
                         Modifier.weight(1f))
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(AppSpace.S)) {
                     KeyFigureTile(ResultWording.text(ResultText.WeedAreaShortLabel), areaValue,
                         if (!evidence.countsConsistent) evidence.summary else areaProblem ?: ResultWording.text(ResultText.AreaMissing),
                         Modifier.weight(1f))
@@ -135,7 +136,7 @@ internal fun DetectionGuidanceSection(result: AnalysisResult, modifier: Modifier
                     weedDensity?.let { ExplainerText(it, Modifier.testTag("weed-density")) }
                     // Same monocot/dicot split as the counts above, shown as a share, so it belongs to this card.
                     if (evidence.countsConsistent && composition != null) {
-                        Column(Modifier.padding(top = 8.dp)) { WeedCompositionSection(composition) }
+                        Column(Modifier.padding(top = AppSpace.S)) { WeedCompositionSection(composition) }
                     }
                 }
                 ResultCard(2, ResultText.AreaSubsection, Modifier.testTag("measurement-area")) {
@@ -153,9 +154,8 @@ internal fun DetectionGuidanceSection(result: AnalysisResult, modifier: Modifier
                         listOf(ResultText.GrassAreaLabel, ResultText.BroadleafAreaLabel).forEach { key ->
                             val label = ResultWording.text(key)
                             val value = sentences.groupValues.singleOrNull { it.label == label }?.value
-                            ResultValueRow(label, value ?: unavailable, unavailableExplanation = if (value != null) null else
-                                if (!evidence.countsConsistent) evidence.summary else
-                                    areaProblem ?: ResultWording.text(ResultText.GroupAreaMissing))
+                            ResultValueRow(label, value ?: unavailable, unavailableExplanation = if (value != null) null else if (!evidence.countsConsistent) evidence.summary else
+                                areaProblem ?: ResultWording.text(ResultText.GroupAreaMissing))
                         }
                         if (sentences.coverPercent != null) ExplainerText(ResultWording.text(ResultText.CoverBasis))
                     }
@@ -164,9 +164,8 @@ internal fun DetectionGuidanceSection(result: AnalysisResult, modifier: Modifier
                 if (sentences.groupVolumes.isNotEmpty()) ResultCard(3, ResultText.VolumeSubsection,
                     Modifier.testTag("measurement-volume")) {
                     sentences.groupVolumes.forEach { ResultValueRow(it.label, it.value) }
-                    ExplainerText(ResultWording.text(
-                        if (result.volumeMethod.contains("assumed", ignoreCase = true)) ResultText.VolumeTileAssumed
-                        else ResultText.VolumeTileUnconfirmed), Modifier.testTag("preliminary-volume-basis"))
+                    ExplainerText(ResultWording.text(if (result.volumeMethod.contains("assumed", ignoreCase = true)) ResultText.VolumeTileAssumed
+                    else ResultText.VolumeTileUnconfirmed), Modifier.testTag("preliminary-volume-basis"))
                 }
                 ResultCard(if (sentences.groupVolumes.isNotEmpty()) 4 else 3, ResultText.TakeawayHeading,
                     Modifier.testTag("measurement-limit")) {
@@ -177,33 +176,32 @@ internal fun DetectionGuidanceSection(result: AnalysisResult, modifier: Modifier
         }
         if (evidence.countsConsistent && !evidence.savedCategoryMatches) Text(
             ResultWording.text(ResultText.CategoryMismatch),
-            modifier = Modifier.padding(horizontal = 16.dp),
-            color = WeedError, style = MaterialTheme.typography.bodyMedium)
+            modifier = Modifier.padding(horizontal = AppSpace.L),
+            color = WeedError, style = AppText.body)
     }
 }
 
 // A missing figure reads "Unavailable" and, like the result rows, opens its own reason when tapped.
 @Composable
 private fun KeyFigureTile(label: String, value: String?, unavailableReason: String?, modifier: Modifier = Modifier) {
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(AppSpace.CardRadius)
     var showReason by remember(label, value, unavailableReason) { mutableStateOf(false) }
-    Column(modifier.background(WeedSurface, shape).border(1.dp, WeedOutlineVariant, shape).padding(10.dp)
-        .testTag("result-value-$label"), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(label, color = WeedMutedText, style = MaterialTheme.typography.bodySmall)
+    Column(modifier.background(WeedSurface, shape).border(1.dp, WeedOutlineVariant, shape).padding(AppSpace.M)
+        .testTag("result-value-$label"), verticalArrangement = Arrangement.spacedBy(AppSpace.Xxs)) {
+        Text(label, color = AppMuted, style = AppText.label)
         if (value != null) Text(value, color = WeedText,
             style = AppText.itemTitle.copy(fontFeatureSettings = "tnum"))
         else {
             val action = if (unavailableReason == null) Modifier else Modifier
                 .semantics { stateDescription = if (showReason) "Expanded" else "Collapsed" }
-                .clickable(role = Role.Button, onClickLabel = ResultWording.text(
-                    if (showReason) ResultText.HideUnavailableReason else ResultText.ShowUnavailableReason, "label" to label)) {
+                .clickable(role = Role.Button, onClickLabel = ResultWording.text(if (showReason) ResultText.HideUnavailableReason else ResultText.ShowUnavailableReason, "label" to label)) {
                     showReason = !showReason
-                }.padding(vertical = 8.dp)
+                }.padding(vertical = AppSpace.S)
             Text(ResultWording.text(ResultText.UnavailableLabel), action, color = WeedError,
                 textDecoration = TextDecoration.Underline, style = AppText.body)
             if (showReason && unavailableReason != null) Text(unavailableReason,
                 Modifier.testTag("result-unavailable-reason-$label").semantics { liveRegion = LiveRegionMode.Polite },
-                color = WeedError, style = MaterialTheme.typography.bodySmall)
+                color = WeedError, style = AppText.label)
         }
     }
 }
@@ -215,12 +213,12 @@ private fun ResultCard(number: Int, title: ResultText, modifier: Modifier = Modi
 
 @Composable
 internal fun NumberedResultCard(number: Int, title: String, modifier: Modifier = Modifier,
-    accent: Color = WeedPrimary, badge: Color = WeedSelectedContainer, gap: Dp = RowGap,
+    accent: Color = AppLink, badge: Color = WeedSelectedContainer, gap: Dp = RowGap,
     content: @Composable () -> Unit) {
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(AppSpace.CardRadius)
     Column(modifier.fillMaxWidth().background(WeedSurface, shape).border(1.dp, WeedOutlineVariant, shape)
-        .padding(horizontal = 14.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(gap)) {
-        Row(Modifier.padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp),
+        .padding(horizontal = AppSpace.CardInset, vertical = AppSpace.M), verticalArrangement = Arrangement.spacedBy(gap)) {
+        Row(Modifier.padding(bottom = AppSpace.Xs), horizontalArrangement = Arrangement.spacedBy(AppSpace.S),
             verticalAlignment = Alignment.CenterVertically) {
             AppNumberBadge(number, accent, badge)
             // Titles are always black; the accent colour marks only the badge, links and buttons.
@@ -233,11 +231,11 @@ internal fun NumberedResultCard(number: Int, title: String, modifier: Modifier =
 // One role for every sentence that explains a result: small, muted and plain (not italic, 2026-11-14), set directly
 // under what it explains.
 @Composable
-internal fun explainerStyle(): TextStyle = MaterialTheme.typography.bodySmall
+internal fun explainerStyle(): TextStyle = AppText.label
 
 @Composable
 internal fun ExplainerText(text: String, modifier: Modifier = Modifier) {
-    Text(text, modifier, color = WeedMutedText, style = explainerStyle())
+    Text(text, modifier, color = AppMuted, style = explainerStyle())
 }
 
 @Composable
@@ -249,28 +247,27 @@ internal fun DetectionMeasurementNotes(result: AnalysisResult) {
         GuidanceDisclosure(ResultWording.text(ResultText.MeasurementsAndNotes)) {
             // Grouped in the order the results are shown: count, area, cover, volume, then what applies to all.
             groups.forEach { (title, bullets) ->
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(title, Modifier.semantics { heading() }, color = WeedText, style = AppText.body,
-                        fontWeight = FontWeight.SemiBold)
-                    GuidanceBullets(bullets, color = WeedText, style = MaterialTheme.typography.bodySmall)
+                Column(verticalArrangement = Arrangement.spacedBy(AppSpace.Xs)) {
+                    Text(title, Modifier.semantics { heading() }, color = WeedText, style = AppText.subheading)
+                    GuidanceBullets(bullets, color = WeedText, style = AppText.label)
                 }
             }
         }
     }
 }
 
-private fun measurementNoteGroups(result: AnalysisResult, sentences: com.paperweed.weedscanner.MeasurementSentences):
-    List<Pair<String, List<String>>> {
+private fun measurementNoteGroups(result: AnalysisResult, sentences: com.paperweed.weedscanner.guidance.MeasurementSentences): List<Pair<String, List<String>>> {
     fun t(key: ResultText, vararg values: Pair<String, String>) = ResultWording.text(key, *values)
     fun topic(key: ResultText, text: String) = t(key) + ": " + text
+
     // A group with one bullet already has its heading, so the bullet drops its own "Topic:" lead-in.
     fun single(list: List<String>) = if (list.size == 1) list.map { line ->
         line.substringAfter(": ", line).replaceFirstChar { it.uppercase() } } else list
-    val zone = com.paperweed.weedscanner.UnderVineZone.parse(result.underVineZone)
+    val zone = com.paperweed.weedscanner.measure.UnderVineZone.parse(result.underVineZone)
     val count = buildList {
         add(topic(ResultText.TopicWeedCount, if (zone != null) t(ResultText.CountedZone, "range" to zone.percentText) + " " +
             t(if (result.underVineZoneFollowed) ResultText.CountedZoneFollowed else ResultText.CountedZoneFixed)
-            else t(ResultText.CountedWholePicture)))
+        else t(ResultText.CountedWholePicture)))
         if (result.weedCount == 0) add(t(ResultText.NoWeedsNote))
     }
     val area = buildList {
@@ -278,7 +275,7 @@ private fun measurementNoteGroups(result: AnalysisResult, sentences: com.paperwe
         // This video's area method (views used, tilt per frame, outline model) when recorded; else the general one.
         add(if (result.areaMethod.startsWith("Estimated green ground-projected area v3:"))
             t(ResultText.GroupArea) + ": " + describeAreaMethod(result.areaMethod).replaceFirstChar { it.lowercase() }
-            else t(ResultText.EstimateAreaMethod))
+        else t(ResultText.EstimateAreaMethod))
         if (result.weedCount > 0) {
             // Only worth saying when paper measured the height; otherwise it is simply the setup value.
             if (result.areaMethod.contains("camera height from paper reference"))
@@ -313,7 +310,7 @@ private fun measurementNoteGroups(result: AnalysisResult, sentences: com.paperwe
 
 @Composable
 internal fun ResultValueRow(label: String, value: String, valueColor: Color = WeedText,
-    unavailableExplanation: String? = null, labelColor: Color = WeedMutedText, secondary: Boolean = false,
+    unavailableExplanation: String? = null, labelColor: Color = AppMuted, secondary: Boolean = false,
     emphasized: Boolean = false) {
     var showReason by remember(label, value, unavailableExplanation) { mutableStateOf(false) }
     // Same 14pt body size as label/value lines on every other page; values are bold.
@@ -323,17 +320,16 @@ internal fun ResultValueRow(label: String, value: String, valueColor: Color = We
         .copy(fontWeight = if (secondary) FontWeight.Medium else FontWeight.SemiBold, fontFeatureSettings = "tnum")
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
-    val rowGapPx = with(density) { 12.dp.roundToPx() }
+    val rowGapPx = with(density) { AppSpace.M.roundToPx() }
     val requiredWidth = measurer.measure(value, style = valueStyle, softWrap = false).size.width
     val labelWidth = measurer.measure(label, style = bodyStyle, softWrap = false).size.width
     val reasonAction = if (unavailableExplanation != null) Modifier
         .semantics { stateDescription = if (showReason) "Expanded" else "Collapsed" }
-        .clickable(role = Role.Button, onClickLabel = ResultWording.text(
-            if (showReason) ResultText.HideUnavailableReason else ResultText.ShowUnavailableReason, "label" to label)) {
+        .clickable(role = Role.Button, onClickLabel = ResultWording.text(if (showReason) ResultText.HideUnavailableReason else ResultText.ShowUnavailableReason, "label" to label)) {
             showReason = !showReason
-        }.padding(vertical = 12.dp) else Modifier
-    Column(Modifier.fillMaxWidth().testTag("result-value-$label").padding(vertical = 2.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        }.padding(vertical = AppSpace.M) else Modifier
+    Column(Modifier.fillMaxWidth().testTag("result-value-$label").padding(vertical = AppSpace.Xxs),
+        verticalArrangement = Arrangement.spacedBy(AppSpace.Xs)) {
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             // A value may take more than its usual share when the label is short and both fit on one line;
             // the row stacks only when they really do not fit.
@@ -350,7 +346,7 @@ internal fun ResultValueRow(label: String, value: String, valueColor: Color = We
                         color = if (unavailableExplanation != null) WeedError else valueColor,
                         textDecoration = if (unavailableExplanation != null) TextDecoration.Underline else null, style = valueStyle)
                 }
-            } else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            } else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AppSpace.M)) {
                 Text(label, Modifier.weight(1f).alignByBaseline(), color = labelColor,
                     style = bodyStyle)
                 val valueLayout = if (unavailableExplanation != null) Modifier.weight(1f) else Modifier.width(valueWidth)
@@ -362,7 +358,7 @@ internal fun ResultValueRow(label: String, value: String, valueColor: Color = We
         }
         if (showReason && unavailableExplanation != null) Text(unavailableExplanation,
             modifier = Modifier.testTag("result-unavailable-reason-$label").semantics { liveRegion = LiveRegionMode.Polite },
-            color = WeedError, style = MaterialTheme.typography.bodyMedium)
+            color = WeedError, style = AppText.body)
     }
 }
 
@@ -372,20 +368,19 @@ private fun WeedCompositionSection(composition: WeedComposition) {
         ResultText.CompositionAreaBasis else ResultText.CompositionCountBasis)
     val description = ResultWording.text(ResultText.CompositionAccessible,
         "grass" to composition.grassPercent, "broadleaf" to composition.broadleafPercent, "basis" to basis)
-    Column(Modifier.testTag("weed-composition"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(ResultWording.text(ResultText.CompositionLabel), color = WeedText,
-                style = AppText.body, fontWeight = FontWeight.Bold)
+    Column(Modifier.testTag("weed-composition"), verticalArrangement = Arrangement.spacedBy(AppSpace.Xs)) {
+        Column(verticalArrangement = Arrangement.spacedBy(AppSpace.Xxs)) {
+            Text(ResultWording.text(ResultText.CompositionLabel), color = WeedText, style = AppText.bodyStrong)
             ExplainerText(basis)
         }
-        Canvas(Modifier.fillMaxWidth().height(14.dp).testTag("weed-composition-bar")
+        Canvas(Modifier.fillMaxWidth().height(AppSpace.M).clip(RoundedCornerShape(AppSpace.Xs)).testTag("weed-composition-bar")
             .semantics { contentDescription = description }) {
             val split = size.width * composition.grassFraction.toFloat()
             drawRect(WeedCompositionGrass, size = Size(split, size.height))
             drawRect(WeedCompositionBroadleaf, topLeft = Offset(split, 0f),
                 size = Size(size.width - split, size.height))
         }
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(AppSpace.Xxs)) {
             CompositionLegend(ResultText.MonocotLabel, composition.grassPercent, WeedCompositionGrass)
             CompositionLegend(ResultText.DicotLabel, composition.broadleafPercent, WeedCompositionBroadleaf)
         }
@@ -394,10 +389,9 @@ private fun WeedCompositionSection(composition: WeedComposition) {
 
 @Composable
 private fun CompositionLegend(label: ResultText, percent: String, swatch: Color, modifier: Modifier = Modifier) {
-    Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(10.dp).background(swatch))
-        Text(ResultWording.text(label), Modifier.weight(1f), color = WeedMutedText, style = AppText.body)
-        Text(percent, color = WeedText, style = AppText.body, fontWeight = FontWeight.SemiBold)
+    Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AppSpace.S), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(AppSpace.M).background(swatch, RoundedCornerShape(AppSpace.Xxs)))
+        Text(ResultWording.text(label), Modifier.weight(1f), color = AppMuted, style = AppText.body)
+        Text(percent, color = WeedText, style = AppText.bodyStrong)
     }
 }
-

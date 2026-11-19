@@ -1,0 +1,42 @@
+# Code style for all Kotlin in this project (ktlint reads this; Android Studio does too).
+# Check: ./gradlew ktlintCheck    Fix formatting: ./gradlew ktlintFormat
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{kt,kts}]
+indent_style = space
+indent_size = 4
+max_line_length = 140
+ktlint_code_style = android_studio
+# Compose functions are named like classes (WeedScannerApp).
+ktlint_function_naming_ignore_when_annotated_with = Composable
+# Package-level star imports (com.paperweed.weedscanner.*) are used on purpose after the folder split.
+ktlint_standard_no-wildcard-imports = disabled
+# The project uses a compact layout (several arguments per line). These layout rules would rewrite most lines
+# without making the code clearer, so they are off; indentation, imports, spacing and line length stay checked.
+ktlint_standard_argument-list-wrapping = disabled
+ktlint_standard_wrapping = disabled
+ktlint_standard_function-literal = disabled
+ktlint_standard_trailing-comma-on-call-site = disabled
+ktlint_standard_trailing-comma-on-declaration-site = disabled
+ktlint_standard_statement-wrapping = disabled
+ktlint_standard_binary-expression-wrapping = disabled
+ktlint_standard_function-signature = disabled
+ktlint_standard_multiline-if-else = disabled
+ktlint_standard_parameter-list-wrapping = disabled
+ktlint_standard_class-signature = disabled
+ktlint_standard_property-wrapping = disabled
+ktlint_standard_multiline-loop = disabled
+ktlint_standard_enum-wrapping = disabled
+ktlint_standard_blank-line-between-when-conditions = disabled
+ktlint_standard_function-expression-body = disabled
+# Constants are written in PascalCase in this project (private const val Tag).
+ktlint_standard_property-naming = disabled
+# 140 is the editor guide; 231 older lines (mostly long texts) are still longer, so ktlint does not fail on it yet.
+# Wrap long lines when a file is edited, then remove this line.
+ktlint_standard_max-line-length = disabled

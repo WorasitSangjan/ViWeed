@@ -4,21 +4,22 @@ import android.media.MediaMetadataRetriever
 import androidx.test.platform.app.InstrumentationRegistry
 import com.paperweed.weedscanner.RowMetadata
 import com.paperweed.weedscanner.ScanQuality
+import com.paperweed.weedscanner.testOutput
+import java.io.File
+import java.util.Locale
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.io.File
-import java.util.Locale
 
 class DetectionQualityValidationTest {
     @Test
     fun allNewRatesProduceIncreasingCoverageAndPlayableVideos() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val source = File(checkNotNull(InstrumentationRegistry.getArguments().getString("sourceVideoPath")))
-        val clip = File(context.cacheDir, "quality_validation_clip.mp4")
+        val clip = testOutput("quality_validation_clip.mp4")
         copyVideoSection(source, clip, 51_000_000L, 54_000_000L)
         val metadata = RowMetadata(cameraHeightMeters = "1.2", tiltDegrees = "55",
             horizontalFovDegrees = "53", verticalFovDegrees = "41", fovSource = "Manual input")
@@ -68,7 +69,7 @@ class DetectionQualityValidationTest {
                         .put("elapsedMs", (System.nanoTime() - started) / 1_000_000.0))
                 } finally { output.delete(); diagnostics.delete() }
             }
-            File(context.filesDir, "quality_units_validation.json").writeText(JSONObject()
+            testOutput("quality_units_validation.json").writeText(JSONObject()
                 .put("source", source.name).put("sectionSeconds", JSONArray(listOf(51, 54)))
                 .put("clipDurationMillis", durationMillis)
                 .put("passed", true).put("cases", report).toString(2))

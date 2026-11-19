@@ -1,8 +1,11 @@
 package com.paperweed.weedscanner.ml
 
 import android.media.MediaMetadataRetriever
-import com.paperweed.weedscanner.ScanQuality
 import androidx.test.platform.app.InstrumentationRegistry
+import com.paperweed.weedscanner.ScanQuality
+import com.paperweed.weedscanner.testOutput
+import java.io.File
+import kotlin.math.abs
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -11,15 +14,13 @@ import org.junit.Test
 import org.opencv.android.OpenCVLoader
 import org.opencv.core.Core
 import org.opencv.core.Mat
-import java.io.File
-import kotlin.math.abs
 
 class SharedDecoderTest {
     @Test(timeout = 600_000)
     fun compareCountsAndTrackIdsAtEveryQuality() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val source = File(InstrumentationRegistry.getArguments().getString("sourceVideoPath")!!)
-        val clip = File(context.cacheDir, "shared_decoder_pipeline.mp4")
+        val clip = testOutput("shared_decoder_pipeline.mp4")
         copyVideoSection(source, clip, 24_000_000L, 28_000_000L)
         val report = JSONArray()
         try {
@@ -46,7 +47,7 @@ class SharedDecoderTest {
                                 }
                             })
                         report.put(item)
-                        File(context.cacheDir, "shared_decoder_pipeline.json").writeText(report.toString(2))
+                        testOutput("shared_decoder_pipeline.json").writeText(report.toString(2))
                         val video = MediaMetadataRetriever()
                         try {
                             video.setDataSource(output.absolutePath)
@@ -133,7 +134,7 @@ class SharedDecoderTest {
                                     .put("originalDetections", JSONArray(original.map { it.asJson() }))
                                     .put("sharedDetections", JSONArray(revised.map { it.asJson() }))
                                 report.put(entry)
-                                File(context.cacheDir, "shared_decoder_frames.json").writeText(report.toString(2))
+                                testOutput("shared_decoder_frames.json").writeText(report.toString(2))
                                 assertEquals("Decoded RGB pixels changed", 0.0, pixelError, 0.0)
                                 assertEquals("Detection output changed", original, revised)
                                 assertEquals("Detection count changed at $time", original.size, revised.size)

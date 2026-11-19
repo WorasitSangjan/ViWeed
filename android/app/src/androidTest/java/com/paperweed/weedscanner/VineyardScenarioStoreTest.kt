@@ -1,6 +1,8 @@
 package com.paperweed.weedscanner
 
 import androidx.test.platform.app.InstrumentationRegistry
+import com.paperweed.weedscanner.guidance.*
+import com.paperweed.weedscanner.reference.*
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.*
@@ -20,8 +22,8 @@ class VineyardScenarioStoreTest {
     }
 
     @Test fun all6930InputCombinationsHaveOneSourcedNotePerTopicAndCorrectIngredientGroupChecks() {
-        val catalog = VineyardScenarioStore(context).catalog!!
-        val products = ProductReferenceStore(context).catalog!!
+        val catalog = ReferenceData.scenarioCatalog(context)!!
+        val products = ReferenceData.productCatalog(context)!!
         val visited = mutableSetOf<String>()
         var combinations = 0
         for (age in VineAge.entries) for (stage in VineGrowthStage.entries)
@@ -79,7 +81,7 @@ class VineyardScenarioStoreTest {
     }
 
     @Test fun unknownAndCombinedAnswersHaveTargetedChecksNotAssumptions() {
-        val catalog = VineyardScenarioStore(context).catalog!!
+        val catalog = ReferenceData.scenarioCatalog(context)!!
         val unknown = GrowerContext(VineAge.Unknown, VineGrowthStage.Unknown, HarvestExpectation.Unknown,
             1000, vineyardCountry = "", vineyardRegion = "California")
         assertEquals(setOf("age-unknown", "stage-unknown", "harvest-unknown", "weed-unconfirmed", "location-country-missing"),

@@ -1,15 +1,16 @@
 package com.paperweed.inference;
 
 import android.content.Context;
+import android.content.res.AssetFileDescriptor;
 import android.util.Log;
 import com.google.ai.edge.litert.Accelerator;
 import com.google.ai.edge.litert.CompiledModel;
 import com.google.ai.edge.litert.TensorBuffer;
 import org.tensorflow.lite.Interpreter;
 import java.io.File;
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
+import java.io.FileInputStream;
 import java.nio.ByteBuffer;
+import java.nio.channels.FileChannel;
 import java.nio.ByteOrder;
 import java.nio.Buffer;
 import java.util.Collections;
@@ -73,17 +74,14 @@ public final class InferenceBackend implements AutoCloseable {
         if (modelFile != null) {
             cpu = new Interpreter(modelFile, options);
         } else {
-            try (InputStream source = context.getAssets().open(CPU_ASSET)) {
-                ByteArrayOutputStream stream = new ByteArrayOutputStream(Math.max(8192, source.available()));
-                byte[] chunk = new byte[65536];
-                int count;
-                while ((count = source.read(chunk)) != -1) stream.write(chunk, 0, count);
-                byte[] bytes = stream.toByteArray();
-                cpuModelBuffer = ByteBuffer.allocateDirect(bytes.length).order(ByteOrder.nativeOrder());
-                cpuModelBuffer.put(bytes);
-                ((Buffer) cpuModelBuffer).rewind();
-                cpu = new Interpreter(cpuModelBuffer, options);
+            // Mapped straight from the APK (.tflite is stored uncompressed), so the 38 MB model never sits in the
+            // app's memory allowance; copying it ran out of memory on phones with a small allowance (Android 8).
+            try (AssetFileDescriptor asset = context.getAssets().openFd(CPU_ASSET);
+                 FileInputStream source = new FileInputStream(asset.getFileDescriptor());
+                 FileChannel channel = source.getChannel()) {
+                cpuModelBuffer = channel.map(FileChannel.MapMode.READ_ONLY, asset.getStartOffset(), asset.getDeclaredLength());
             }
+            cpu = new Interpreter(cpuModelBuffer, options);
         }
     }
 

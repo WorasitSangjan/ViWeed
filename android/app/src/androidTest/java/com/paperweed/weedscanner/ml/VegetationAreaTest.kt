@@ -3,6 +3,7 @@ package com.paperweed.weedscanner.ml
 import android.graphics.Bitmap
 import android.util.Log
 import com.paperweed.weedscanner.RowMetadata
+import com.paperweed.weedscanner.measure.*
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -20,7 +21,7 @@ class VegetationAreaTest {
                 estimateSize = { detection, classIndex -> estimator.estimate(detection, 400, 400, classIndex, sample) })
             assertEquals(1, counts.weedCount)
             assertEquals(0.36, counts.areaM2!!, 1e-6)
-            assertEquals(emptySet<com.paperweed.weedscanner.AreaUnavailableCause>(), counts.areaUnavailableCauses)
+            assertEquals(emptySet<com.paperweed.weedscanner.measure.AreaUnavailableCause>(), counts.areaUnavailableCauses)
         } finally { bitmap.recycle() }
     }
 

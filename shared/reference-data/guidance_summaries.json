@@ -1,5 +1,10 @@
 {
-  "sourceDatabaseVersion": 21,
+  "schemaVersion": 1,
+  "reviewedOn": "2026-11-16",
+  "reviewAfter": "2027-02-14",
+  "reviewedBy": "Claude (AI assistant), checked against the cited sources; not a review by a person",
+  "reviewRecord": "android/docs/REFERENCE_REVIEW_20261116.md",
+  "sourceDatabaseVersion": 22,
   "note": "Presentation summaries matched to exact saved text. Unknown text is displayed without summarizing; original wording remains available.",
   "entries": [
     {
@@ -244,12 +249,11 @@
     },
     {
       "id": "regionScopeNote",
-      "sourceText": "This guidance is built from California, Oregon, and Pacific Northwest sources (UC IPM, the PNW Handbook, OSU Extension) and has not been verified for other regions or countries. Specific restrictions such as pre-harvest intervals, vine-age limits, and soil or groundwater rules are drawn from those sources and may not match your local regulations. Ingredient legality also varies by country: for example, paraquat is banned in the European Union and many other countries even though it is registered for use in the United States. Always confirm which active ingredients and products are legally registered and permitted in your own country and region before use.",
+      "sourceText": "These references come from California, Oregon and Pacific Northwest sources (UC IPM, PNW Handbook, OSU Extension) and are not checked for other places. Local rules may differ. What is legal also differs by country: paraquat, for example, is not approved in the European Union. Confirm local registration before use.",
       "bullets": [
-        "Sources cover California, Oregon and the Pacific Northwest: UC IPM, the PNW Handbook and OSU Extension.",
-        "This guidance has not been verified for other regions or countries.",
-        "Pre-harvest intervals, vine-age limits, soil and groundwater restrictions may differ locally.",
-        "An ingredient listed here may be banned or unregistered where you farm. Confirm local product and ingredient registration before use."
+        "These references are from California, Oregon and the Pacific Northwest.",
+        "Rules differ by place; paraquat, for example, is not approved in the EU.",
+        "Confirm local registration before use."
       ]
     },
     {
@@ -264,24 +268,19 @@
     },
     {
       "id": "vineAgeCaveat",
-      "sourceText": "This range was not derived from vineyard data, let alone young-vine data. Weed competition severity in vineyards depends heavily on vine age: reviews report weeds reducing one-year-old vine dry mass by as much as 80% and node counts by around 28% (we could not trace these figures to primary papers), while a separate study in a mature vineyard found no significant yield impact even at high weed density. This app is currently scoped to young, establishing vineyards (roughly 0 to 5 years old), where weed competition is known to be most damaging, so treating before ground cover reaches the published 0.5% to 1.5% range may be reasonable rather than waiting for it, since that range reflects other crops and was not validated for young vines.",
+      "sourceText": "This cutoff was not made for vineyards. Weeds can slow young vines early: in a pot study, young vines grown with horseweed had about 20% less growth.",
       "bullets": [
-        "The reference range comes from other crops, not vineyards or young-vine studies.",
-        "Weed competition can differ with vine age; findings from mature vines cannot be assumed to apply to young vines.",
-        "Some reported young-vine impact figures could not be traced to primary papers and should not be treated as validated.",
-        "The app's stated scope is young, establishing vineyards, roughly 0 to 5 years old.",
-        "The saved note discusses earlier attention for young vines, but the 0.5% to 1.5% range is not a validated threshold for them."
+        "This cutoff was not made for vineyards.",
+        "Weeds can slow young vines early (about 20% less growth in a pot study)."
       ]
     },
     {
       "id": "multiTypeTreatmentNote",
-      "sourceText": "When both grass and broadleaf weeds are above the treatment threshold, there are three common approaches, not one default: (1) tank-mix a compatible grass-selective and broadleaf-selective product into a single pass, (2) use one broad-spectrum product instead (see the combined option below), or (3) apply each product in a separate pass. Tank-mixing carries real compatibility risk. Published row-crop research (peanut, soybean, cotton) documents that several broadleaf herbicides, including dicamba, imazapic, bentazon and 2,4-DB, antagonize and reduce grass control when tank-mixed with clethodim, one of the grass-selective candidates here. Those broadleaf products are not this app's vineyard candidates, and the same antagonism has not been shown for them, so read this as a caution by analogy, not a confirmed vineyard result. Mixing order can also cause physical incompatibility. This app cannot verify product-specific tank-mix compatibility. Check both product labels, follow the labeled mixing order, and jar-test a small batch before filling the tank.",
+      "sourceText": "When both grasses and broadleaf weeds need control, there are three options: mix two compatible products in one tank, use one broad-spectrum product, or spray each product separately. Mixing can weaken control: in peanut, clethodim controlled grasses less well when mixed with imazapic, or with bentazon plus 2,4-DB. Results for dicamba in soybean are mixed. Check both labels, follow the mixing order and test a small batch first.",
       "bullets": [
-        "If both weed types warrant treatment, options include a compatible tank mix, a broad-spectrum product, or separate passes. There is no default choice.",
-        "Tank mixes can reduce weed control or cause physical incompatibility.",
-        "The cited antagonism evidence concerns other crops and broadleaf products, not this app's vineyard candidates; it is not a confirmed vineyard result for these options.",
-        "The app cannot verify product-specific tank-mix compatibility.",
-        "Check both product labels, follow the labelled mixing order, and jar-test a small batch before filling the tank."
+        "Options: one tank mix, one broad-spectrum product, or separate sprays.",
+        "Mixing can weaken grass control.",
+        "Check both labels and test a small batch first."
       ]
     },
     {
@@ -297,41 +296,36 @@
     },
     {
       "id": "carrierVolumeBasis",
-      "sourceText": "The area used here is the camera's view width times the row length you entered, which is usually wider than the strip you actually spray under the vines, so treat this as an upper estimate. It is a general coverage figure for directed under-vine sprays, applied across all categories in this database, and it is a carrier (water/solution) volume, not a chemical dose. Confirm against your sprayer calibration and the specific product label before use; sprayer output can be verified using the ISO 5682-2 and ISO 5682-3 test methods.",
+      "sourceText": "Not used by the app. A rough guide for under-vine sprays, not a chemical dose. Check your sprayer and the product label.",
       "bullets": [
-        "Camera view width multiplied by entered row length may exceed the actual sprayed strip, so this can overestimate carrier volume.",
-        "This is a general under-vine coverage figure applied across database categories, not product-specific calibration.",
-        "It estimates water/solution volume, not a chemical dose.",
-        "Confirm the treated area, sprayer calibration and specific product label before use.",
-        "The saved note cites ISO 5682-2 and ISO 5682-3 as sprayer-output test methods."
+        "A rough guide for under-vine sprays, not a chemical dose.",
+        "Check your sprayer and the product label."
       ]
     },
     {
       "id": "coverBelow",
-      "sourceText": "Precision-spraying research generally finds that treating very sparse weed cover does not reliably justify the herbicide cost. The cutoff used here is a reference figure from that row-crop literature, not a rule for this site or for young vines, so monitoring may be enough for older vines but is not assured for young ones (see the vine-age note).",
+      "sourceText": "Below the 0.5% cutoff a row-crop sprayer study used to skip spraying. This is not a vineyard rule; young vines may still need weed control.",
       "bullets": [
-        "Cover is below the external reference range; the saved reasoning questions the cost benefit of treating very sparse cover.",
-        "The reference comes from other crops and is not a validated rule for this site or for young vines.",
-        "Monitoring may be enough for some older vines, but that is not assured for young vines."
+        "Below a row-crop spraying cutoff (0.5%), not a vineyard rule.",
+        "Young vines may still need weed control."
       ]
     },
     {
       "id": "coverWithin",
-      "sourceText": "Ground cover falls inside the reference range where precision-spraying research treats weeds as worth targeting. This is a reasonable point to plan treatment, subject to the label, safety, and legal checks below.",
+      "sourceText": "At or above the 0.5% cutoff a row-crop sprayer study used for spraying. This is not a vineyard rule. Check the field, label and local rules before deciding.",
       "bullets": [
-        "Cover falls within the external reference range used by the database.",
-        "This is context for reviewing treatment options, not a locally validated vineyard treatment trigger.",
-        "Any treatment decision still requires the product label, safety and legal checks."
+        "At or above a row-crop spraying cutoff (0.5%), not a vineyard rule.",
+        "Check the field, label and local rules before deciding."
       ]
     },
     {
       "id": "coverAbove",
-      "sourceText": "Ground cover is above the reference range from precision-spraying research. Treatment is likely warranted here; prioritize this area if you are managing multiple rows.",
+      "sourceText": "Well above the 0.5% cutoff a row-crop sprayer study used for spraying. This is not a vineyard rule. Check the field, label and local rules before deciding.",
       "bullets": [
-        "Cover is above the external reference range used by the database.",
-        "The saved reasoning suggests prioritizing this area, but the range is not a validated vineyard treatment trigger.",
-        "Confirm field conditions, the current product label, safety and legal requirements before deciding whether to treat."
+        "Well above a row-crop spraying cutoff (0.5%), not a vineyard rule.",
+        "Check the field, label and local rules before deciding."
       ]
     }
-  ]
+  ],
+  "reviewedFileSha256": "e04e355e90aca7e3e26f6b9f9e53409722ebcccec5924db2861ff04f47d531d4"
 }

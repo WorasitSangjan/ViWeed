@@ -19,6 +19,7 @@ import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.unit.Density
 import androidx.test.espresso.Espresso
 import androidx.test.platform.app.InstrumentationRegistry
+import com.paperweed.weedscanner.data.ViWeedStorage
 import com.paperweed.weedscanner.ui.WeedScannerApp
 import com.paperweed.weedscanner.ui.theme.WeedScannerTheme
 import java.io.File
@@ -36,13 +37,9 @@ class RowLengthSetupTest {
     private var analyzed: SavedRowVideo? = null
 
     @Test fun oneFieldUpdatesOnlySelectedVideoAndDetectionUsesSavedLength() {
-        val context = InstrumentationRegistry.getInstrumentation().targetContext
-        val preferenceName = "row_length_test_${System.nanoTime()}"
-        val isolated = object : ContextWrapper(context) {
-            override fun getSharedPreferences(name: String, mode: Int) = context.getSharedPreferences(preferenceName, mode)
-        }
-        val store = VideoHistoryStore(isolated)
-        try {
+        val store = testStorage()
+        run {
+            videos.value.forEach(store::saveVideo)
             show(store)
             openFirstVideo()
             compose.onNodeWithText("Row length scanned (m)").assertDoesNotExist()
@@ -60,20 +57,20 @@ class RowLengthSetupTest {
                 assertEquals("Near the gate", videos.value.first().metadata.locationLabel)
                 assertEquals("", videos.value.last().metadata.locationLabel)
                 assertEquals("", setup.value.locationLabel)
-                assertEquals("Near the gate", store.load().single { it.id == 1L }.title)
+                assertEquals("Near the gate", store.blocking { loadVideos() }.single { it.id == 1L }.title)
                 assertEquals("200", videos.value.last().metadata.rowLengthMeters)
                 assertEquals("999", setup.value.rowLengthMeters)
-                assertEquals("25", store.load().single { it.id == 1L }.metadata.rowLengthMeters)
-                assertEquals("200", store.load().single { it.id == 2L }.metadata.rowLengthMeters)
+                assertEquals("25", store.blocking { loadVideos() }.single { it.id == 1L }.metadata.rowLengthMeters)
+                assertEquals("200", store.blocking { loadVideos() }.single { it.id == 2L }.metadata.rowLengthMeters)
             }
             compose.onNodeWithText("Row length scanned (m)").assertDoesNotExist()
+            // Detection setup has two pages since 2026-11: prepare the video, then the detection mode.
+            compose.onNodeWithText("Next: Detection mode").performScrollTo().performClick()
             compose.onNodeWithText("Start detection").performScrollTo().performClick()
             compose.runOnIdle {
                 assertEquals("25", analyzed?.metadata?.rowLengthMeters)
                 assertEquals("Near the gate", analyzed?.metadata?.locationLabel)
             }
-        } finally {
-            context.getSharedPreferences(preferenceName, Context.MODE_PRIVATE).edit().clear().commit()
         }
     }
 
@@ -86,14 +83,14 @@ class RowLengthSetupTest {
         compose.onNodeWithText("Save setup").performScrollTo()
         screenshot("row_length_large_text.png")
         compose.onNodeWithText("Back").performScrollTo().performClick()
-        compose.onNodeWithText("Detection setup").assertIsDisplayed()
+        compose.onNodeWithText("Detection setup · Step 1 of 2").assertIsDisplayed()
         compose.runOnIdle {
             assertEquals("100", videos.value.first().metadata.rowLengthMeters)
             assertEquals("999", setup.value.rowLengthMeters)
         }
     }
 
-    private fun show(store: VideoHistoryStore? = null, fontScale: Float = 1f) {
+    private fun show(store: ViWeedStorage? = null, fontScale: Float = 1f) {
         compose.setContent {
             CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, fontScale)) {
                 WeedScannerTheme {
@@ -109,7 +106,7 @@ class RowLengthSetupTest {
                         onDeleteAnalysisRecord = {}, onAnalyzeVideo = { video, _ -> analyzed = video },
                         onSaveVideoSetup = { video ->
                             videos.value = videos.value.map { if (it.id == video.id) it.copy(metadata = video.metadata) else it }
-                            store?.save(videos.value)
+                            videos.value.firstOrNull { it.id == video.id }?.let { store?.saveVideo(it) }
                         },
                         onDeleteVideo = {}, onImportVideo = {},
                     )
@@ -125,7 +122,7 @@ class RowLengthSetupTest {
 
     private fun screenshot(name: String) {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        File(context.cacheDir, name).outputStream().use {
+        testOutput(name).outputStream().use {
             compose.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it)
         }
     }

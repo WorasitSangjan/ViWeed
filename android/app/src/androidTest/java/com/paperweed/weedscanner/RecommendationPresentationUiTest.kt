@@ -23,52 +23,53 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onFirst
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
-import androidx.test.espresso.Espresso
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.test.espresso.Espresso
 import androidx.test.platform.app.InstrumentationRegistry
-import com.paperweed.weedscanner.ui.PreliminaryResultsCard
+import com.paperweed.weedscanner.guidance.*
+import com.paperweed.weedscanner.measure.*
+import com.paperweed.weedscanner.reference.*
 import com.paperweed.weedscanner.ui.FieldGuidanceScreen
 import com.paperweed.weedscanner.ui.GrowerQuestionsScreen
-import com.paperweed.weedscanner.ui.recommendationOptions
-import com.paperweed.weedscanner.ui.guidanceCopy
-import com.paperweed.weedscanner.ui.loadGuidanceSummaries
 import com.paperweed.weedscanner.ui.LocalMeasurementUnits
-import com.paperweed.weedscanner.ui.theme.WeedScannerTheme
-import com.paperweed.weedscanner.ui.theme.WeedError
-import com.paperweed.weedscanner.ui.theme.WeedSurface
-import com.paperweed.weedscanner.ui.theme.WeedMutedText
-import com.paperweed.weedscanner.ui.theme.WeedText
-import com.paperweed.weedscanner.ui.theme.WeedDetectionResultsContainer
+import com.paperweed.weedscanner.ui.PreliminaryResultsCard
+import com.paperweed.weedscanner.ui.guidanceCopy
+import com.paperweed.weedscanner.ui.theme.WeedCompositionBroadleaf
+import com.paperweed.weedscanner.ui.theme.WeedCompositionGrass
 import com.paperweed.weedscanner.ui.theme.WeedControlGuidanceContainer
 import com.paperweed.weedscanner.ui.theme.WeedControlGuidanceMutedText
-import com.paperweed.weedscanner.ui.theme.WeedCompositionGrass
-import com.paperweed.weedscanner.ui.theme.WeedCompositionBroadleaf
+import com.paperweed.weedscanner.ui.theme.WeedDetectionResultsContainer
+import com.paperweed.weedscanner.ui.theme.WeedError
 import com.paperweed.weedscanner.ui.theme.WeedInfoText
+import com.paperweed.weedscanner.ui.theme.WeedMutedText
+import com.paperweed.weedscanner.ui.theme.WeedScannerTheme
+import com.paperweed.weedscanner.ui.theme.WeedSurface
+import com.paperweed.weedscanner.ui.theme.WeedText
 import com.paperweed.weedscanner.ui.theme.WeedWarning
+import java.io.File
+import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
-import java.io.File
-import org.json.JSONObject
 
 class RecommendationPresentationUiTest {
     @get:Rule val compose = createComposeRule()
@@ -83,7 +84,7 @@ class RecommendationPresentationUiTest {
         modelOutput = "[1,18900,6]", treatment = treatment)
 
     @Test fun preliminaryAndDetailedGuidanceUseTheSameSavedDetection() {
-        val treatment = HerbicideRecommendationStore(context).recommend(3, 2, 5, 100.0, 2.0, 1.0, 1.0)
+        val treatment = ReferenceData.herbicideMatrix(context).recommend(3, 2, 5, 100.0, 2.0, 1.0, 1.0)
         val result = result(treatment).copy(areaM2 = 2.0)
         val evidence = result.detectionGuidanceEvidence()
         val answers = GrowerContext(VineAge.TwoYears, VineGrowthStage.FruitDevelopment,
@@ -116,6 +117,7 @@ class RecommendationPresentationUiTest {
         checkLayouts()
         screenshot("connected_detailed_basis")
         compose.onNodeWithText("Herbicide options for these weeds").performScrollTo().assertIsDisplayed()
+        openReferenceRows(compose)
         compose.onAllNodes(hasTestTagStartingWith("product-use-") and
             hasAnyAncestor(hasTestTag("existing-weed-options"))).onFirst().performScrollTo().assertIsDisplayed()
         checkLayouts()
@@ -129,7 +131,7 @@ class RecommendationPresentationUiTest {
     }
 
     @Test fun preliminaryMeasurementsAndCompactDetailedSummaryUseTheSameSavedResultInBothUnits() {
-        val treatment = HerbicideRecommendationStore(context).recommend(3, 2, 5, 100.0, 4.0, 1.0, 3.0)
+        val treatment = ReferenceData.herbicideMatrix(context).recommend(3, 2, 5, 100.0, 4.0, 1.0, 3.0)
         val original = result(treatment).copy(areaM2 = 4.0, volumeCm3 = 600_000,
             volumeMethod = "Estimated area times assumed weed height (not measured)")
         val answers = GrowerContext(VineAge.TwoYears, VineGrowthStage.FruitDevelopment,
@@ -176,7 +178,7 @@ class RecommendationPresentationUiTest {
                 compose.onNodeWithText(sentences.volumeExplanation).assertDoesNotExist()
                 compose.onNodeWithText("How these estimates work").assertDoesNotExist()
                 openDisclosure("How these were estimated")
-                compose.onNodeWithText(ResultWording.text(ResultText.EstimateVolumeAssumedMethod))
+                compose.onNodeWithText(groupedNote(ResultText.EstimateVolumeAssumedMethod))
                     .performScrollTo().assertIsDisplayed()
                 compose.onNodeWithText(original.detectionGuidanceEvidence().summary).assertDoesNotExist()
                 checkLayouts()
@@ -188,7 +190,7 @@ class RecommendationPresentationUiTest {
     }
 
     @Test fun inconsistentCountsAndOldCategoryDoNotDisplayIngredientAdvice() {
-        val treatment = HerbicideRecommendationStore(context).recommend(3, 2, 5)
+        val treatment = ReferenceData.herbicideMatrix(context).recommend(3, 2, 5)
         val value = mutableStateOf(result(treatment).copy(weedCount = 10))
         compose.setContent {
             Viewport {
@@ -208,7 +210,7 @@ class RecommendationPresentationUiTest {
     }
 
     @Test fun sprayChecksSitInBasicGuidanceAndEstimateNotesStayWithTheDetection() {
-        val treatment = HerbicideRecommendationStore(context).recommend(3, 2, 5, 100.0, 2.0, 1.0, 1.0)
+        val treatment = ReferenceData.herbicideMatrix(context).recommend(3, 2, 5, 100.0, 2.0, 1.0, 1.0)
         val result = result(treatment).copy(areaM2 = 2.0)
         val current = mutableStateOf(result)
         compose.setContent { Viewport {
@@ -225,9 +227,9 @@ class RecommendationPresentationUiTest {
             option.activeIngredients.forEach { compose.onNodeWithText(it, substring = true).assertDoesNotExist() }
         }
         // Reminders about the estimates sit inside "How these were estimated".
-        compose.onNodeWithText(ResultWording.text(ResultText.EstimatesNote)).assertDoesNotExist()
+        compose.onNodeWithText(groupedNote(ResultText.EstimatesNote)).assertDoesNotExist()
         openDisclosure("How these were estimated")
-        compose.onNodeWithText(ResultWording.text(ResultText.EstimatesNote)).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText(groupedNote(ResultText.EstimatesNote)).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText(ResultWording.text(ResultText.NoWeedsNote)).assertDoesNotExist()
         compose.runOnIdle { current.value = result.copy(weedCount = 0, monocotCount = 0, dicotCount = 0, areaM2 = 0.0,
             treatment = treatment.copy(weedProfile = "no_weeds_detected", typeBreakdown = emptyList())) }
@@ -238,7 +240,7 @@ class RecommendationPresentationUiTest {
     }
 
     @Test fun summariesMatchSavedNotesAndRetainSafetyAndUncertainty() {
-        val catalog = loadGuidanceSummaries(context)
+        val catalog = ReferenceData.guidanceSummaries(context)
         assertEquals(39, catalog.size)
         val database = context.assets.open("herbicide_rules.json").bufferedReader().use { JSONObject(it.readText()) }
         val notes = listOf(database.getString("regionScopeNote"), database.getString("densityAssessmentNote"),
@@ -254,15 +256,15 @@ class RecommendationPresentationUiTest {
         listOf("not a final", "current product label", "state registration", "vine age", "species", "growth stage",
             "PHI", "REI", "PPE", "seasonal", "drift").forEach { assertTrue(it, safety.contains(it, ignoreCase = true)) }
         val age = guidanceCopy(database.getJSONObject("coverageThresholds").getString("vineAgeCaveat"), catalog).bullets.joinToString(" ")
-        listOf("not a validated", "primary papers", "0.5%", "1.5%").forEach { assertTrue(it, it in age) }
+        listOf("not made for vineyards", "20% less growth").forEach { assertTrue(it, it in age) }
         val mixing = guidanceCopy(database.getString("multiTypeTreatmentNote"), catalog).bullets.joinToString(" ")
-        listOf("other crops", "not a confirmed vineyard", "cannot verify", "both product labels", "jar-test")
+        listOf("tank mix", "broad-spectrum", "separate sprays", "weaken", "both labels", "small batch")
             .forEach { assertTrue(it, it in mixing) }
     }
 
     @Test fun preliminaryUsesNeutralSurfaceConsistentTypeAndReservesRedForActualProblems() {
         assertTrue("Offline wording catalog must be packaged in the Android app", ResultWording.isAvailable)
-        val treatment = HerbicideRecommendationStore(context).recommend(3, 2, 5, 100.0, 4.0, 1.0, 3.0)
+        val treatment = ReferenceData.herbicideMatrix(context).recommend(3, 2, 5, 100.0, 4.0, 1.0, 3.0)
         val original = result(treatment).copy(areaM2 = 4.0, volumeCm3 = 600_000,
             volumeMethod = "Estimated area times assumed weed height (not measured)")
         val current = mutableStateOf(original)
@@ -354,7 +356,7 @@ class RecommendationPresentationUiTest {
     }
 
     @Test fun reportRowsWrapLargeValuesAndKeepUnavailableReasonsCollapsed() {
-        val treatment = HerbicideRecommendationStore(context).recommend(3, 2, 5)
+        val treatment = ReferenceData.herbicideMatrix(context).recommend(3, 2, 5)
         val current = mutableStateOf(result(treatment).copy(weedCount = Int.MAX_VALUE,
             monocotCount = Int.MAX_VALUE - 1, dicotCount = 1, areaM2 = null, volumeCm3 = null))
         compose.setContent { Viewport {
@@ -381,7 +383,7 @@ class RecommendationPresentationUiTest {
     }
 
     @Test fun compactOverviewLabelsItsBasisKeepsDetailsAvailableAndDrawsTheActualSplit() {
-        val treatment = HerbicideRecommendationStore(context).recommend(3, 2, 5, 100.0, 4.0, 1.0, 3.0)
+        val treatment = ReferenceData.herbicideMatrix(context).recommend(3, 2, 5, 100.0, 4.0, 1.0, 3.0)
         val original = result(treatment).copy(areaM2 = 4.0, volumeCm3 = 600_000,
             volumeMethod = "Estimated area times assumed weed height (not measured)")
         val current = mutableStateOf(original)
@@ -407,7 +409,7 @@ class RecommendationPresentationUiTest {
         compose.onNodeWithText("75.0%").assertExists()
         compose.onNodeWithText("View detailed guidance").performScrollTo().assertIsDisplayed()
         // The volume method sits once, inside "How these were estimated" (opened above), and is not repeated elsewhere.
-        compose.onAllNodes(hasText(ResultWording.text(ResultText.EstimateVolumeAssumedMethod))).assertCountEquals(1)
+        compose.onAllNodes(hasText(groupedNote(ResultText.EstimateVolumeAssumedMethod))).assertCountEquals(1)
         compose.onNodeWithTag("preliminary-reference-note").assertDoesNotExist()
         checkLayouts()
         compose.onNodeWithText("Detection results").performScrollTo()
@@ -422,7 +424,7 @@ class RecommendationPresentationUiTest {
         assertTrue(description.contains("25.0%") && description.contains("75.0%") && description.contains("weed-covered area"))
         openDisclosure("How these were estimated")
         assertReportValue("Estimated weed volume", MeasurementUnits.Metric.volume(600_000))
-        compose.onNodeWithText(ResultWording.text(ResultText.EstimateVolumeAssumedMethod)).assertExists()
+        compose.onNodeWithText(groupedNote(ResultText.EstimateVolumeAssumedMethod)).assertExists()
         compose.runOnIdle { current.value = original.copy(areaM2 = null,
             areaUnavailableCauses = setOf(AreaUnavailableCause.NearHorizon)) }
         assertReportValue("Weed cover", "Unavailable")
@@ -446,7 +448,7 @@ class RecommendationPresentationUiTest {
     }
 
     @Test fun unavailableValuesRevealTheirOwnReasonAndCollapseAgain() {
-        val treatment = HerbicideRecommendationStore(context).recommend(3, 2, 5, 100.0, 4.0, 1.0, 3.0)
+        val treatment = ReferenceData.herbicideMatrix(context).recommend(3, 2, 5, 100.0, 4.0, 1.0, 3.0)
         val original = result(treatment).copy(areaM2 = 4.0)
         val current = mutableStateOf(original)
         compose.setContent { Viewport {
@@ -480,7 +482,7 @@ class RecommendationPresentationUiTest {
     }
 
     @Test fun measurementNotesStayWithResultsWithoutRepeatingTheirNumbersOrInterpretation() {
-        val treatment = HerbicideRecommendationStore(context).recommend(3, 2, 5, 100.0, 4.0, 1.0, 3.0)
+        val treatment = ReferenceData.herbicideMatrix(context).recommend(3, 2, 5, 100.0, 4.0, 1.0, 3.0)
         val original = result(treatment).copy(areaM2 = 4.0, volumeCm3 = 600_000, volumeMethod = "assumed")
         val current = mutableStateOf(original)
         compose.setContent { Viewport {
@@ -492,12 +494,14 @@ class RecommendationPresentationUiTest {
         compose.onNode(hasText("How these were estimated") and hasAnyAncestor(hasTestTag("preliminary-detection-summary")))
             .performScrollTo().performClick()
         compose.onNodeWithText("How these estimates work").assertDoesNotExist()
-        val methods = listOf(ResultText.EstimateGroundMethod, ResultText.EstimateAreaMethod,
-            ResultText.EstimateVolumeAssumedMethod, ResultText.EstimateCoverMethod, ResultText.AreaDisplayRounding)
-        methods.forEach { key -> compose.onNodeWithText(ResultWording.text(key)).performScrollTo().assertIsDisplayed() }
+        // Notes follow the result order (2026-11): area notes, then cover, then volume.
+        val methods = listOf(ResultWording.text(ResultText.EstimateGroundMethod), ResultWording.text(ResultText.EstimateAreaMethod),
+            ResultWording.text(ResultText.AreaDisplayRounding), groupedNote(ResultText.EstimateCoverMethod),
+            groupedNote(ResultText.EstimateVolumeAssumedMethod))
+        methods.forEach { text -> compose.onNodeWithText(text).performScrollTo().assertIsDisplayed() }
         methods.zipWithNext().forEach { (before, after) ->
-            val first = compose.onNodeWithText(ResultWording.text(before)).fetchSemanticsNode()
-            val next = compose.onNodeWithText(ResultWording.text(after)).fetchSemanticsNode()
+            val first = compose.onNodeWithText(before).fetchSemanticsNode()
+            val next = compose.onNodeWithText(after).fetchSemanticsNode()
             assertTrue(first.positionInRoot.y + first.size.height <= next.positionInRoot.y)
         }
         compose.onNodeWithText(original.detectionGuidanceEvidence().summary).assertDoesNotExist()
@@ -518,7 +522,7 @@ class RecommendationPresentationUiTest {
     }
 
     @Test fun groupedMeasurementsPrecedeCoverAndPersonalInterpretationWithoutDuplicates() {
-        val treatment = HerbicideRecommendationStore(context).recommend(3, 2, 5, 100.0, 4.0, 1.0, 3.0)
+        val treatment = ReferenceData.herbicideMatrix(context).recommend(3, 2, 5, 100.0, 4.0, 1.0, 3.0)
         val original = result(treatment).copy(areaM2 = 4.0, volumeCm3 = 600_000, volumeMethod = "assumed")
         val current = mutableStateOf(original)
         compose.setContent { Viewport {
@@ -576,7 +580,7 @@ class RecommendationPresentationUiTest {
     }
 
     @Test fun blueControlGuidanceRequiresSavedAnswersAndPreservesTheGreenResults() {
-        val treatment = HerbicideRecommendationStore(context).recommend(3, 2, 5, 100.0, 4.0, 1.0, 3.0)
+        val treatment = ReferenceData.herbicideMatrix(context).recommend(3, 2, 5, 100.0, 4.0, 1.0, 3.0)
         val original = result(treatment).copy(areaM2 = 4.0, volumeCm3 = 600_000, volumeMethod = "assumed")
         val record = mutableStateOf(SavedAnalysisRecord(1000, 1, "source.mp4", 10, RowMetadata(), original))
         val screen = mutableStateOf("results")
@@ -676,7 +680,7 @@ class RecommendationPresentationUiTest {
     }
 
     @Test fun personalCoverTargetCanBeSavedComparedEditedRemovedAndFailWithoutChangingResults() {
-        val treatment = HerbicideRecommendationStore(context).recommend(3, 2, 5, 100.0, 12.0, 4.0, 8.0)
+        val treatment = ReferenceData.herbicideMatrix(context).recommend(3, 2, 5, 100.0, 12.0, 4.0, 8.0)
         val original = result(treatment).copy(areaM2 = 12.0, volumeCm3 = 600_000, volumeMethod = "assumed")
         val target = mutableStateOf<Double?>(null)
         val allowSave = mutableStateOf(false)
@@ -738,7 +742,7 @@ class RecommendationPresentationUiTest {
 
     @Test fun closeClassSubtotalsAreSecondaryAndNotRoundedToTheSameTotal() {
         val total = 0.6328374157164093
-        val treatment = HerbicideRecommendationStore(context).recommend(2, 95, 97, 31.09324948540003,
+        val treatment = ReferenceData.herbicideMatrix(context).recommend(2, 95, 97, 31.09324948540003,
             total, 0.0007761436050322578, 0.6320612721113771)
         val original = result(treatment).copy(weedCount = 97, monocotCount = 2, dicotCount = 95, areaM2 = total)
         compose.setContent { Viewport {
@@ -763,7 +767,7 @@ class RecommendationPresentationUiTest {
     }
 
     @Test fun targetComparisonUsesPhysicalAreaAndExplicitTargetPercentageInBothUnits() {
-        val treatment = HerbicideRecommendationStore(context).recommend(3, 2, 5, 100.0, 6.5, 2.5, 4.0)
+        val treatment = ReferenceData.herbicideMatrix(context).recommend(3, 2, 5, 100.0, 6.5, 2.5, 4.0)
         val original = result(treatment).copy(areaM2 = 6.5)
         val current = mutableStateOf(original)
         val target = mutableStateOf(10.0)
@@ -802,7 +806,7 @@ class RecommendationPresentationUiTest {
     }
 
     @Test fun blueGuidanceIsTheOnlyNextStepAndKeepsBothNavigationFlows() {
-        val treatment = HerbicideRecommendationStore(context).recommend(3, 2, 5, 100.0, 12.0, 4.0, 8.0)
+        val treatment = ReferenceData.herbicideMatrix(context).recommend(3, 2, 5, 100.0, 12.0, 4.0, 8.0)
         val original = result(treatment).copy(areaM2 = 12.0)
         val record = mutableStateOf(SavedAnalysisRecord(1000, 1, "source.mp4", 10, RowMetadata(), original,
             personalCoverTargetPercent = 10.0))
@@ -880,7 +884,7 @@ class RecommendationPresentationUiTest {
     }
 
     @Test fun savedAnswersAreChangedWithEditOnly() {
-        val treatment = HerbicideRecommendationStore(context).recommend(3, 2, 5, 100.0, 4.0, 1.0, 3.0)
+        val treatment = ReferenceData.herbicideMatrix(context).recommend(3, 2, 5, 100.0, 4.0, 1.0, 3.0)
         val answers = GrowerContext(VineAge.TwoYears, VineGrowthStage.FruitDevelopment,
             HarvestExpectation.Yes, 1000, vineyardCountry = "US", vineyardRegion = "Oregon")
         val record = SavedAnalysisRecord(1000, 1, "source.mp4", 10, RowMetadata(), result(treatment), growerContext = answers)
@@ -906,6 +910,10 @@ class RecommendationPresentationUiTest {
             .performScrollTo().performClick()
     }
 
+    /** A note alone under its group heading ("Weed volume", "All estimates") is shown without its "Volume: " prefix. */
+    private fun groupedNote(key: ResultText) =
+        ResultWording.text(key).let { it.substringAfter(": ", it).replaceFirstChar { c -> c.uppercase() } }
+
     private fun openDisclosure(title: String) {
         val collapsed = hasText(title) and SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Collapsed")
         if (compose.onAllNodes(collapsed).fetchSemanticsNodes().isNotEmpty()) {
@@ -915,7 +923,7 @@ class RecommendationPresentationUiTest {
 
     private fun assertNarrative(text: String) {
         val scope = hasAnyAncestor(hasTestTag("guidance-${text.hashCode()}"))
-        guidanceCopy(text, loadGuidanceSummaries(context)).bullets.forEach {
+        guidanceCopy(text, ReferenceData.guidanceSummaries(context)).bullets.forEach {
             compose.onAllNodes(hasText(it) and scope).assertCountEquals(1)
         }
     }
@@ -981,8 +989,10 @@ class RecommendationPresentationUiTest {
 
     private fun screenshot(position: String) {
         val tag = if (position == "cover_target_dialog") "cover-target-dialog" else "recommendation"
+        // Review pictures only; the test tool cannot capture dialogs before Android 9.
+        if (tag == "cover-target-dialog" && android.os.Build.VERSION.SDK_INT < 28) return
         val bitmap = compose.onNodeWithTag(tag).captureToImage().asAndroidBitmap()
-        File(context.cacheDir, "recommendation_${width}_${(font * 100).toInt()}_$position.png").outputStream().use {
+        testOutput("recommendation_${width}_${(font * 100).toInt()}_$position.png").outputStream().use {
             bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
         }
     }

@@ -3,15 +3,17 @@ package com.paperweed.weedscanner.ml
 import android.graphics.BitmapFactory
 import android.util.Log
 import androidx.test.platform.app.InstrumentationRegistry
-import com.paperweed.weedscanner.ImagePoint
-import com.paperweed.weedscanner.LetterPaper
-import com.paperweed.weedscanner.solveGroundReference
+import com.paperweed.weedscanner.measure.*
+import com.paperweed.weedscanner.measure.ImagePoint
+import com.paperweed.weedscanner.measure.LetterPaper
+import com.paperweed.weedscanner.measure.solveGroundReference
+import com.paperweed.weedscanner.reference.*
+import kotlin.math.hypot
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import kotlin.math.hypot
 
 /**
  * Real vineyard frames (1080 x 1920) with a Letter sheet drawn in at a known camera height and

@@ -19,36 +19,37 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
-import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import androidx.test.espresso.Espresso
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
 import androidx.test.runner.lifecycle.Stage
-import androidx.test.espresso.Espresso
+import com.paperweed.weedscanner.guidance.*
 import com.paperweed.weedscanner.ui.GrowerQuestionsScreen
 import com.paperweed.weedscanner.ui.WeedScannerApp
-import com.paperweed.weedscanner.ui.theme.WeedScannerTheme
 import com.paperweed.weedscanner.ui.theme.WeedBackground
 import com.paperweed.weedscanner.ui.theme.WeedControlGuidanceContainer
+import com.paperweed.weedscanner.ui.theme.WeedScannerTheme
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
-import org.junit.Rule
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 
 class GrowerQuestionsFlowTest {
@@ -68,16 +69,15 @@ class GrowerQuestionsFlowTest {
     private fun record(id: Long) = SavedAnalysisRecord(id, 1, "same_source.mp4", 10, metadata, result)
 
     @Test fun answersSaveReopenAndStayWithTheirAnalysis() = checkFlow(414, 1f)
+
     @Test fun answersAndGuidanceFitSmallPhoneWithLargeText() = checkFlow(320, 1.5f)
 
     private fun checkFlow(width: Int, font: Float) {
-        val context = InstrumentationRegistry.getInstrumentation().context
-        val preferences = context.getSharedPreferences("weedscanner_analysis_history", 0)
-        val store = AnalysisHistoryStore(context)
+        val storage = testStorage()
         val records = mutableStateOf(listOf(record(200), record(100)))
         val state = mutableStateOf(AnalysisState())
         try {
-            store.save(records.value)
+            records.value.forEach(storage::saveDrive)
             compose.setContent {
                 BoxWithConstraints(Modifier.fillMaxSize()) {
                     CompositionLocalProvider(LocalDensity provides Density(constraints.maxWidth / 414f, font)) {
@@ -97,9 +97,11 @@ class GrowerQuestionsFlowTest {
                                     }, onDeleteAnalysisRecord = {}, onAnalyzeVideo = { _, _ -> }, onSaveVideoSetup = {},
                                     onDeleteVideo = {}, onImportVideo = {},
                                     onSaveGrowerContext = { record, answers ->
-                                        val updated = store.saveGrowerContext(record.id, answers)
-                                        if (updated != null) records.value = updated
-                                        updated != null
+                                        storage.saveGrowerContext(record.id, answers)
+                                        records.value = records.value.map {
+                                            if (it.id == record.id) it.copy(growerContext = answers) else it
+                                        }
+                                        true
                                     },
                                 )
                             }
@@ -151,7 +153,7 @@ class GrowerQuestionsFlowTest {
             compose.onNodeWithText("Sources and notes").performScrollTo().performClick()
             compose.onNodeWithText("EPA: Endangered Species Protection Bulletins").assertDoesNotExist()
             compose.runOnIdle {
-                val saved = AnalysisHistoryStore(context).load()
+                val saved = storage.blocking { loadDrives() }
                 assertEquals(VineAge.FirstYear, saved.single { it.id == 100L }.growerContext?.vineAge)
                 assertEquals("United States", saved.single { it.id == 100L }.growerContext?.vineyardCountry)
                 assertEquals("California", saved.single { it.id == 100L }.growerContext?.vineyardRegion)
@@ -180,15 +182,15 @@ class GrowerQuestionsFlowTest {
             choose("Harvest expected this season?", "Not sure")
             compose.onNodeWithText("Save & view guidance").performScrollTo().performClick()
             compose.runOnIdle {
-                val second = store.load().single { it.id == 200L }.growerContext!!
+                val second = storage.blocking { loadDrives() }.single { it.id == 200L }.growerContext!!
                 assertEquals(VineAge.Unknown, second.vineAge)
                 assertEquals(VineGrowthStage.Unknown, second.vineStage)
                 assertEquals(HarvestExpectation.Unknown, second.harvest)
                 assertEquals("United States", second.vineyardCountry)
                 assertEquals("California", second.vineyardRegion)
-                assertEquals(VineAge.FirstYear, store.load().single { it.id == 100L }.growerContext?.vineAge)
+                assertEquals(VineAge.FirstYear, storage.blocking { loadDrives() }.single { it.id == 100L }.growerContext?.vineAge)
             }
-        } finally { preferences.edit().clear().commit() }
+        } finally { }
     }
 
     @Test fun failedSaveKeepsAnswersAndShowsRecovery() {
@@ -226,7 +228,7 @@ class GrowerQuestionsFlowTest {
 
     private fun screenshot(name: String) {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        File(context.cacheDir, name).outputStream().use {
+        testOutput(name).outputStream().use {
             compose.onNodeWithTag("grower_page").captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it)
         }
     }

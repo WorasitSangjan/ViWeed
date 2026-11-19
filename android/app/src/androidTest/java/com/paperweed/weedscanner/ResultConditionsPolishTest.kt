@@ -35,6 +35,9 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.test.platform.app.InstrumentationRegistry
+import com.paperweed.weedscanner.guidance.*
+import com.paperweed.weedscanner.measure.*
+import com.paperweed.weedscanner.reference.*
 import com.paperweed.weedscanner.ui.AnalysisResultScreen
 import com.paperweed.weedscanner.ui.FieldGuidanceScreen
 import com.paperweed.weedscanner.ui.GrowerQuestionsScreen
@@ -51,14 +54,16 @@ class ResultConditionsPolishTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
 
     @Test fun normalPhone() = checkPages(414, 780, 1f)
+
     @Test fun narrowPhoneWithLargeText() = checkPages(320, 640, 1.5f)
+
     @Test fun landscape() = checkPages(640, 360, 1f)
 
     private fun checkPages(width: Int, height: Int, font: Float) {
         val metadata = RowMetadata(locationLabel = "North vineyard west row 124",
             gpsLocation = "44.123456, -120.123456", gpsAccuracyMeters = 5f)
         val video = SavedRowVideo(1, "/fixture/import_north_vineyard_row_124.mp4", metadata, 300)
-        val treatment = HerbicideRecommendationStore(context).recommend(2, 3, 5, 100.0, 4.0, 1.0, 3.0)
+        val treatment = ReferenceData.herbicideMatrix(context).recommend(2, 3, 5, 100.0, 4.0, 1.0, 3.0)
         val result = AnalysisResult(5, 2, 3, areaM2 = 4.0, volumeCm3 = 600_000,
             framesScanned = 1500, videoDurationSeconds = 300, avgDetectionsPerFrame = 2f,
             countingMethod = "feature_motion_tracks_v19", scanQuality = "Standard", samplingRate = "5 fps",
@@ -105,7 +110,7 @@ class ResultConditionsPolishTest {
         }
         fun capture(name: String) {
             checkText()
-            File(context.cacheDir, "polish_${width}_${height}_${(font * 100).toInt()}_$name.png").outputStream().use {
+            testOutput("polish_${width}_${height}_${(font * 100).toInt()}_$name.png").outputStream().use {
                 compose.onNodeWithTag("polished-pages").captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it)
             }
         }
@@ -138,7 +143,7 @@ class ResultConditionsPolishTest {
         // Same blue title and size as Basic control guidance.
         assertRole(hasText("Vineyard conditions"), 24, WeedText)
         assertRole(hasText("Back"), 14, WeedInfoText)
-        assertRole(hasTestTag("vineyard-analysis-context"), 14, WeedMutedText)
+        assertRole(hasTestTag("vineyard-analysis-context"), 14, WeedControlGuidanceMutedText) // grey on blue pages (DESIGN.md)
         // Vineyard location is a required question since 2026-11-08 (chosen below).
         compose.onNodeWithText("Vineyard conditions").performScrollTo()
         capture("conditions_header")

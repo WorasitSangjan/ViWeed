@@ -11,25 +11,29 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import com.paperweed.weedscanner.UnderVineZone
+import com.paperweed.weedscanner.measure.*
+import com.paperweed.weedscanner.measure.UnderVineZone
+import com.paperweed.weedscanner.reference.*
+import com.paperweed.weedscanner.ui.theme.WeedOverlaySurface
+import com.paperweed.weedscanner.ui.theme.WeedVideoBackground
+import com.paperweed.weedscanner.ui.theme.WeedZoneLine
+import com.paperweed.weedscanner.ui.theme.WeedZoneShade
 import kotlin.math.abs
 
-private val ZoneLine = Color(0xFFFFC828)
-private val OutsideShade = Color(0x8C000000)
+// The line yellow matches the lines drawn in the detected video (VideoFrameAnalyzer).
+private val ZoneLine = WeedZoneLine
+private val OutsideShade = WeedZoneShade
 
 /**
  * The two under-vine lines over a portrait picture (live preview or a video frame) shown with crop-to-fill
@@ -50,6 +54,7 @@ internal fun UnderVineZoneOverlay(
     onZoneChange: (UnderVineZone) -> Unit = {},
 ) {
     val measurer = rememberTextMeasurer()
+    val labelStyle = AppText.sectionLabel.copy(color = ZoneLine)
     val current by rememberUpdatedState(zone)
     val change by rememberUpdatedState(onZoneChange)
     BoxWithConstraints(modifier.fillMaxSize()) {
@@ -77,7 +82,7 @@ internal fun UnderVineZoneOverlay(
                 val share = toShare(pointer.position.y)
                 val z = current
                 val next = if (dragging == 0) z.copy(top = share.coerceAtMost(z.bottom - UnderVineZone.MinHeightShare))
-                    else z.copy(bottom = share.coerceAtLeast(z.top + UnderVineZone.MinHeightShare))
+                else z.copy(bottom = share.coerceAtLeast(z.top + UnderVineZone.MinHeightShare))
                 if (next.isValid) change(next)
             }
         }
@@ -95,12 +100,19 @@ internal fun UnderVineZoneOverlay(
                 if (editable) {
                     val handle = 14.dp.toPx() * if (dragging == index) 1.3f else 1f
                     drawCircle(ZoneLine, handle, Offset(size.width - 40.dp.toPx(), y))
-                    drawCircle(Color.Black, handle, Offset(size.width - 40.dp.toPx(), y), style = Stroke(2.dp.toPx()))
+                    drawCircle(WeedVideoBackground, handle, Offset(size.width - 40.dp.toPx(), y), style = Stroke(2.dp.toPx()))
                 }
                 if (!showLabels) return@forEachIndexed
-                val text = measurer.measure(label, TextStyle(color = ZoneLine, fontSize = 14.sp, fontWeight = FontWeight.Bold))
-                val textY = if (index == 0) y - text.size.height - 4.dp.toPx() else y + 4.dp.toPx()
-                drawText(text, topLeft = Offset(12.dp.toPx(), textY.coerceIn(0f, size.height - text.size.height)))
+                // Yellow text straight on a picture is unreadable over straw and soil, so each label sits on a dark plate.
+                val text = measurer.measure(label, labelStyle)
+                val padX = AppSpace.S.toPx()
+                val padY = AppSpace.Xxs.toPx()
+                val plateH = text.size.height + 2 * padY
+                val plateY = (if (index == 0) y - plateH - AppSpace.Xs.toPx() else y + AppSpace.Xs.toPx())
+                    .coerceIn(0f, (size.height - plateH).coerceAtLeast(0f))
+                drawRoundRect(WeedOverlaySurface, Offset(AppSpace.S.toPx(), plateY), Size(text.size.width + 2 * padX, plateH),
+                    CornerRadius(AppSpace.Xs.toPx()))
+                drawText(text, topLeft = Offset(AppSpace.S.toPx() + padX, plateY + padY))
             }
         }
     }

@@ -1,5 +1,6 @@
 package com.paperweed.weedscanner
 
+import com.paperweed.weedscanner.measure.*
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue

@@ -1,36 +1,37 @@
 package com.paperweed.weedscanner.ml
 
 import android.media.MediaMetadataRetriever
-import android.os.PowerManager
 import android.os.Debug
+import android.os.PowerManager
 import android.util.Log
 import androidx.test.platform.app.InstrumentationRegistry
 import com.paperweed.weedscanner.RowMetadata
 import com.paperweed.weedscanner.ScanQuality
-import org.json.JSONArray
-import org.json.JSONObject
-import org.junit.Assert.assertTrue
-import org.junit.Assert.assertEquals
-import org.junit.Test
+import com.paperweed.weedscanner.testOutput
 import java.io.File
 import kotlin.math.abs
+import org.json.JSONArray
+import org.json.JSONObject
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
 
 class RuntimePipelineTest {
     @Test(timeout = 1_200_000)
     fun captureOriginalPipeline() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val report = runCases(preferGpu = false)
-        File(context.filesDir, "runtime_pipeline_baseline.json").writeText(report.toString(2))
+        testOutput("runtime_pipeline_baseline.json").writeText(report.toString(2))
     }
 
     @Test(timeout = 600_000)
     fun validateGpuAgainstOriginalPipeline() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        val baseline = JSONObject(File(context.filesDir, "runtime_pipeline_baseline.json").readText())
+        val baseline = JSONObject(testOutput("runtime_pipeline_baseline.json").readText())
         val pooled = InstrumentationRegistry.getArguments().getString("pooledInput") == "true"
         val revised = runCases(preferGpu = true, pooledInput = pooled)
         val comparison = JSONObject().put("baseline", baseline).put("gpu", revised)
-        File(context.filesDir, "runtime_pipeline_comparison.json").writeText(comparison.toString(2))
+        testOutput("runtime_pipeline_comparison.json").writeText(comparison.toString(2))
         val originalCases = baseline.getJSONArray("cases")
         val gpuCases = revised.getJSONArray("cases")
         assertEquals(originalCases.length(), gpuCases.length())
@@ -82,7 +83,7 @@ class RuntimePipelineTest {
             }
         }
         comparison.put("parityPassed", true)
-        File(context.filesDir, "runtime_pipeline_comparison.json").writeText(comparison.toString(2))
+        testOutput("runtime_pipeline_comparison.json").writeText(comparison.toString(2))
     }
 
     @Test
@@ -134,7 +135,7 @@ class RuntimePipelineTest {
                     assertEquals("LiteRT GPU FP32", model.backendName)
                     val memory = Debug.MemoryInfo()
                     Debug.getMemoryInfo(memory)
-                    File(context.filesDir, "runtime_gpu_memory.json").writeText(JSONObject()
+                    testOutput("runtime_gpu_memory.json").writeText(JSONObject()
                         .put("backend", model.backendName).put("detections", boxes.size)
                         .put("processPssKb", memory.totalPss).put("memoryStatsKb", JSONObject(memory.memoryStats))
                         .put("nativeHeapAllocatedBytes", Debug.getNativeHeapAllocatedSize())
@@ -149,7 +150,7 @@ class RuntimePipelineTest {
     fun defaultPipelineUsesGpu() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val source = File(checkNotNull(InstrumentationRegistry.getArguments().getString("sourceVideoPath")))
-        val clip = File(context.cacheDir, "runtime_default_smoke.mp4")
+        val clip = testOutput("runtime_default_smoke.mp4")
         copyVideoSection(source, clip, 24_000_000L, 26_000_000L)
         try {
             val result = VideoFrameAnalyzer(context).analyzeVideo(clip.absolutePath)
@@ -213,7 +214,7 @@ class RuntimePipelineTest {
         val metadata = RowMetadata(cameraHeightMeters = "1.2", tiltDegrees = "55",
             rowLengthMeters = "30", horizontalFovDegrees = "53", verticalFovDegrees = "41", fovSource = "Manual input")
         for (startUs in listOf(24_000_000L, 48_000_000L, -1L)) {
-            val clip = if (startUs < 0) source else File(context.cacheDir, "runtime_pipeline_$startUs.mp4")
+            val clip = if (startUs < 0) source else testOutput("runtime_pipeline_$startUs.mp4")
             if (startUs >= 0) copyVideoSection(source, clip, startUs, startUs + 4_000_000L)
             try {
                 val qualities = if (startUs < 0) listOf(ScanQuality.Fast) else ScanQuality.entries
@@ -244,7 +245,7 @@ class RuntimePipelineTest {
                                 }
                             })
                         cases.put(entry)
-                        File(context.filesDir, "runtime_pipeline_progress.json").writeText(report.toString(2))
+                        testOutput("runtime_pipeline_progress.json").writeText(report.toString(2))
                         val video = MediaMetadataRetriever()
                         try {
                             video.setDataSource(output.absolutePath)

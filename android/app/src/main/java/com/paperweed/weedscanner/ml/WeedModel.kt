@@ -2,8 +2,8 @@ package com.paperweed.weedscanner.ml
 
 import android.content.Context
 import com.paperweed.inference.InferenceBackend
-import java.nio.ByteBuffer
 import java.io.File
+import java.nio.ByteBuffer
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -204,4 +204,3 @@ private fun ModelDetection.intersectionArea(other: ModelDetection): Float {
     val bottom = min(bottom, other.bottom)
     return max(0f, right - left) * max(0f, bottom - top)
 }
-

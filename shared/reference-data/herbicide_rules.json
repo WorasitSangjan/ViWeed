@@ -1,5 +1,10 @@
 {
-  "version": 21,
+  "schemaVersion": 1,
+  "reviewedOn": "2026-11-16",
+  "reviewAfter": "2027-02-14",
+  "reviewedBy": "Claude (AI assistant), checked against the cited sources; not a review by a person",
+  "reviewRecord": "android/docs/REFERENCE_REVIEW_20261116.md",
+  "version": 22,
   "name": "Vineyard herbicide recommendation source matrix",
   "canonicalSource": "vineyard_herbicide_recommendation_matrix.xlsx",
   "scope": {
@@ -10,13 +15,13 @@
       "Oregon",
       "Pacific Northwest"
     ],
-    "validationStatus": "Version 21 removes diuron: its only EPA label is a 2011 snapshot, and newer university guides describe conditions (trunk diameter, organic matter) that it does not show. Version 20 incorporates the October 20, 2026 selected-label CDMS comparison and independently checked EPA restrictions for the existing 19 ingredients. Marketed-label grape-use gaps and unmatched historical products require label review; a matching interval is not registration verification. See docs/CDMS_LABEL_COMPARISON_20261020.md for scope and unresolved differences. The original Excel-derived version 18 is preserved in docs/archive. The preliminary category engine is unchanged; 2,4-D remains outside its general broadleaf candidates. No use approval or application rates are provided."
+    "validationStatus": "Version 22 adds sources and plain wording to the general notes (checked 2026-11-16, docs/REFERENCE_REVIEW_20261116.md). Version 21 removes diuron: its only EPA label is a 2011 snapshot, and newer university guides describe conditions (trunk diameter, organic matter) that it does not show. Version 20 incorporates the October 20, 2026 selected-label CDMS comparison and independently checked EPA restrictions for the existing 19 ingredients. Marketed-label grape-use gaps and unmatched historical products require label review; a matching interval is not registration verification. See docs/CDMS_LABEL_COMPARISON_20261020.md for scope and unresolved differences. The original Excel-derived version 18 is preserved in docs/archive. The preliminary category engine is unchanged; 2,4-D remains outside its general broadleaf candidates. No use approval or application rates are provided."
   },
   "purpose": "Offline preliminary treatment-category rules for WeedScanner. Not a product label or final spray recommendation.",
   "globalSafetyNote": "Preliminary only. This is not a product or rate recommendation. Before choosing a product or rate, verify the current product label, crop and site, state registration, vine age, weed stage and species, PHI, REI, PPE, maximum seasonal use, and drift restrictions.",
-  "regionScopeNote": "This guidance is built from California, Oregon, and Pacific Northwest sources (UC IPM, the PNW Handbook, OSU Extension) and has not been verified for other regions or countries. Specific restrictions such as pre-harvest intervals, vine-age limits, and soil or groundwater rules are drawn from those sources and may not match your local regulations. Ingredient legality also varies by country: for example, paraquat is banned in the European Union and many other countries even though it is registered for use in the United States. Always confirm which active ingredients and products are legally registered and permitted in your own country and region before use.",
+  "regionScopeNote": "These references come from California, Oregon and Pacific Northwest sources (UC IPM, PNW Handbook, OSU Extension) and are not checked for other places. Local rules may differ. What is legal also differs by country: paraquat, for example, is not approved in the European Union. Confirm local registration before use.",
   "densityAssessmentNote": "Precision weed-management research uses a weed density or ground-cover threshold as the trigger for treatment, not the presence of any weed at all (the economic threshold concept). Ground cover here is compared against a reference range from that research that has not been validated locally. Weed density per square meter has no defensible numeric threshold for vineyards, so it is not classified. Use both as context alongside your own field judgment, not as an automatic treatment trigger.",
-  "multiTypeTreatmentNote": "When both grass and broadleaf weeds are above the treatment threshold, there are three common approaches, not one default: (1) tank-mix a compatible grass-selective and broadleaf-selective product into a single pass, (2) use one broad-spectrum product instead (see the combined option below), or (3) apply each product in a separate pass. Tank-mixing carries real compatibility risk. Published row-crop research (peanut, soybean, cotton) documents that several broadleaf herbicides, including dicamba, imazapic, bentazon and 2,4-DB, antagonize and reduce grass control when tank-mixed with clethodim, one of the grass-selective candidates here. Those broadleaf products are not this app's vineyard candidates, and the same antagonism has not been shown for them, so read this as a caution by analogy, not a confirmed vineyard result. Mixing order can also cause physical incompatibility. This app cannot verify product-specific tank-mix compatibility. Check both product labels, follow the labeled mixing order, and jar-test a small batch before filling the tank.",
+  "multiTypeTreatmentNote": "When both grasses and broadleaf weeds need control, there are three options: mix two compatible products in one tank, use one broad-spectrum product, or spray each product separately. Mixing can weaken control: in peanut, clethodim controlled grasses less well when mixed with imazapic, or with bentazon plus 2,4-DB. Results for dicamba in soybean are mixed. Check both labels, follow the mixing order and test a small batch first.",
   "pressureRules": {
     "metric": "weeds_per_square_meter",
     "lowMaximumWeedsPerM2": null,
@@ -27,9 +32,9 @@
     "metric": "percent_weed_ground_cover",
     "lowMaximumPercent": 0.5,
     "highMinimumPercent": 1.5,
-    "referenceRange": "Precision-spraying literature reports weed cover thresholds in roughly the 0.5% to 1.5% range, from row-crop studies (cereals, corn, soybean). The specific primary source for this range could not be verified, so treat it as an unverified reference figure, not a vineyard value.",
-    "validationStatus": "Active as an external reference range only. Not validated for this crop/region; treat tier labels as context, not a treatment trigger.",
-    "vineAgeCaveat": "This range was not derived from vineyard data, let alone young-vine data. Weed competition severity in vineyards depends heavily on vine age: reviews report weeds reducing one-year-old vine dry mass by as much as 80% and node counts by around 28% (we could not trace these figures to primary papers), while a separate study in a mature vineyard found no significant yield impact even at high weed density. This app is currently scoped to young, establishing vineyards (roughly 0 to 5 years old), where weed competition is known to be most damaging, so treating before ground cover reaches the published 0.5% to 1.5% range may be reasonable rather than waiting for it, since that range reflects other crops and was not validated for young vines.",
+    "referenceRange": "A sprayer study in corn and soybean used 0.5% weed cover as its cutoff for spraying, which saved 48% of herbicide. It is not a vineyard rule. The 1.5% upper value could not be confirmed.",
+    "validationStatus": "Not used by the app: weed cover is shown without a tier.",
+    "vineAgeCaveat": "This cutoff was not made for vineyards. Weeds can slow young vines early: in a pot study, young vines grown with horseweed had about 20% less growth.",
     "tierExplanations": {
       "not_calculated": {
         "label": "Not calculated",
@@ -40,25 +45,32 @@
         "explanation": "Ground cover was calculated for this scan, but this app does not yet have a locally validated threshold to classify it against."
       },
       "below_threshold": {
-        "label": "Below the usual treatment range",
-        "explanation": "Precision-spraying research generally finds that treating very sparse weed cover does not reliably justify the herbicide cost. The cutoff used here is a reference figure from that row-crop literature, not a rule for this site or for young vines, so monitoring may be enough for older vines but is not assured for young ones (see the vine-age note)."
+        "label": "Below 0.5% cover",
+        "explanation": "Below the 0.5% cutoff a row-crop sprayer study used to skip spraying. This is not a vineyard rule; young vines may still need weed control."
       },
       "within_threshold": {
-        "label": "Within the usual treatment range",
-        "explanation": "Ground cover falls inside the reference range where precision-spraying research treats weeds as worth targeting. This is a reasonable point to plan treatment, subject to the label, safety, and legal checks below."
+        "label": "0.5% to 1.5% cover",
+        "explanation": "At or above the 0.5% cutoff a row-crop sprayer study used for spraying. This is not a vineyard rule. Check the field, label and local rules before deciding."
       },
       "above_threshold": {
-        "label": "Above the usual treatment range",
-        "explanation": "Ground cover is above the reference range from precision-spraying research. Treatment is likely warranted here; prioritize this area if you are managing multiple rows."
+        "label": "Above 1.5% cover",
+        "explanation": "Well above the 0.5% cutoff a row-crop sprayer study used for spraying. This is not a vineyard rule. Check the field, label and local rules before deciding."
       }
-    }
+    },
+    "sourceIds": [
+      "tian1999",
+      "alcorta2011"
+    ]
   },
   "carrierVolumeGuidance": {
     "literPerSquareMeter": 0.0561,
     "gallonsPerAcreEquivalent": 60,
-    "basis": "UC IPM: under-vine directed contact-herbicide sprays need 60 or more gallons per acre for adequate coverage at the vine trunk base.",
-    "applicability": "The area used here is the camera's view width times the row length you entered, which is usually wider than the strip you actually spray under the vines, so treat this as an upper estimate. It is a general coverage figure for directed under-vine sprays, applied across all categories in this database, and it is a carrier (water/solution) volume, not a chemical dose. Confirm against your sprayer calibration and the specific product label before use; sprayer output can be verified using the ISO 5682-2 and ISO 5682-3 test methods.",
-    "sourceUrl": "https://ipm.ucanr.edu/agriculture/grape/weed-management-in-organic-vineyards/"
+    "basis": "UC IPM's organic-vineyard guide: organic contact herbicides need good coverage, 60 gallons per acre or more.",
+    "applicability": "Not used by the app. A rough guide for under-vine sprays, not a chemical dose. Check your sprayer and the product label.",
+    "sourceUrl": "https://ipm.ucanr.edu/agriculture/grape/weed-management-in-organic-vineyards/",
+    "sourceIds": [
+      "ucipm_organic"
+    ]
   },
   "rules": [
     {
@@ -237,7 +249,7 @@
       "exampleProduct": "Shark EW",
       "wssaGroup": "14",
       "category": "Broadleaf/contact postemergence",
-      "keyNotes": "Ground-only directed or hooded treatment in row middles or strips for emerged listed weeds. It does not provide residual prevention by itself. Sucker management is a separate use, not inferred from weed detections.",
+      "keyNotes": "Ground-only directed or hooded treatment in row middles or strips for emerged listed weeds. It does not provide residual prevention by itself. Sucker management is a separate use, not inferred from weed detections. The reviewed label is printed as Aim EW; EPA lists Shark EW as an alternate brand of this registration.",
       "restrictionsSafetyFlags": "Do not use on seedling or newly transplanted vines. Confirm transplant status, including replacements; year class alone does not verify establishment. Prevent spray contact with desirable fruit, green stems, leaves and blooms. Confirm listed broadleaf species, coverage and the exact container label. The reviewed grape use requires at least 14 days between applications; include preplant treatments when checking seasonal limits.",
       "databaseStatus": "Exact label reference only; current container and local registration remain unverified. Not approval, a rate or a treatment trigger.",
       "primarySources": "Reviewed EPA product-label snapshots; see product_references.json for scoped rules and evidence sections",
@@ -400,7 +412,7 @@
       "wssaGroup": "14",
       "category": "Residual/preemergence mixed prevention",
       "keyNotes": "This assessed pattern is residual prevention, not an automatic treatment of the detected weeds. Grapes must be trellised, staked or free-standing; protect foliage and green bark and check special own-rooted planting precautions.",
-      "restrictionsSafetyFlags": "Grapes established less than two years require the label's trellis-height or nonporous protection condition. Confirm young replacements and root depth; this is not a blanket young-vine approval. Confirm grape type. Table grapes have a final-harvest-to-budbreak window; juice, raisin and wine grapes require shielding during the stated growing-season window. These types were not asked. Confirm soil texture, activation, crop-contact/dust protection, nearby sensitive crops and application history. Do not mow treated areas between budbreak and final harvest. This is the Valor master snapshot for EPA 59639-99, which lists Chateau SW as an alternate brand. Confirm the actual Chateau SW container directions; do not substitute a liquid formulation.",
+      "restrictionsSafetyFlags": "Grapes established less than two years require the label's trellis-height or nonporous protection condition. Confirm young replacements and root depth; this is not a blanket young-vine approval. Confirm grape type. Table grapes have a final-harvest-to-budbreak window; juice, raisin and wine grapes require shielding during the stated growing-season window. These types were not asked. Confirm soil texture, activation, crop-contact/dust protection, nearby sensitive crops and application history. Do not mow treated areas between budbreak and final harvest. This is the Valor master snapshot for EPA 59639-99; EPA's product register lists Chateau Herbicide SW as an alternate brand. Confirm the actual Chateau SW container directions; do not substitute a liquid formulation.",
       "databaseStatus": "Exact label reference only; current container and local registration remain unverified. Not approval, a rate or a treatment trigger.",
       "primarySources": "Reviewed EPA product-label snapshots; see product_references.json for scoped rules and evidence sections",
       "sourceUrls": [
@@ -503,94 +515,44 @@
   ],
   "sources": [
     {
-      "source": "UC IPM Grape Herbicide Treatment Table",
-      "useInDatabase": "Core active ingredient, timing, WSSA group, REI/PHI, comments.",
-      "url": "https://ipm.ucanr.edu/agriculture/grape/herbicide-treatment-table/"
+      "id": "tian1999",
+      "title": "Tian, Reid and Hummel (1999), precision sprayer in corn and soybean, Transactions of the ASAE 42(4):893-900",
+      "url": "https://doi.org/10.13031/2013.13269"
     },
     {
-      "source": "Losses Caused by Weeds and Economic Thresholds for Control (Mitich, UC ANR)",
-      "useInDatabase": "Basis for the vineAgeCaveat figures on weed competition severely reducing young-vine dry mass and node counts.",
-      "url": "https://my.ucanr.edu/repository/fileaccess.cfm?article=161103&p=AJXPRL"
+      "id": "alcorta2011",
+      "title": "Alcorta et al. (2011), horseweed competition with young grapevines, Weed Science 59(4):489-494",
+      "url": "https://doi.org/10.1614/WS-D-10-00186.1"
     },
     {
-      "source": "Threshold of Horseweed (Conyza canadensis) in a mature raisin vineyard",
-      "useInDatabase": "Basis for the vineAgeCaveat contrast: mature vines tolerating weed density without significant yield impact, unlike young vines.",
-      "url": "https://www.tandfonline.com/doi/pdf/10.1080/15538362.2010.510424"
+      "id": "burke2004",
+      "title": "Burke et al. (2004), clethodim and imazapic in peanut, Weed Technology 18(1):88-92",
+      "url": "https://doi.org/10.1614/WT-03-026R"
     },
     {
-      "source": "UC IPM Weed Management in Organic Vineyards",
-      "useInDatabase": "Basis for the 60+ gallons/acre directed-spray coverage guidance for under-vine contact herbicides.",
+      "id": "underwood2016",
+      "title": "Underwood et al. (2016), dicamba added to clethodim in soybean, Weed Technology 30:639-647",
+      "url": "https://doi.org/10.1614/WT-D-16-00016.1"
+    },
+    {
+      "id": "eu_paraquat2007",
+      "title": "EU General Court, Case T-229/04 Sweden v Commission (2007), paraquat approval annulled",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62004TJ0229"
+    },
+    {
+      "id": "ucipm_organic",
+      "title": "UC IPM, Weed management in organic vineyards",
       "url": "https://ipm.ucanr.edu/agriculture/grape/weed-management-in-organic-vineyards/"
-    },
-    {
-      "source": "ASABE S572 - Spray Nozzle Classification by Droplet Spectra",
-      "useInDatabase": "Basis for the coarser-droplet-classification drift-reduction guidance added to the dicot rule's safety gate.",
-      "url": "https://elibrary.asabe.org/abstract.asp?aid=51101"
-    },
-    {
-      "source": "ISO 5682-2/5682-3 - Equipment for crop protection, spraying equipment test methods",
-      "useInDatabase": "Basis for the sprayer output/volume-per-hectare calibration verification note on the carrier volume estimate.",
-      "url": "https://www.iso.org/standard/60054.html"
-    },
-    {
-      "source": "Farm Progress: Check antagonism before pulling trigger on tank-mixed herbicides",
-      "useInDatabase": "Basis for multiTypeTreatmentNote: documents antagonism between clethodim and broadleaf herbicides (dicamba, imazapic, 2,4-DB) reducing grass control in tank mixes.",
-      "url": "https://www.farmprogress.com/weeds/check-antagonism-before-pulling-trigger-on-tank-mixed-herbicides"
-    },
-    {
-      "source": "UF/IFAS EDIS: Ensuring Pesticide Compatibility in Tank Mixes",
-      "useInDatabase": "Basis for multiTypeTreatmentNote: mixing order and physical/chemical compatibility risks when combining herbicide products.",
-      "url": "https://edis.ifas.ufl.edu/publication/PI301"
-    },
-    {
-      "source": "Economic threshold concept for weed management in crops (Indian Journal of Weed Science)",
-      "useInDatabase": "Basis for densityAssessmentNote: treatment is normally justified only once weed density/cover crosses a threshold, not for every weed found.",
-      "url": "https://www.isws.org.in/IJWSn/File/2021_53_Issue-1_1-13.pdf"
-    },
-    {
-      "source": "Patch spraying of weeds in spring cereals (Acta Agriculturae Scandinavica)",
-      "useInDatabase": "General background on threshold-based patch spraying in cereals (reports 53 to 64% herbicide reductions under a weed damage threshold model). It does not itself state the 0.5% to 1.5% cover range.",
-      "url": "https://www.tandfonline.com/doi/full/10.1080/09064710600914202"
-    },
-    {
-      "source": "UC IPM Integrated Weed Management",
-      "useInDatabase": "Recommendation logic: preemergence vs postemergence, grass-selective herbicides, glyphosate caution.",
-      "url": "https://ipm.ucanr.edu/agriculture/grape/integrated-weed-management/"
-    },
-    {
-      "source": "PNW Vineyard and Grape Weed Handbook",
-      "useInDatabase": "Regional vineyard weed management, resistance and vegetation management notes.",
-      "url": "https://pnwhandbooks.org/weed/horticultural/orchards-vineyards/vineyard-grape"
-    },
-    {
-      "source": "OSU Wine Grape Pest Management Guide",
-      "useInDatabase": "Oregon grape timing, product/rate context, label cautions.",
-      "url": "https://extension.oregonstate.edu/catalog/em-8413-pest-management-guide-wine-grapes-oregon"
-    },
-    {
-      "source": "EPA Pesticide Product Label System API",
-      "useInDatabase": "Final product-label lookup and current registration/label verification.",
-      "url": "https://www.epa.gov/pesticide-labels/pesticide-product-label-system-ppls-application-program-interface-api"
-    },
-    {
-      "source": "WSSA Herbicide Groups",
-      "useInDatabase": "Mode-of-action group references for resistance rotation.",
-      "url": "https://wssa.net/weed/herbicides/"
-    },
-    {
-      "source": "Penn State Vineyard Drift Note",
-      "useInDatabase": "Drift risk for PGR herbicides near vineyards.",
-      "url": "https://extension.psu.edu/burndown-herbicides-drift-and-vineyards"
-    },
-    {
-      "source": "OSU Herbicide Drift and Vineyards",
-      "useInDatabase": "Grape sensitivity to herbicide drift and label/legal cautions.",
-      "url": "https://extension.oregonstate.edu/catalog/em-9132-are-your-weed-control-products-damaging-nearby-vineyards"
-    },
-    {
-      "source": "Internal Accuracy Review (vineyard_herbicide_recommendation_matrix.xlsx, Accuracy Review sheet)",
-      "useInDatabase": "Recheck against UC IPM/PNW/OSU/EPA that added napropamide and flazasulfuron and strengthened restricted-use gates for clethodim, indaziflam, diuron, and simazine.",
-      "url": "vineyard_herbicide_recommendation_matrix.xlsx#Accuracy Review"
     }
-  ]
+  ],
+  "noteSourceIds": {
+    "regionScopeNote": [
+      "eu_paraquat2007"
+    ],
+    "multiTypeTreatmentNote": [
+      "burke2004",
+      "underwood2016"
+    ]
+  },
+  "reviewedFileSha256": "8da4852761d28945d61026c32e5bc5fedd899b509ee81788ad83f88df9bd697f"
 }

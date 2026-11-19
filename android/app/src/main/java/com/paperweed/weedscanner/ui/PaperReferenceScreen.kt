@@ -1,6 +1,5 @@
 package com.paperweed.weedscanner.ui
 
-import com.paperweed.weedscanner.toFovSourceLabel
 import android.graphics.Bitmap
 import android.media.MediaMetadataRetriever
 import androidx.compose.foundation.Canvas
@@ -24,7 +23,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Text
@@ -49,33 +47,35 @@ import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
-import com.paperweed.weedscanner.A4Paper
-import com.paperweed.weedscanner.GroundReferenceResult
-import com.paperweed.weedscanner.ImagePoint
-import com.paperweed.weedscanner.LetterPaper
-import com.paperweed.weedscanner.ReferenceSize
+import com.paperweed.weedscanner.R
 import com.paperweed.weedscanner.SavedRowVideo
-import com.paperweed.weedscanner.TiltTimeline
+import com.paperweed.weedscanner.measure.*
+import com.paperweed.weedscanner.measure.A4Paper
+import com.paperweed.weedscanner.measure.GroundReferenceResult
+import com.paperweed.weedscanner.measure.ImagePoint
+import com.paperweed.weedscanner.measure.LetterPaper
+import com.paperweed.weedscanner.measure.MeasurementUnits
+import com.paperweed.weedscanner.measure.ReferenceSize
+import com.paperweed.weedscanner.measure.TiltTimeline
+import com.paperweed.weedscanner.measure.paperReference
+import com.paperweed.weedscanner.measure.recordedSensorTilt
+import com.paperweed.weedscanner.measure.sensorTiltNear
+import com.paperweed.weedscanner.measure.solveGroundReference
+import com.paperweed.weedscanner.measure.withPaperReference
+import com.paperweed.weedscanner.measure.withoutPaperReference
 import com.paperweed.weedscanner.ml.PaperFinder
-import com.paperweed.weedscanner.paperReference
-import com.paperweed.weedscanner.recordedSensorTilt
-import com.paperweed.weedscanner.sensorTiltNear
-import com.paperweed.weedscanner.solveGroundReference
-import com.paperweed.weedscanner.withPaperReference
-import com.paperweed.weedscanner.withoutPaperReference
-import com.paperweed.weedscanner.MeasurementUnits
+import com.paperweed.weedscanner.reference.*
+import com.paperweed.weedscanner.toFovSourceLabel
 import com.paperweed.weedscanner.ui.theme.WeedError
-import com.paperweed.weedscanner.ui.theme.WeedMutedText
 import com.paperweed.weedscanner.ui.theme.WeedOutlineVariant
 import com.paperweed.weedscanner.ui.theme.WeedOverlayWarning
 import com.paperweed.weedscanner.ui.theme.WeedPrimary
-import com.paperweed.weedscanner.ui.theme.WeedSecondary
 import com.paperweed.weedscanner.ui.theme.WeedText
 import com.paperweed.weedscanner.ui.theme.WeedVideoBackground
 import java.util.Locale
@@ -99,9 +99,9 @@ internal fun PaperReferenceScreen(
 ) {
     AppScreen {
         AppBackButton(onBack)
-        AppScreenTitle("Paper reference")
+        AppScreenTitle(stringResource(R.string.paper_reference_paper_reference), overline = stringResource(R.string.paper_reference_prepare_this_video))
         if (video == null) {
-            AppCard { ExplainerText("Open Video and tap Detect on a saved row video.") }
+            AppCard { ExplainerText(stringResource(R.string.video_open_video_and_tap_detect)) }
             return@AppScreen
         }
         PaperReferenceContent(video, onSave, onEditSetup)
@@ -213,12 +213,12 @@ private fun PaperReferenceContent(video: SavedRowVideo, onSave: (SavedRowVideo) 
             ?: video.metadata.recordedSensorTilt()?.measuredDegrees?.toDoubleOrNull()
     }
 
-    AppCard(title = "1. Pick a frame") {
-        ExplainerText("These are the first 15 seconds of the video, one frame every half second. Pick one where the paper lies flat and all 4 corners show.")
+    NumberedResultCard(1, stringResource(R.string.paper_reference_pick_a_frame), gap = AppSpace.S) {
+        ExplainerText(stringResource(R.string.paper_reference_these_are_the_first_15))
         when {
             stripError != null -> Text(stripError!!, color = WeedError, style = AppText.label)
-            thumbnails.isEmpty() -> ExplainerText("Loading frames…")
-            searching -> ExplainerText("Looking for the paper…")
+            thumbnails.isEmpty() -> ExplainerText(stringResource(R.string.paper_reference_loading_frames))
+            searching -> ExplainerText(stringResource(R.string.paper_reference_looking_for_the_paper))
             found.isNotEmpty() -> ExplainerText("Paper found in ${found.size} frame${if (found.size == 1) "" else "s"} (marked \u201cpaper\u201d).")
         }
         LazyRow(horizontalArrangement = Arrangement.spacedBy(AppSpace.S)) {
@@ -228,8 +228,9 @@ private fun PaperReferenceContent(video: SavedRowVideo, onSave: (SavedRowVideo) 
                     Image(
                         image, contentDescription = "Frame at ${formatSeconds(time)}",
                         modifier = Modifier.height(96.dp).aspectRatio(image.width / image.height.toFloat())
-                            .clip(RoundedCornerShape(6.dp))
-                            .border(if (selected) 3.dp else 1.dp, if (selected) WeedSecondary else WeedOutlineVariant, RoundedCornerShape(6.dp))
+                            .clip(RoundedCornerShape(AppSpace.InnerRadius))
+                            .border(if (selected) 3.dp else 1.dp, if (selected) AppLink else WeedOutlineVariant,
+                                RoundedCornerShape(AppSpace.InnerRadius))
                             .clickable(role = Role.Button) {
                                 if (time != selectedMillis) {
                                     selectedMillis = time
@@ -241,35 +242,35 @@ private fun PaperReferenceContent(video: SavedRowVideo, onSave: (SavedRowVideo) 
                                 }
                             },
                     )
-                    Text(formatSeconds(time), color = if (selected) WeedText else WeedMutedText, style = AppText.label)
-                    if (found.containsKey(time)) Text("paper", color = WeedSecondary, style = AppText.label, fontWeight = FontWeight.Bold)
+                    Text(formatSeconds(time), color = if (selected) WeedText else AppMuted, style = AppText.label)
+                    if (found.containsKey(time)) Text(stringResource(R.string.paper_reference_paper), color = AppLink, style = AppText.sectionLabel)
                 }
             }
         }
     }
 
-    AppCard(title = "2. Tap the 4 corners") {
-        ExplainerText("Tap each corner of the paper. Drag a point to adjust it; a magnifier shows while you drag.")
+    NumberedResultCard(2, stringResource(R.string.paper_reference_tap_the_4_corners), gap = AppSpace.S) {
+        ExplainerText(stringResource(R.string.paper_reference_tap_each_corner_of_the))
         val current = frame
         if (current == null) {
-            ExplainerText("Loading frame…")
+            ExplainerText(stringResource(R.string.paper_reference_loading_frame))
         } else {
             if (cornersFromFinder && corners.size == 4) {
-                Text("Found automatically. Check each corner; drag any that are off.", color = WeedText, style = AppText.body)
+                Text(stringResource(R.string.paper_reference_found_automatically_check_each_corner), color = WeedText, style = AppText.body)
             }
             CornerPicker(current, corners, onEdit = { restoredFrame = null; cornersFromFinder = false })
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text("Corners: ${corners.size} of 4", Modifier.weight(1f), color = WeedText, style = AppText.body)
-                if (corners.isNotEmpty()) AppPillButton("Clear corners", { corners.clear(); restoredFrame = null; cornersFromFinder = false })
+                if (corners.isNotEmpty()) AppPillButton(stringResource(R.string.paper_reference_clear_corners), { corners.clear(); restoredFrame = null; cornersFromFinder = false })
             }
         }
     }
 
-    AppCard(title = "3. Paper size") {
+    NumberedResultCard(3, stringResource(R.string.paper_reference_paper_size), gap = AppSpace.S) {
         // Standard sheet sizes, shown in the units chosen in Setup.
         SizeChoiceRow(LetterPaper.labelIn(units), sizeChoice == SizeChoice.Letter) { sizeChoice = SizeChoice.Letter }
         SizeChoiceRow(A4Paper.labelIn(units), sizeChoice == SizeChoice.A4) { sizeChoice = SizeChoice.A4 }
-        SizeChoiceRow("Other flat board", sizeChoice == SizeChoice.Custom) { sizeChoice = SizeChoice.Custom }
+        SizeChoiceRow(stringResource(R.string.paper_reference_other_flat_board), sizeChoice == SizeChoice.Custom) { sizeChoice = SizeChoice.Custom }
         if (sizeChoice == SizeChoice.Custom) {
             val unit = if (units == MeasurementUnits.US) "in" else "cm"
             AdaptivePair(first = { m ->
@@ -297,16 +298,16 @@ private fun PaperReferenceContent(video: SavedRowVideo, onSave: (SavedRowVideo) 
         solveGroundReference(corners.toList(), current.width, current.height, hFov, vFov, size, sensorTiltAtFrame)
     } else null
 
-    AppCard(title = "4. Result") {
+    NumberedResultCard(4, stringResource(R.string.paper_reference_result), gap = AppSpace.S) {
         when {
             hFov == null || vFov == null -> {
-                Text("This video has no camera field of view, which the measurement needs. Choose the phone model that recorded the video to set it.",
+                Text(stringResource(R.string.paper_reference_this_video_has_no_camera),
                     color = WeedError, style = AppText.body)
-                AppPillButton("Choose phone model", { onEditSetup(video) })
+                AppPillButton(stringResource(R.string.paper_reference_choose_phone_model), { onEditSetup(video) })
             }
-            corners.size < 4 -> ExplainerText("Tap all 4 corners to measure the camera height.")
-            size == null -> Text("Enter both sides of the board.", color = WeedError, style = AppText.body)
-            result == null -> Text("These corners do not fit a flat rectangle of this size. Check each corner and the paper size.", color = WeedError, style = AppText.body)
+            corners.size < 4 -> ExplainerText(stringResource(R.string.paper_reference_tap_all_4_corners_to))
+            size == null -> Text(stringResource(R.string.paper_reference_enter_both_sides_of_the), color = WeedError, style = AppText.body)
+            result == null -> Text(stringResource(R.string.paper_reference_these_corners_do_not_fit), color = WeedError, style = AppText.body)
             else -> PaperResult(video, result, units)
         }
         // The result depends on the field of view, so show which one is used and let it be changed.
@@ -314,18 +315,18 @@ private fun PaperReferenceContent(video: SavedRowVideo, onSave: (SavedRowVideo) 
             verticalAlignment = Alignment.CenterVertically) {
             Text("Field of view: ${hFov.toInt()}° × ${vFov.toInt()}° (${video.metadata.fovSource.toFovSourceLabel()}), from the phone model that recorded the video",
                 Modifier.weight(1f), color = WeedText, style = AppText.label)
-            AppPillButton("Change", { onEditSetup(video) })
+            AppPillButton(stringResource(R.string.paper_reference_change), { onEditSetup(video) })
         }
     }
 
-    AppPrimaryButton("Use for this video", enabled = result != null && current != null && size != null, onClick = {
+    AppPrimaryButton(stringResource(R.string.paper_reference_use_for_this_video), enabled = result != null && current != null && size != null, onClick = {
         val r = result ?: return@AppPrimaryButton
         val f = current ?: return@AppPrimaryButton
         val s = size ?: return@AppPrimaryButton
         onSave(video.copy(metadata = video.metadata.withPaperReference(r, s, selectedMillis, corners.toList(), f.width, f.height)))
     })
     if (existing != null) {
-        Text("Remove paper reference", Modifier.clickable(role = Role.Button) {
+        Text(stringResource(R.string.paper_reference_remove_paper_reference), Modifier.clickable(role = Role.Button) {
             onSave(video.copy(metadata = video.metadata.withoutPaperReference()))
         }.padding(vertical = AppSpace.Xs), color = WeedError, style = AppText.button)
     }
@@ -335,12 +336,12 @@ private fun PaperReferenceContent(video: SavedRowVideo, onSave: (SavedRowVideo) 
 private fun PaperResult(video: SavedRowVideo, result: GroundReferenceResult, units: MeasurementUnits) {
     Column(verticalArrangement = Arrangement.spacedBy(AppSpace.S)) {
         AppValuePairs(
-            "Camera height", units.length(result.heightMeters),
-            "Camera tilt", String.format(Locale.US, "%.1f°", result.tiltDegrees),
+            stringResource(R.string.paper_reference_camera_height), units.length(result.heightMeters),
+            stringResource(R.string.setup_camera_tilt), String.format(Locale.US, "%.1f°", result.tiltDegrees),
         )
         ExplainerText(
-            if (result.tiltFromSensor) "Tilt from the phone sensor at this frame; height from the paper."
-            else "Height and tilt from the paper. This video has no phone sensor tilt, so the tilt is less exact."
+            if (result.tiltFromSensor) stringResource(R.string.paper_reference_tilt_from_the_phone_sensor)
+            else stringResource(R.string.paper_reference_height_and_tilt_from_the)
         )
         val previous = video.metadata.paperReference()?.let { it.previousHeightMeters to it.previousTiltDegrees }
             ?: (video.metadata.cameraHeightMeters to video.metadata.tiltDegrees)
@@ -363,7 +364,7 @@ private fun SizeChoiceRow(label: String, selected: Boolean, onSelect: () -> Unit
         Modifier.fillMaxWidth().selectable(selected = selected, role = Role.RadioButton, onClick = onSelect),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        RadioButton(selected = selected, onClick = null, colors = RadioButtonDefaults.colors(selectedColor = WeedSecondary))
+        RadioButton(selected = selected, onClick = null, colors = RadioButtonDefaults.colors(selectedColor = AppLink))
         Text(label, Modifier.padding(start = AppSpace.S), color = WeedText, style = AppText.body)
     }
 }
@@ -381,7 +382,7 @@ private fun CornerPicker(frame: Bitmap, corners: MutableList<ImagePoint>, onEdit
 
     Box(
         Modifier.fillMaxWidth().aspectRatio(frame.width / frame.height.toFloat())
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(AppSpace.InnerRadius))
             .onSizeChanged { viewSize = it }
             .pointerInput(frame, corners.size, viewSize) {
                 awaitEachGesture {
@@ -418,7 +419,7 @@ private fun CornerPicker(frame: Bitmap, corners: MutableList<ImagePoint>, onEdit
                 }
             },
     ) {
-        Image(image, contentDescription = "Selected frame", Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
+        Image(image, contentDescription = stringResource(R.string.paper_reference_selected_frame), Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
         Canvas(Modifier.fillMaxSize()) {
             val points = corners.map { Offset((it.x / scale).toFloat(), (it.y / scale).toFloat()) }
             if (points.size >= 2) {
@@ -431,7 +432,7 @@ private fun CornerPicker(frame: Bitmap, corners: MutableList<ImagePoint>, onEdit
             }
             points.forEachIndexed { i, p ->
                 drawCircle(WeedVideoBackground, radius = 9.dp.toPx(), center = p)
-                drawCircle(if (dragging == i) WeedOverlayWarning else WeedPrimary.copy(alpha = 1f), radius = 7.dp.toPx(), center = p)
+                drawCircle(if (dragging == i) WeedOverlayWarning else WeedPrimary, radius = 7.dp.toPx(), center = p)
                 drawCircle(WeedOverlayWarning, radius = 1.5.dp.toPx(), center = p)
             }
             val active = dragging?.let { corners.getOrNull(it) }
@@ -476,7 +477,7 @@ private fun String.toMetersOrNull(units: MeasurementUnits): Double? {
     return if (units == MeasurementUnits.US) value * CentimetersPerInch / 100 else value / 100
 }
 
-private fun com.paperweed.weedscanner.ReferenceSize.labelIn(units: MeasurementUnits): String {
+private fun com.paperweed.weedscanner.measure.ReferenceSize.labelIn(units: MeasurementUnits): String {
     val paper = name.substringBefore(" (")
     return if (units == MeasurementUnits.US) String.format(Locale.US, "%s (%.1f × %.1f in)", paper,
         shortSideMeters * 100 / CentimetersPerInch, longSideMeters * 100 / CentimetersPerInch)

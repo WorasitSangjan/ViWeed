@@ -9,18 +9,17 @@ import android.content.ContentUris
 import android.content.Context
 import android.content.Intent
 import android.database.ContentObserver
+import android.hardware.camera2.CameraCharacteristics
+import android.hardware.camera2.CameraManager
 import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
-import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
-import android.hardware.camera2.CameraCharacteristics
-import android.hardware.camera2.CameraManager
 import android.provider.BaseColumns
 import android.provider.MediaStore
 import android.widget.RemoteViews
@@ -29,48 +28,38 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.runtime.mutableStateOf
+import androidx.activity.viewModels
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.lifecycle.lifecycleScope
-import com.paperweed.weedscanner.ml.VideoFrameAnalyzer
-import com.paperweed.weedscanner.ui.WeedScannerApp
-import com.paperweed.weedscanner.ui.LocalMeasurementUnits
+import com.paperweed.weedscanner.capture.*
+import com.paperweed.weedscanner.guidance.*
+import com.paperweed.weedscanner.measure.*
 import com.paperweed.weedscanner.ui.LocalChangeMeasurementUnits
+import com.paperweed.weedscanner.ui.LocalMeasurementUnits
+import com.paperweed.weedscanner.ui.WeedScannerApp
 import com.paperweed.weedscanner.ui.theme.WeedScannerTheme
 import java.io.File
-import java.io.FileOutputStream
-import java.text.SimpleDateFormat
 import java.util.Locale
-import java.util.concurrent.Executor
+import kotlin.math.atan
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlin.math.atan
 
 class MainActivity : ComponentActivity() {
+    companion object {
+        const val ExtraOpenAnalysisId = "open_analysis_id"
+    }
+
     private var pendingPhoneCameraStartedAt: Long? = null
     private var pendingPhoneCameraMetadata: RowMetadata? = null
     private var phoneCameraVideoObserver: ContentObserver? = null
     private var savedVideoNotificationPosted = false
-    private lateinit var mainExecutor: Executor
-    private lateinit var historyStore: VideoHistoryStore
-    private lateinit var analysisHistoryStore: AnalysisHistoryStore
-    private lateinit var underVineZoneStore: UnderVineZoneStore
-    private lateinit var measurementUnitStore: MeasurementUnitStore
-    private val measurementUnits = mutableStateOf(MeasurementUnits.US)
-
-    private val cameraStatus = mutableStateOf(CameraStatus())
-    private val recordingState = mutableStateOf(RecordingState())
-    private val rowMetadata = mutableStateOf(RowMetadata())
-    private val savedVideos = mutableStateOf(emptyList<SavedRowVideo>())
-    private val savedAnalyses = mutableStateOf(emptyList<SavedAnalysisRecord>())
-    private val analysisState = mutableStateOf(AnalysisState())
-    private val historyNavigationRequest = mutableStateOf(0L)
+    private val model: AppViewModel by viewModels()
     private var gpsRefreshListener: LocationListener? = null
     private var gpsRefreshTimeout: Job? = null
     private var gpsRefreshCompletion: ((GpsRefreshResult) -> Unit)? = null
@@ -87,58 +76,61 @@ class MainActivity : ComponentActivity() {
                 darkScrim = android.graphics.Color.rgb(246, 250, 241),
             ),
         )
-        mainExecutor = ContextCompat.getMainExecutor(this)
-        historyStore = VideoHistoryStore(this)
-        analysisHistoryStore = AnalysisHistoryStore(this)
-        savedVideos.value = historyStore.load()
-        savedAnalyses.value = analysisHistoryStore.load()
-        measurementUnitStore = MeasurementUnitStore(this)
-        measurementUnits.value = measurementUnitStore.load()
-        // Under-vine zone lines belong to the mount: kept between app starts, copied into every new video's details.
-        underVineZoneStore = UnderVineZoneStore(this)
-        rowMetadata.value = rowMetadata.value.copy(underVineZone = underVineZoneStore.load()?.encode().orEmpty())
-
+        openResultFrom(intent)
         setContent {
             CompositionLocalProvider(
-                LocalMeasurementUnits provides measurementUnits.value,
-                LocalChangeMeasurementUnits provides { units ->
-                    measurementUnits.value = units
-                    measurementUnitStore.save(units)
-                },
+                LocalMeasurementUnits provides model.measurementUnits,
+                LocalChangeMeasurementUnits provides model::changeMeasurementUnits,
             ) {
-            WeedScannerTheme {
-                WeedScannerApp(
-                    cameraStatus = cameraStatus.value,
-                    rowMetadata = rowMetadata.value,
-                    savedVideos = savedVideos.value,
-                    savedAnalyses = savedAnalyses.value,
-                    analysisState = analysisState.value,
-                    historyNavigationRequest = historyNavigationRequest.value,
-                    onRowMetadataChange = { rowMetadata.value = it },
-                    onUnderVineZoneChange = { zone ->
-                        underVineZoneStore.save(zone)
-                        rowMetadata.value = rowMetadata.value.copy(underVineZone = zone?.encode().orEmpty())
-                    },
-                    onCheckPhoneCamera = { metadata, onChecked -> checkPhoneCameraSpecs(metadata, onChecked) },
-                    onRefreshGps = { completion -> refreshGpsLocation(completion) },
-                    onOpenPhoneCamera = { openPhoneCamera() },
-                    onOpenVideo = { openVideo(it) },
-                    onShareVideo = { shareVideo(it) },
-                    onOpenDetectedVideo = { openVideoFile(it, "Open detected video") },
-                    onShareDetectedVideo = { shareVideoFile(it, "Share detected video", "Detected weed video") },
-                    onDeleteDetectedVideo = { deleteDetectedVideo(it) },
-                    onOpenAnalysisRecord = { openAnalysisRecord(it) },
-                    onDeleteAnalysisRecord = { deleteAnalysisRecord(it) },
-                    onAnalyzeVideo = { video, quality -> analyzeVideo(video, quality) },
-                    onSaveVideoSetup = { video -> saveVideoSetup(video) },
-                    onDeleteVideo = { deleteVideo(it) },
-                    onImportVideo = { importVideo(it) },
-                    onSaveGrowerContext = { record, context -> saveGrowerContext(record.id, context) },
-                    onSaveCoverTarget = { record, target -> saveCoverTarget(record.id, target) },
-                )
-            }
+                WeedScannerTheme {
+                    WeedScannerApp(
+                        cameraStatus = model.cameraStatus,
+                        rowMetadata = model.rowMetadata,
+                        savedVideos = model.savedVideos,
+                        savedAnalyses = model.savedAnalyses,
+                        analysisState = model.analysisState,
+                        historyNavigationRequest = model.historyNavigationRequest,
+                        resultNavigationRequest = model.resultNavigationRequest,
+                        onRowMetadataChange = { model.rowMetadata = it },
+                        onUnderVineZoneChange = model::changeUnderVineZone,
+                        onCheckPhoneCamera = { metadata, onChecked -> checkPhoneCameraSpecs(metadata, onChecked) },
+                        onRefreshGps = { completion -> refreshGpsLocation(completion) },
+                        onOpenPhoneCamera = { openPhoneCamera() },
+                        onOpenVideo = { openVideo(it) },
+                        onShareVideo = { shareVideo(it) },
+                        onOpenDetectedVideo = { openVideoFile(it, "Open detected video") },
+                        onShareDetectedVideo = { shareVideoFile(it, "Share detected video", "Detected weed video") },
+                        onDeleteDetectedVideo = model::deleteDetectedVideo,
+                        onOpenAnalysisRecord = model::openAnalysisRecord,
+                        onDeleteAnalysisRecord = model::deleteAnalysisRecord,
+                        onAnalyzeVideo = model::analyzeVideo,
+                        onStopAnalysis = model::stopAnalysis,
+                        onSaveVideoSetup = model::saveVideoSetup,
+                        onDeleteVideo = model::deleteVideo,
+                        onImportVideo = { model.importVideo(it) },
+                        onSaveGrowerContext = { record, context -> model.saveGrowerContext(record.id, context) },
+                        onSaveCoverTarget = { record, target -> model.saveCoverTarget(record.id, target) },
+                    )
+                }
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        openResultFrom(intent)
+    }
+
+    /** A tapped "Detection finished" notice carries the analysis to show. */
+    private fun openResultFrom(intent: Intent?) {
+        val id = intent?.getLongExtra(ExtraOpenAnalysisId, -1L)?.takeIf { it > 0 } ?: return
+        intent.removeExtra(ExtraOpenAnalysisId)
+        model.openResult(id)
+    }
+
+    override fun onStart() {
+        super.onStart()
+        AnalysisRunner.get(this).appVisible = true
     }
 
     override fun onResume() {
@@ -148,6 +140,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStop() {
         completeGpsRefresh(GpsRefreshResult.Error("GPS refresh stopped. Try again before recording."))
+        AnalysisRunner.get(this).appVisible = false
         super.onStop()
     }
 
@@ -157,24 +150,24 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun openPhoneCamera() {
-        if (!rowMetadata.value.hasFreshGps(maxAgeMillis = FreshGpsMaxAgeMillis, maxAccuracyMeters = MaxGpsAccuracyMeters)) {
-            recordingState.value = recordingState.value.copy(
+        if (!model.rowMetadata.hasFreshGps(maxAgeMillis = FreshGpsMaxAgeMillis, maxAccuracyMeters = MaxGpsAccuracyMeters)) {
+            model.recordingState = model.recordingState.copy(
                 message = "GPS required. Tap Update GPS and Open Camera again.",
             )
-            Toast.makeText(this, recordingState.value.message, Toast.LENGTH_LONG).show()
+            Toast.makeText(this, model.recordingState.message, Toast.LENGTH_LONG).show()
             return
         }
 
         runCatching {
             val startedAtMillis = System.currentTimeMillis()
             pendingPhoneCameraStartedAt = startedAtMillis
-            pendingPhoneCameraMetadata = rowMetadata.value
+            pendingPhoneCameraMetadata = model.rowMetadata
             watchForSavedPhoneCameraVideo(
-                metadata = rowMetadata.value,
+                metadata = model.rowMetadata,
                 startedAtMillis = startedAtMillis,
             )
             startActivity(Intent(MediaStore.INTENT_ACTION_VIDEO_CAMERA))
-            recordingState.value = recordingState.value.copy(
+            model.recordingState = model.recordingState.copy(
                 message = "Record with Super Steady, then return to ViWeed.",
             )
         }.onFailure {
@@ -182,16 +175,16 @@ class MainActivity : ComponentActivity() {
             pendingPhoneCameraMetadata = null
             stopWatchingForSavedPhoneCameraVideo()
             hideReturnToScannerNotification()
-            recordingState.value = recordingState.value.copy(
+            model.recordingState = model.recordingState.copy(
                 message = "Phone camera app is not available",
             )
-            Toast.makeText(this, recordingState.value.message, Toast.LENGTH_LONG).show()
+            Toast.makeText(this, model.recordingState.message, Toast.LENGTH_LONG).show()
         }
     }
 
     private fun attachPendingPhoneCameraVideo() {
         val startedAt = pendingPhoneCameraStartedAt ?: return
-        val metadata = pendingPhoneCameraMetadata ?: rowMetadata.value
+        val metadata = pendingPhoneCameraMetadata ?: model.rowMetadata
         if (System.currentTimeMillis() - startedAt < 1500L) return
 
         lifecycleScope.launch {
@@ -203,9 +196,9 @@ class MainActivity : ComponentActivity() {
                 pendingPhoneCameraStartedAt = null
                 pendingPhoneCameraMetadata = null
                 hideReturnToScannerNotification()
-                importVideo(latestVideoUri, metadata, openHistoryAfterImport = true)
+                model.importVideo(latestVideoUri, metadata, openHistoryAfterImport = true)
             } else {
-                recordingState.value = recordingState.value.copy(
+                model.recordingState = model.recordingState.copy(
                     message = "Waiting for saved camera video. If it is already saved, tap Import Video.",
                 )
             }
@@ -299,7 +292,6 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun createSavedVideoNotificationChannel() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val channel = NotificationChannel(
             SavedVideoChannelId,
             "Return after camera video",
@@ -389,7 +381,7 @@ class MainActivity : ComponentActivity() {
 
         val recommended = selectStandardRearLens(profiles)
 
-        cameraStatus.value = cameraStatus.value.copy(
+        model.cameraStatus = model.cameraStatus.copy(
             phoneModel = phoneModel,
             lensProfiles = profiles,
             metadata = if (recommended != null) {
@@ -399,7 +391,7 @@ class MainActivity : ComponentActivity() {
             },
         )
 
-        onChecked(metadata.withAutoCheckedCamera(cameraStatus.value))
+        onChecked(metadata.withAutoCheckedCamera(model.cameraStatus))
     }
 
     @SuppressLint("MissingPermission")
@@ -421,7 +413,7 @@ class MainActivity : ComponentActivity() {
                     if (location.elapsedRealtimeNanos >= requestElapsedNanos) receivedInaccurateFix = true
                     return
                 }
-                rowMetadata.value = rowMetadata.value.copy(
+                model.rowMetadata = model.rowMetadata.copy(
                     gpsLocation = location.gpsLabel(),
                     gpsUpdatedAtMillis = location.time,
                     gpsAccuracyMeters = accuracy,
@@ -484,84 +476,6 @@ class MainActivity : ComponentActivity() {
         return if (hasAccuracy()) accuracy else null
     }
 
-    private fun createImportedVideoFile(): File {
-        val directory = File(getExternalFilesDir(null), "row_videos").apply {
-            mkdirs()
-        }
-        val timestamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(System.currentTimeMillis())
-        return File(directory, "import_$timestamp.mp4")
-    }
-
-    private fun addSavedVideo(
-        outputFile: File,
-        metadata: RowMetadata,
-        durationSeconds: Long,
-    ): SavedRowVideo {
-        val savedVideo = SavedRowVideo(
-            id = System.currentTimeMillis(),
-            filePath = outputFile.absolutePath,
-            metadata = metadata,
-            durationSeconds = durationSeconds,
-        )
-        val nextVideos = listOf(
-            savedVideo
-        ) + savedVideos.value
-        savedVideos.value = nextVideos
-        historyStore.save(nextVideos)
-        return savedVideo
-    }
-
-    private fun importVideo(
-        sourceUri: Uri,
-        metadata: RowMetadata = rowMetadata.value,
-        openHistoryAfterImport: Boolean = false,
-    ) {
-        lifecycleScope.launch {
-            val result = withContext(Dispatchers.IO) {
-                runCatching {
-                    val outputFile = createImportedVideoFile()
-                    contentResolver.openInputStream(sourceUri).use { input ->
-                        requireNotNull(input) { "Unable to open selected video" }
-                        FileOutputStream(outputFile).use { output ->
-                            input.copyTo(output)
-                        }
-                    }
-                    outputFile to readVideoDurationSeconds(outputFile.absolutePath)
-                }
-            }
-
-            result
-                .onSuccess { (file, durationSeconds) ->
-                    val savedVideo = addSavedVideo(file, metadata, durationSeconds)
-                    recordingState.value = recordingState.value.copy(
-                        lastSavedPath = file.absolutePath,
-                        message = "Imported ${savedVideo.title}",
-                    )
-                    if (openHistoryAfterImport) {
-                        historyNavigationRequest.value = System.currentTimeMillis()
-                    }
-                }
-                .onFailure { error ->
-                    recordingState.value = recordingState.value.copy(
-                        message = "Import failed: ${error.message ?: "unknown error"}",
-                    )
-                }
-        }
-    }
-
-    private fun readVideoDurationSeconds(filePath: String): Long {
-        val retriever = MediaMetadataRetriever()
-        return try {
-            retriever.setDataSource(filePath)
-            val durationMillis = retriever
-                .extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)
-                ?.toLongOrNull() ?: 0L
-            durationMillis / 1000
-        } finally {
-            retriever.release()
-        }
-    }
-
     private fun openVideo(video: SavedRowVideo) {
         openVideoFile(video.filePath, "Open row video")
     }
@@ -601,145 +515,14 @@ class MainActivity : ComponentActivity() {
         startActivity(Intent.createChooser(intent, chooserTitle))
     }
 
-    private fun deleteVideo(video: SavedRowVideo) {
-        runCatching {
-            File(video.filePath).takeIf { it.exists() }?.delete()
-            tiltSamplesFile(video.filePath).takeIf { it.exists() }?.delete()
-        }
-        val nextVideos = savedVideos.value.filterNot { it.id == video.id }
-        savedVideos.value = nextVideos
-        historyStore.save(nextVideos)
-        recordingState.value = recordingState.value.copy(
-            message = "Deleted ${video.title}",
-        )
-    }
-
-    private fun deleteDetectedVideo(filePath: String) {
-        runCatching {
-            val video = File(filePath)
-            video.takeIf { it.exists() }?.delete()
-            File(video.parentFile, video.nameWithoutExtension + "_tracking.jsonl").delete()
-        }
-        val current = analysisState.value
-        val result = current.result
-        if (result?.annotatedVideoPath == filePath) {
-            analysisState.value = current.copy(
-                message = "Detected video deleted",
-                result = result.copy(annotatedVideoPath = null),
-            )
-        }
-    }
-
-    private fun openAnalysisRecord(record: SavedAnalysisRecord) {
-        analysisState.value = AnalysisState(
-            isRunning = false,
-            selectedVideoId = record.sourceVideoId,
-            message = "Loaded saved analysis",
-            result = record.result,
-            selectedAnalysisId = record.id,
-        )
-    }
-
-    private fun deleteAnalysisRecord(record: SavedAnalysisRecord) {
-        runCatching {
-            record.result.annotatedVideoPath?.let { path ->
-                val video = File(path)
-                video.takeIf { it.exists() }?.delete()
-                File(video.parentFile, video.nameWithoutExtension + "_tracking.jsonl").delete()
-            }
-        }
-        val nextRecords = savedAnalyses.value.filterNot { it.id == record.id }
-        savedAnalyses.value = nextRecords
-        analysisHistoryStore.save(nextRecords)
-        if (analysisState.value.selectedAnalysisId == record.id ||
-            (analysisState.value.selectedAnalysisId == null &&
-            analysisState.value.selectedVideoId == record.sourceVideoId &&
-            analysisState.value.result?.annotatedVideoPath == record.result.annotatedVideoPath
-            )) {
-            analysisState.value = AnalysisState(message = "Analysis deleted")
-        }
-    }
-
     private fun String.contentUri(): Uri? {
         val file = File(this)
         if (!file.exists()) return null
         return FileProvider.getUriForFile(
             this@MainActivity,
-            "${packageName}.fileprovider",
+            "$packageName.fileprovider",
             file,
         )
-    }
-
-    private fun saveVideoSetup(video: SavedRowVideo) {
-        val videos = savedVideos.value.map { saved ->
-            if (saved.id == video.id) saved.copy(metadata = video.metadata) else saved
-        }
-        historyStore.save(videos)
-        savedVideos.value = videos
-    }
-
-    private fun saveGrowerContext(recordId: Long, context: GrowerContext): Boolean {
-        return runCatching {
-            val records = analysisHistoryStore.saveGrowerContext(recordId, context) ?: return false
-            savedAnalyses.value = records
-            true
-        }.getOrDefault(false)
-    }
-
-    private fun saveCoverTarget(recordId: Long, target: Double?): Boolean = runCatching {
-        val records = analysisHistoryStore.saveCoverTarget(recordId, target) ?: return false
-        savedAnalyses.value = records
-        true
-    }.getOrDefault(false)
-
-    private fun analyzeVideo(video: SavedRowVideo, quality: ScanQuality = ScanQuality.Standard) {
-        analysisState.value = AnalysisState(
-            isRunning = true,
-            selectedVideoId = video.id,
-            message = "Detecting weeds: ${quality.displayLabel}",
-        )
-
-        lifecycleScope.launch {
-            val nextState = withContext(Dispatchers.Default) {
-                runCatching {
-                    val result = VideoFrameAnalyzer(this@MainActivity).analyzeVideo(
-                        videoPath = video.filePath,
-                        quality = quality,
-                        metadata = video.metadata,
-                    )
-                    val record = withContext(Dispatchers.Main) { saveAnalysisRecord(video, result) }
-                    AnalysisState(
-                        isRunning = false,
-                        selectedVideoId = video.id,
-                        message = "Detection complete",
-                        result = result,
-                        selectedAnalysisId = record.id,
-                    )
-                }.getOrElse { error ->
-                    AnalysisState(
-                        isRunning = false,
-                        selectedVideoId = video.id,
-                        message = "Analysis failed: ${error.message ?: "unknown error"}",
-                    )
-                }
-            }
-            analysisState.value = nextState
-        }
-    }
-
-    private fun saveAnalysisRecord(video: SavedRowVideo, result: AnalysisResult): SavedAnalysisRecord {
-        val record = SavedAnalysisRecord(
-            id = System.currentTimeMillis(),
-            sourceVideoId = video.id,
-            sourceVideoPath = video.filePath,
-            sourceVideoDurationSeconds = video.durationSeconds,
-            metadata = video.metadata,
-            result = result,
-        )
-        val nextRecords = (listOf(record) + savedAnalyses.value).distinctBy { it.id }
-        savedAnalyses.value = nextRecords
-        analysisHistoryStore.save(nextRecords)
-        return record
     }
 }
 
