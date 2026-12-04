@@ -1,6 +1,4 @@
-<p align="left">
-  <img src="android/branding/ViWeed_Android_Adaptive_Icon_Package/ViWeed_icon_256.png" alt="ViWeed logo" width="110" />
-</p>
+<img src="docs/assets/viweed_logo.png" alt="ViWeed logo" width="140" align="right" />
 
 # ViWeed
 
@@ -23,9 +21,9 @@ Android is built and running; iPhone (Core ML) is planned from the same model an
 
 ## Watch an App Demo
 
-See how ViWeed works from a row video to spray guidance (2 min 8 sec): Setup, Capture, on-device Video detection, and Analysis with weed counts, area, cover, and herbicide options.
+See how ViWeed works from a row video to spray guidance (2 min 7 sec): Setup, Capture, on-device Video detection, and Analysis with weed counts, area, cover, and herbicide options.
 
-https://github.com/user-attachments/assets/b26c7e5b-f816-44a6-b1f9-0612b8ffc0ae
+https://github.com/user-attachments/assets/bfea2387-23ca-47a1-b52d-b18edf02762c
 
 ## Workflow
 
