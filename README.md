@@ -1,6 +1,6 @@
 <img src="docs/assets/viweed_logo.png" alt="ViWeed logo" width="140" align="right" />
 
-# ViWeed
+# ViWeed (in development)
 
 ![License](https://img.shields.io/badge/License-MIT-blue.svg)
 ![Open Source](https://img.shields.io/badge/Open%20Source-Yes-brightgreen.svg)
