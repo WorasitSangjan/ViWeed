@@ -132,6 +132,13 @@ internal fun AnalysisResultScreen(
                     AppPillButton(stringResource(R.string.analysis_delete), { showDeleteDetectedDialog = true }, color = WeedError)
                 }
             }
+            if (result != null && result.weeds.isNotEmpty()) {
+                RowWeedMapSection(
+                    weeds = result.weeds,
+                    videoSeconds = video.durationSeconds,
+                    rowLengthMeters = video.metadata.rowLengthMeters.toDoubleOrNull(),
+                )
+            }
             if (result != null) {
                 ModelTechnicalDetailsSection(
                     result = result,

@@ -37,8 +37,10 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     var cameraStatus by mutableStateOf(CameraStatus())
     var recordingState by mutableStateOf(RecordingState())
 
-    // Under-vine zone lines belong to the mount: kept between app starts, copied into every new video's details.
-    var rowMetadata by mutableStateOf(RowMetadata(underVineZone = settings.underVineZone?.encode().orEmpty()))
+    // Setup fields and under-vine zone lines belong to the mount: kept between app starts.
+    var rowMetadata by mutableStateOf(settings.loadSetupMetadata())
+    var pendingPhoneCameraStartedAt: Long? = null
+    var pendingPhoneCameraMetadata: RowMetadata? = null
     var savedVideos by mutableStateOf(emptyList<SavedRowVideo>())
         private set
     var savedAnalyses by mutableStateOf(emptyList<SavedAnalysisRecord>())
@@ -69,6 +71,11 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     fun changeMeasurementUnits(units: MeasurementUnits) {
         measurementUnits = units
         settings.measurementUnits = units
+    }
+
+    fun updateRowMetadata(metadata: RowMetadata) {
+        rowMetadata = metadata
+        settings.saveSetupMetadata(metadata)
     }
 
     fun changeUnderVineZone(zone: UnderVineZone?) {
@@ -142,6 +149,18 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                 selectedAnalysisId = record.id,
             ),
         )
+        if (record.result.weeds.isEmpty() && record.result.weedCount > 0) {
+            viewModelScope.launch {
+                val loadedWeeds = runCatching { storage.loadWeeds(record.id) }.getOrDefault(emptyList())
+                if (loadedWeeds.isNotEmpty()) {
+                    val current = analysisState
+                    val currentResult = current.result
+                    if (current.selectedAnalysisId == record.id && currentResult != null && currentResult.weeds.isEmpty()) {
+                        runner.show(current.copy(result = currentResult.copy(weeds = loadedWeeds)))
+                    }
+                }
+            }
+        }
     }
 
     fun deleteDetectedVideo(filePath: String) {

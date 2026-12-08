@@ -43,6 +43,15 @@
     <string name="analysis_weed_cover">Weed cover</string>
     <string name="analysis_weed_volume">Weed volume</string>
     <string name="analysis_weeds">Weeds</string>
+    <string name="analysis_row_weed_map">Row weed map</string>
+    <string name="analysis_row_weed_map_grass">Grass (monocot)</string>
+    <string name="analysis_row_weed_map_broadleaf">Broadleaf (dicot)</string>
+    <string name="analysis_row_weed_map_lane_grass">Grass</string>
+    <string name="analysis_row_weed_map_lane_broadleaf">Broadleaf</string>
+    <string name="analysis_row_weed_map_start">Start</string>
+    <string name="analysis_row_weed_map_end">End</string>
+    <string name="analysis_row_weed_map_note">Dots show each counted weed along the row by video time (steady speed assumed). Tap a section to inspect counts.</string>
+    <string name="analysis_row_weed_map_no_weeds_in_section">No weeds counted in this section.</string>
     <string name="app_style_back">Back</string>
     <string name="app_style_could_not_open_this_source">Could not open this source. Check your connection or try again.</string>
     <string name="capture_capture">Capture</string>

@@ -55,8 +55,6 @@ class MainActivity : ComponentActivity() {
         const val ExtraOpenAnalysisId = "open_analysis_id"
     }
 
-    private var pendingPhoneCameraStartedAt: Long? = null
-    private var pendingPhoneCameraMetadata: RowMetadata? = null
     private var phoneCameraVideoObserver: ContentObserver? = null
     private var savedVideoNotificationPosted = false
     private val model: AppViewModel by viewModels()
@@ -91,7 +89,7 @@ class MainActivity : ComponentActivity() {
                         analysisState = model.analysisState,
                         historyNavigationRequest = model.historyNavigationRequest,
                         resultNavigationRequest = model.resultNavigationRequest,
-                        onRowMetadataChange = { model.rowMetadata = it },
+                        onRowMetadataChange = model::updateRowMetadata,
                         onUnderVineZoneChange = model::changeUnderVineZone,
                         onCheckPhoneCamera = { metadata, onChecked -> checkPhoneCameraSpecs(metadata, onChecked) },
                         onRefreshGps = { completion -> refreshGpsLocation(completion) },
@@ -160,8 +158,8 @@ class MainActivity : ComponentActivity() {
 
         runCatching {
             val startedAtMillis = System.currentTimeMillis()
-            pendingPhoneCameraStartedAt = startedAtMillis
-            pendingPhoneCameraMetadata = model.rowMetadata
+            model.pendingPhoneCameraStartedAt = startedAtMillis
+            model.pendingPhoneCameraMetadata = model.rowMetadata
             watchForSavedPhoneCameraVideo(
                 metadata = model.rowMetadata,
                 startedAtMillis = startedAtMillis,
@@ -171,8 +169,8 @@ class MainActivity : ComponentActivity() {
                 message = "Record with Super Steady, then return to ViWeed.",
             )
         }.onFailure {
-            pendingPhoneCameraStartedAt = null
-            pendingPhoneCameraMetadata = null
+            model.pendingPhoneCameraStartedAt = null
+            model.pendingPhoneCameraMetadata = null
             stopWatchingForSavedPhoneCameraVideo()
             hideReturnToScannerNotification()
             model.recordingState = model.recordingState.copy(
@@ -183,8 +181,8 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun attachPendingPhoneCameraVideo() {
-        val startedAt = pendingPhoneCameraStartedAt ?: return
-        val metadata = pendingPhoneCameraMetadata ?: model.rowMetadata
+        val startedAt = model.pendingPhoneCameraStartedAt ?: return
+        val metadata = model.pendingPhoneCameraMetadata ?: model.rowMetadata
         if (System.currentTimeMillis() - startedAt < 1500L) return
 
         lifecycleScope.launch {
@@ -193,8 +191,8 @@ class MainActivity : ComponentActivity() {
             }
 
             if (latestVideoUri != null) {
-                pendingPhoneCameraStartedAt = null
-                pendingPhoneCameraMetadata = null
+                model.pendingPhoneCameraStartedAt = null
+                model.pendingPhoneCameraMetadata = null
                 hideReturnToScannerNotification()
                 model.importVideo(latestVideoUri, metadata, openHistoryAfterImport = true)
             } else {
