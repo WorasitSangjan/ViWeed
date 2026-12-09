@@ -169,7 +169,7 @@ class RecommendationPresentationUiTest {
                 compose.onNodeWithText("Weeds counted").assertExists()
                 screenshot("organized_${unit.name}_preliminary_counts")
                 sentences.values.forEach { assertReportValue(it.label, it.value) }
-                assertReportValue("Weed cover", sentences.coverPercent!!)
+                assertReportValue("Estimated weed cover", sentences.coverPercent!!)
                 sentences.groupValues.forEach { assertReportValue(it.label, it.value) }
                 assertReportValue("Estimated weed volume", sentences.volumeValue!!)
                 screenshot("organized_${unit.name}_preliminary_area")
@@ -286,7 +286,7 @@ class RecommendationPresentationUiTest {
             .assertDoesNotExist()
         compose.onNodeWithText("Broadleaf-control references are shown for this detected group.", substring = true)
             .assertDoesNotExist()
-        assertFontSize(hasText("Monocot weed area"), 14)
+        assertFontSize(hasText("Estimated monocot area"), 14)
         assertFontSize(hasText("Monocot (grass-type) weeds"), 14)
         for (tag in listOf("preliminary-volume-basis")) {
             val node = compose.onNodeWithTag(tag).fetchSemanticsNode()
@@ -402,7 +402,7 @@ class RecommendationPresentationUiTest {
         val area = compose.onNodeWithTag("measurement-area").fetchSemanticsNode()
         compose.onNode(hasTestTag("weed-composition") and hasAnyAncestor(hasTestTag("measurement-detection"))).assertExists()
         assertTrue(comparison.positionInRoot.y + comparison.size.height <= area.positionInRoot.y)
-        assertReportValue("Weed cover", "4.0%")
+        assertReportValue("Estimated weed cover", "4.0%")
         compose.onNodeWithText("Weeds counted").assertExists()
         compose.onNodeWithText("Share of estimated weed-covered area").assertExists()
         compose.onNodeWithText("25.0%").assertExists()
@@ -427,7 +427,7 @@ class RecommendationPresentationUiTest {
         compose.onNodeWithText(groupedNote(ResultText.EstimateVolumeAssumedMethod)).assertExists()
         compose.runOnIdle { current.value = original.copy(areaM2 = null,
             areaUnavailableCauses = setOf(AreaUnavailableCause.NearHorizon)) }
-        assertReportValue("Weed cover", "Unavailable")
+        assertReportValue("Estimated weed cover", "Unavailable")
         compose.onNodeWithText("Share of counted weeds, not ground cover").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("60.0%").assertExists()
         compose.onNodeWithText("40.0%").assertExists()
@@ -436,12 +436,12 @@ class RecommendationPresentationUiTest {
         compose.runOnIdle { current.value = original.copy(weedCount = 0, monocotCount = 0, dicotCount = 0,
             areaM2 = 0.0, volumeCm3 = 0, treatment = treatment.copy(weedProfile = "no_weeds_detected",
                 weedCanopyAreaM2 = 0.0, typeBreakdown = emptyList())) }
-        assertReportValue("Weed cover", "0.0%")
+        assertReportValue("Estimated weed cover", "0.0%")
         compose.onNodeWithTag("weed-composition-bar").assertDoesNotExist()
         compose.onNodeWithText(ResultWording.text(ResultText.CoverTargetUnset)).assertExists()
         compose.runOnIdle { current.value = original.copy(weedCount = 10) }
         compose.onNodeWithTag("weed-composition-bar").assertDoesNotExist()
-        assertReportValue("Weed cover", "Unavailable")
+        assertReportValue("Estimated weed cover", "Unavailable")
         compose.onNodeWithTag("preliminary-option-0").assertDoesNotExist()
         compose.onNode(hasText(current.value.detectionGuidanceEvidence().summary) and
             hasAnyAncestor(hasTestTag("preliminary-control-guidance"))).performScrollTo().assertIsDisplayed()
@@ -490,7 +490,7 @@ class RecommendationPresentationUiTest {
         } }
         assertReportValue("Ground monitored", MeasurementUnits.Metric.area(100.0))
         compose.onAllNodes(hasText("Weed area")).assertCountEquals(1)
-        compose.onAllNodes(hasText("Weed cover")).assertCountEquals(1)
+        compose.onAllNodes(hasText("Estimated weed cover")).assertCountEquals(1)
         compose.onNode(hasText("How these were estimated") and hasAnyAncestor(hasTestTag("preliminary-detection-summary")))
             .performScrollTo().performClick()
         compose.onNodeWithText("How these estimates work").assertDoesNotExist()
@@ -513,11 +513,11 @@ class RecommendationPresentationUiTest {
         compose.runOnIdle { current.value = original.copy(treatment = treatment.copy(surveyedGroundAreaM2 = null)) }
         assertReportValue("Estimated weed area", MeasurementUnits.Metric.area(4.0))
         assertReportValue("Ground monitored", "Unavailable")
-        assertReportValue("Weed cover", "Unavailable")
+        assertReportValue("Estimated weed cover", "Unavailable")
         compose.onNodeWithTag("result-unavailable-reason-Ground monitored").assertDoesNotExist()
         clickUnavailable("Ground monitored")
         compose.onNodeWithText(ResultWording.text(ResultText.GroundMissing)).performScrollTo().assertIsDisplayed()
-        compose.onNodeWithTag("result-unavailable-reason-Weed cover").assertDoesNotExist()
+        compose.onNodeWithTag("result-unavailable-reason-Estimated weed cover").assertDoesNotExist()
         checkLayouts()
     }
 
@@ -536,23 +536,23 @@ class RecommendationPresentationUiTest {
             .assertDoesNotExist()
         assertReportValue("Monocot (grass-type) weeds", "3")
         assertReportValue("Dicot (broadleaf) weeds", "2")
-        assertReportValue("Monocot weed area", MeasurementUnits.Metric.area(1.0))
-        assertReportValue("Dicot weed area", MeasurementUnits.Metric.area(3.0))
-        compose.onAllNodes(hasText("Monocot weed area")).assertCountEquals(1)
-        compose.onAllNodes(hasText("Dicot weed area")).assertCountEquals(1)
+        assertReportValue("Estimated monocot area", MeasurementUnits.Metric.area(1.0))
+        assertReportValue("Estimated dicot area", MeasurementUnits.Metric.area(3.0))
+        compose.onAllNodes(hasText("Estimated monocot area")).assertCountEquals(1)
+        compose.onAllNodes(hasText("Estimated dicot area")).assertCountEquals(1)
         compose.onNodeWithText("Weeds counted").assertExists()
         compose.onNode(hasText("Monocot (grass-type) weeds") and hasAnyAncestor(hasTestTag("measurement-detection"))).assertExists()
-        compose.onNode(hasText("Monocot weed area") and hasAnyAncestor(hasTestTag("measurement-area"))).assertExists()
+        compose.onNode(hasText("Estimated monocot area") and hasAnyAncestor(hasTestTag("measurement-area"))).assertExists()
         openDisclosure("How these were estimated")
         compose.onNode(hasText("Weed volume") and hasAnyAncestor(hasTestTag("key-figures"))).assertExists()
         // Key figures come first, then the cards with the breakdowns.
         val ground = compose.onNodeWithTag("result-value-Ground monitored").fetchSemanticsNode()
         val totalArea = compose.onNodeWithTag("result-value-Weed area").fetchSemanticsNode()
         assertTrue(totalArea.positionInRoot.y + totalArea.size.height <= ground.positionInRoot.y)
-        assertFontSize(hasText("Dicot weed area"), 14) // body text since the 2026-11-10 restyle
+        assertFontSize(hasText("Estimated dicot area"), 14) // body text since the 2026-11-10 restyle
         // Results first; then the limit section (button, scope, verdict, rows); the notes come last.
         val headline = compose.onNodeWithTag("detection-headline").fetchSemanticsNode()
-        val cover = compose.onNodeWithTag("result-value-Weed cover").fetchSemanticsNode()
+        val cover = compose.onNodeWithTag("result-value-Estimated weed cover").fetchSemanticsNode()
         val takeaway = compose.onNodeWithTag("preliminary-takeaway").fetchSemanticsNode()
         val edit = compose.onNodeWithTag("edit-cover-target").fetchSemanticsNode()
         val scope = compose.onNodeWithTag("cover-target-scope").fetchSemanticsNode()
@@ -734,8 +734,8 @@ class RecommendationPresentationUiTest {
         compose.onNodeWithText(ResultWording.text(ResultText.CoverTargetUnset)).performScrollTo().assertIsDisplayed()
         compose.runOnIdle { assertEquals(null, target.value); assertEquals(12.0, original.areaM2!!, 0.0) }
         assertReportValue("Estimated weed volume", "0.600 m\u00b3")
-        assertReportValue("Monocot weed area", MeasurementUnits.Metric.area(4.0))
-        assertReportValue("Dicot weed area", MeasurementUnits.Metric.area(8.0))
+        assertReportValue("Estimated monocot area", MeasurementUnits.Metric.area(4.0))
+        assertReportValue("Estimated dicot area", MeasurementUnits.Metric.area(8.0))
         checkLayouts()
         screenshot("grouped_measurements")
     }
@@ -750,10 +750,10 @@ class RecommendationPresentationUiTest {
         } }
         assertReportValue("Ground monitored", "31.09 m\u00b2")
         assertReportValue("Estimated weed area", "0.633 m\u00b2")
-        assertReportValue("Monocot weed area", "0.001 m\u00b2")
-        assertReportValue("Dicot weed area", "0.632 m\u00b2")
+        assertReportValue("Estimated monocot area", "0.001 m\u00b2")
+        assertReportValue("Estimated dicot area", "0.632 m\u00b2")
         // The group areas are ordinary rows in the Area card now: same size and ink as every other row.
-        assertFontSize(hasText("Monocot weed area"), 14)
+        assertFontSize(hasText("Estimated monocot area"), 14)
         assertFontSize(hasText("0.632 m\u00b2"), 14)
         val node = compose.onNodeWithText("0.632 m\u00b2").fetchSemanticsNode()
         compose.runOnIdle {

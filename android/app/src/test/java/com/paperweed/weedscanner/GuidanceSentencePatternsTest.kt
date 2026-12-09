@@ -143,16 +143,16 @@ class GuidanceSentencePatternsTest {
         val sentences = zero.measurementSentences(MeasurementUnits.US)
         assertTrue(sentences.area.any { it.contains("about 0.0%") })
         assertEquals("Estimated weed volume: 0 ft\u00b3.", sentences.volume)
-        assertEquals(listOf(ResultMeasurement("Monocot weed area", MeasurementUnits.US.area(0.0)),
-            ResultMeasurement("Dicot weed area", MeasurementUnits.US.area(0.0))), sentences.groupValues)
+        assertEquals(listOf(ResultMeasurement("Estimated monocot area", MeasurementUnits.US.area(0.0)),
+            ResultMeasurement("Estimated dicot area", MeasurementUnits.US.area(0.0))), sentences.groupValues)
     }
 
     @Test fun singleGroupAreasDoNotInventAnAreaSplitFromCounts() {
         val original = result()
         val grass = original.copy(weedCount = 10, monocotCount = 10, dicotCount = 0,
             treatment = original.treatment!!.copy(weedProfile = "monocot", typeBreakdown = emptyList()))
-        assertEquals(listOf(ResultMeasurement("Monocot weed area", "4.00 m\u00b2"),
-            ResultMeasurement("Dicot weed area", "0 m\u00b2")),
+        assertEquals(listOf(ResultMeasurement("Estimated monocot area", "4.00 m\u00b2"),
+            ResultMeasurement("Estimated dicot area", "0 m\u00b2")),
             grass.measurementSentences(MeasurementUnits.Metric).groupValues)
         val mixedWithoutAreas = original.copy(treatment = original.treatment.copy(typeBreakdown = emptyList()))
         assertTrue(mixedWithoutAreas.measurementSentences(MeasurementUnits.Metric).groupValues.isEmpty())
@@ -176,8 +176,8 @@ class GuidanceSentencePatternsTest {
                 ResultMeasurement("Estimated weed area", units.area(4.0))), sentences.values)
             assertEquals("4.0%", sentences.coverPercent)
             assertEquals(units.volume(600_000), sentences.volumeValue)
-            assertEquals(listOf(ResultMeasurement("Monocot weed area", units.area(1.0)),
-                ResultMeasurement("Dicot weed area", units.area(3.0))), sentences.groupValues)
+            assertEquals(listOf(ResultMeasurement("Estimated monocot area", units.area(1.0)),
+                ResultMeasurement("Estimated dicot area", units.area(3.0))), sentences.groupValues)
             assertTrue(sentences.groupComparison!!.contains("even though fewer were counted"))
         }
         val invalid = result().copy(weedCount = 101).measurementSentences(MeasurementUnits.US)

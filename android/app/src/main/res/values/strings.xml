@@ -38,9 +38,9 @@
     <string name="analysis_view_video">View video</string>
     <string name="analysis_view_vineyard_specific_guidance">View vineyard-specific guidance</string>
     <string name="analysis_viweed">ViWeed</string>
-    <string name="analysis_weed_area">Weed area</string>
+    <string name="analysis_weed_area">Estimated weed area</string>
     <string name="analysis_weed_counting">Weed counting</string>
-    <string name="analysis_weed_cover">Weed cover</string>
+    <string name="analysis_weed_cover">Estimated weed cover</string>
     <string name="analysis_weed_volume">Weed volume</string>
     <string name="analysis_weeds">Weeds</string>
     <string name="analysis_row_weed_map">Row weed map</string>
@@ -160,6 +160,7 @@
     <string name="product_references_herbicide_figures_are_from_the">Herbicide figures are from the EPA-accepted label for each ingredient (open it from the ingredient\'s Details and sources), cross-checked against these guides. US only.</string>
     <string name="product_references_herbicide_options">Herbicide options</string>
     <string name="product_references_herbicide_options_for_these_weeds">Herbicide options for these weeds</string>
+    <string name="product_references_potential_option">Potential option</string>
     <string name="product_references_hide_details_and_sources">Hide details and sources</string>
     <string name="product_references_hide_other_options">Hide other options</string>
     <string name="product_references_hide_reasons">Hide reasons</string>

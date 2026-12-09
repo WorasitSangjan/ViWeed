@@ -66,6 +66,7 @@ internal enum class ResultText(val id: String, vararg variables: String) {
     CoverTargetNeedsMeasurements("target.needs_measurements"),
     TotalCountLabel("label.total_count"),
     CoverBasis("cover.basis"),
+    AreaVariationNote("area.variation_note"),
     AreaHeightFromPaper("area.height_from_paper"),
     AreaHeightNotChecked("area.height_not_checked"),
     AreaAtLeast("area.at_least", "area"),

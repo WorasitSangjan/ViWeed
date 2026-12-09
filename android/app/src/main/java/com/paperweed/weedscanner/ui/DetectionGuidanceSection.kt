@@ -158,6 +158,7 @@ internal fun DetectionGuidanceSection(result: AnalysisResult, modifier: Modifier
                                 areaProblem ?: ResultWording.text(ResultText.GroupAreaMissing))
                         }
                         if (sentences.coverPercent != null) ExplainerText(ResultWording.text(ResultText.CoverBasis))
+                        ExplainerText(ResultWording.text(ResultText.AreaVariationNote))
                     }
                 }
                 // Volume by weed type, kept apart from area so the two kinds of figure are not mixed.

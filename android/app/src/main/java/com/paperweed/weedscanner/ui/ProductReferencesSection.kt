@@ -152,7 +152,7 @@ internal fun ProductReferenceContent(
                     // Second group, same heading style as "Area to treat": what the list is, then the list.
                     // One row per ingredient; tapping a row opens its full card (2026-11-14).
                     Column(Modifier.padding(top = AppSpace.S).testTag("fit-list-heading"), verticalArrangement = Arrangement.spacedBy(AppSpace.Xxs)) {
-                        Text(if (bestCount > 1) "$bestCount ingredients fit equally" else "Closest fit",
+                        Text(if (bestCount > 1) "$bestCount potential options" else stringResource(R.string.product_references_potential_option),
                             Modifier.semantics { heading() }, color = WeedText, style = AppText.subheading)
                         ExplainerText(if (bestCount > 1) stringResource(R.string.product_references_listed_in_catalog_order_not)
                         else stringResource(R.string.product_references_tap_it_for_its_warnings))
